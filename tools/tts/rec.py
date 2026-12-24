@@ -1,6 +1,6 @@
 """녹음: rec.py <조각> <전체조각>  — 이미 만든 말은 건너뛰어요"""
 from lib import *;import json,sys,difflib,unicodedata,re,os,hashlib,subprocess,soundfile as sf
-VO={'a':(1,.97),'b':(0,1.1),'c':(9,1.02),'d':(5,1.0)}
+VO={'a':(1,.97),'b':(0,1.1),'c':(9,1.02),'d':(5,1.0),'e':(5,1.17)}
 C=json.load(open('corpus.json'));me,al=int(sys.argv[1]),int(sys.argv[2]);only=sys.argv[3] if len(sys.argv)>3 else 'abcd'
 from ko import sino,cnt,N1,N10
 nat=lambda n:N10[n//10]+N1[n%10] if 0<n<100 else sino(n)
@@ -22,7 +22,7 @@ for v in only:
         if os.path.exists(o):continue
         best=None
         for tr in range(4):
-            a,sr=gen(t,x['t'] if re.search(r'[.!?~]$',x['t']) else x['t']+'.',VO[v][0],speed=VO[v][1],steps=10);a=trim(a,sr);s=fit(k,a,sr)
+            a,sr=gen(t,x['t'] if re.search(r'[.!?~]$',x['t']) else x['t']+'.',VO[v][0],speed=VO[v][1],steps=16 if v=='e' else 10);a=trim(a,sr);s=fit(k,a,sr)
             if best is None or s>best[0]:best=(s,a)
             if s>=(.72 if len(k)>4 else .85):break
         s,a=best;a=a*min(.09/max(1e-4,float(np.sqrt((a**2).mean()))),.95/max(1e-4,float(np.abs(a).max())))

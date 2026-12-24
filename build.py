@@ -1,10 +1,11 @@
 """앱 만들기: src/index.html -> docs/ (GitHub Pages가 docs를 보여 줘요). 사용: (cd tools && npm ci) 한 번, 그다음 python3 build.py"""
 import hashlib,json,os,re,subprocess,sys
-VS='a' # 올려 둔 목소리
+VS='ae' # 올려 둔 목소리 (docs/voice에 녹음이 있는 것만 써요)
 here=os.path.dirname(os.path.abspath(__file__));src=sys.argv[1] if len(sys.argv)>1 else os.path.join(here,'src/index.html');out=os.environ.get('OUT') or os.path.join(here,'docs');emu='true' if os.environ.get('EMU') else 'false'
 h=open(src,encoding='utf-8').read()
 os.makedirs(out,exist_ok=True)
 subprocess.run([os.path.join(here,'tools/node_modules/.bin/esbuild'),os.path.join(here,'tools/account.js'),'--bundle','--minify','--define:EMU='+emu,'--outfile='+os.path.join(out,'account.js'),'--log-level=warning'],check=True)
+VS=[v for v in VS if os.path.exists(os.path.join(here,'docs/voice',v,'index.json'))]
 voice=open(os.path.join(here,'tools/voice.js'),encoding='utf-8').read();vix=''.join(open(os.path.join(here,'docs/voice',v,'index.json'),encoding='utf-8').read() for v in VS)
 pics=open(os.path.join(here,'src/pics.js'),encoding='utf-8').read();pho=open(os.path.join(here,'src/photos.js'),encoding='utf-8').read();pv=hashlib.sha256((pics+pho).encode()).hexdigest()[:12]
 def R(a,b):
