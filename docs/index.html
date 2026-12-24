@@ -526,11 +526,11 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 @media (max-width:560px){.rvm{min-width:150px;font-size:21px;padding:16px}.rvopts{gap:6px}.rvopts button{border-width:3px}}
 @media(prefers-reduced-motion:reduce){.rvopts button.ok,.rvopts button.no,.rvopts button.hint,.rvboard button.pop{animation:none}}
 </style>
-<script src="firebase-config.js?5bb81bdd7074"></script><script src="account.js?5bb81bdd7074"></script><script>window.KKVIX="5bb81bdd7074";window.KKVO="a"</script><script src="voice.js?5bb81bdd7074"></script>
+<script src="firebase-config.js?1d497709a2a5"></script><script src="account.js?1d497709a2a5"></script><script>window.KKVIX="1d497709a2a5";window.KKVO="ae"</script><script src="voice.js?1d497709a2a5"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='5bb81bdd7074')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='1d497709a2a5')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
