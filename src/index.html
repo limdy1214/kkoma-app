@@ -373,7 +373,6 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.wsfx{animation:none}}
 @media(prefers-reduced-motion:reduce){.wsc.now{animation:none}.wspop div{animation:none}}
 
-.rvx{background:#e9f6ff}
 .mva{flex:1;display:grid;place-items:center;min-height:48px;padding:8px 14px;border-radius:16px;background:#167a3c;color:#fff;font:18px 'Jua',sans-serif;text-decoration:none;text-align:center}
 .nmx{background:#e6f1ff}
 .nmh{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;gap:16px;padding:4px}
@@ -419,7 +418,7 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 @media (min-width:561px){.home .modes button.feat{grid-column:span 2}}
 .modes button.crb{background:#dff7e6}.crb span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}.crb small{font-size:.65em;color:var(--soft)}
 .crw{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;padding:6px}
-.crp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(860px,100%)}
+.crp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(720px,100%)}
 .crs{background:#fff;border:4px solid #cfe3d6;border-radius:24px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--ink)}
 .crs svg,.crs em{width:clamp(56px,9vw,84px);height:clamp(56px,9vw,84px)}
 .crs b{font:400 clamp(17px,2.4vw,22px) 'Jua',sans-serif}.crs span{min-height:24px;display:flex;gap:6px;align-items:center;font-size:17px;color:#167a3c}
@@ -432,7 +431,7 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 .crds{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.crd{text-align:center}.crd small{font-size:16px}
 .crd i{font-style:normal;display:grid;place-items:center;margin:3px auto 0;width:min(44px,100%);aspect-ratio:1;border-radius:50%;border:3px solid #cfe3d6;background:#fff;font-size:17px;color:var(--soft)}
 .crd.td i{border-color:var(--ink)}.crd.on i{background:#e8262b;border-color:#e8262b;color:#fff;font-size:22px}
-@media (max-width:560px){.crp{grid-template-columns:1fr 1fr;gap:10px}}
+@media (max-width:560px){.crp{gap:8px}}
 @media (max-height:480px){.crw{gap:10px;justify-content:start}.crs{padding:6px}}
 @media (prefers-reduced-motion:reduce){.crs.st.ok em{animation:none}}
 .wdx{background:#fff0f4}
@@ -544,7 +543,6 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 </main>
 <svg id="meas" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"></svg>
 <div class="ws" id="ws" hidden role="dialog" aria-label="꼬미 학습지"></div>
-<div class="ws rvx" id="rv" hidden role="dialog" aria-label="문센 복습"></div>
 <div class="ws wdx" id="wd" hidden role="dialog" aria-label="낱말 만들기"></div>
 <div class="ws nmx" id="nm" hidden role="dialog" aria-label="숫자 놀이"></div>
 <div class="ws crx" id="cr" hidden role="dialog" aria-label="오늘의 코스"></div>
@@ -904,7 +902,7 @@ const STK=[
 const STKN=[0,0,0,0,0,0,0,0,0,0,5,10,15,20,30,40,50,65,80,100]; // 스티커를 받는 별 개수
 const stkSvg=k=>`<svg viewBox="-62 -62 124 124" aria-hidden="true">${STK[k][1].map(([d,fl,sc,w])=>fl==='none'?`<path d="${d}" fill="none" stroke="${sc}" stroke-width="${w}" stroke-linecap="round"/>`:`<path d="${d}" fill="${fl}" stroke="#2a1f3d" stroke-width="5" stroke-linejoin="round"/>`).join('')}</svg>`;
 const PATS=[['solid','단색'],['stripe','줄무늬'],['dots','물방울'],['check','체크'],['glitter','반짝이']];
-const MODES=[['story','꼬미 이야기'],['draw','따라 그리기'],['color','색칠하기'],['hangul','한글 놀이'],['number','숫자 놀이'],['abc','영어 놀이'],['think','생각 놀이'],['music','노래 놀이'],['ws','학습지'],['wd','낱말 만들기'],['rv','문센 복습']];
+const MODES=[['story','꼬미 이야기'],['draw','따라 그리기'],['color','색칠하기'],['hangul','한글 놀이'],['number','숫자 놀이'],['abc','영어 놀이'],['think','생각 놀이'],['music','노래 놀이'],['ws','학습지'],['wd','낱말 만들기']];
 const MI={wd:'<rect x="4" y="18" width="26" height="26" rx="6" fill="#ffd84d" stroke="currentColor" stroke-width="4"/><rect x="34" y="18" width="26" height="26" rx="6" fill="#ff9ec4" stroke="currentColor" stroke-width="4"/><text x="17" y="39" text-anchor="middle" font-size="18" font-family="Jua" fill="currentColor">사</text><text x="47" y="39" text-anchor="middle" font-size="18" font-family="Jua" fill="currentColor">자</text><path d="M14 54h36" stroke="#22b35a" stroke-width="4" stroke-linecap="round"/>',rv:'<path d="M8 50V18l24-10 24 10v32" fill="#fff" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><rect x="14" y="24" width="16" height="11" fill="#ff3b30" stroke="currentColor" stroke-width="2.5"/><path d="M14 29.5h16" stroke="#fff" stroke-width="2.5"/><text x="43" y="35" text-anchor="middle" font-size="15" font-family="Jua" fill="#1e7be6" stroke="none">王</text><text x="32" y="52" text-anchor="middle" font-size="13" font-family="Jua" fill="#2fae4a" stroke="none">ABC</text>',ws:'<rect x="10" y="8" width="44" height="50" rx="6" fill="#fff" stroke="currentColor" stroke-width="4"/><rect x="10" y="8" width="44" height="12" rx="6" fill="#1e9be6" stroke="currentColor" stroke-width="4"/><circle cx="22" cy="34" r="6" fill="none" stroke="#e8262b" stroke-width="3.5"/><path d="M33 34h14M18 47h29" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M44 30l14 -14 4 4 -14 14 -6 2z" fill="#ffc21a" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',music:'<path d="M24 46V14l28-6v32" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><ellipse cx="17" cy="47" rx="9" ry="7" fill="#ff5fa2" stroke="currentColor" stroke-width="4"/><ellipse cx="45" cy="41" rx="9" ry="7" fill="#6ccff6" stroke="currentColor" stroke-width="4"/>',story:'<path d="M8 14q12-6 24 2v38q-12-8-24-2z" fill="#ff5fa2" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M56 14q-12-6-24 2v38q12-8 24-2z" fill="#6ccff6" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>',draw:'<path d="M14 50L44 20l8 8-30 30H14z" fill="#ffc21a" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M8 58h48" stroke="currentColor" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/>',
  color:'<path d="M18 26l20-12 16 22-20 12z" fill="#6ccff6" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M50 44q8 10 0 13-8-3 0-13" fill="#ff5fa2"/><circle cx="16" cy="50" r="8" fill="#ffc21a" stroke="currentColor" stroke-width="3"/>',
  hangul:'<text x="32" y="47" text-anchor="middle" font-size="40" font-family="Jua" fill="currentColor">가</text>',
@@ -1318,7 +1316,7 @@ let petT=0;function pet(t,c){const p=$('pet');$('bub').textContent=t;p.classList
 const NK='kkoma-num-v1';let NM={lv:{},p:0};try{const c=JSON.parse(localStorage.getItem(NK));if(c&&c.lv)NM={lv:c.lv,p:Math.max(0,Math.floor(+c.p)||0)}}catch(e){}
 const CK='kkoma-course-v1',crDay=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 let CR={d:'',n:{},st:[]};try{const c=JSON.parse(localStorage.getItem(CK));if(c&&c.n&&Array.isArray(c.st))CR=c}catch(e){}
-function crMenu(){crFix();if(CR.st.includes(CR.d))return '오늘 도장 받았어요 ★';const n=Math.min(3,CR.n.ws||0)+Math.min(1,CR.n.wd||0)+Math.min(1,CR.n.rv||0);return n?`${n} / 5 했어요`:'학습지 · 낱말 · 복습'}
+function crMenu(){crFix();if(CR.st.includes(CR.d))return '오늘 도장 받았어요 ★';const n=Math.min(3,CR.n.ws||0)+Math.min(1,CR.n.wd||0);return n?`${n} / 4 했어요`:'학습지 3장 · 낱말 만들기'}
 function crFix(){const t=crDay();if(CR.d!==t)CR={d:t,n:{},st:CR.st}}
 const MK='kkoma-mission-v1',MSN=[['pic',1,'그림 1개 완성하기'],['write',3,'글자·숫자·모양 3개 쓰기'],['quiz',5,'문제 5개 맞히기']];
 let MIS={d:'',c:{},done:{}};try{MIS=JSON.parse(localStorage.getItem(MK))||MIS}catch(e){}
@@ -1587,7 +1585,7 @@ function sheet(){const sh=$('sheet'),k=S.open;sh.hidden=$('scrim').hidden=!k;if(
  sh.innerHTML=h}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;let shut=false;const pre=stOf();
  if('x' in d)shut=true;
- if(d.m==='number'){S.open='';sheet();rail();nmOpen();return}if(d.m==='cr'){S.open='';sheet();rail();crOpen();return}if(d.m==='ws'){S.open='';sheet();rail();wsOpen();return}if(d.m==='rv'){S.open='';sheet();rail();rvOpen();return}if(d.m==='wd'){S.open='';sheet();rail();wdOpen();return}if(d.m){const mn=MODES.find(m=>m[0]===d.m);if(mn)speak(mn[1]);if(d.m==='color'&&S.mode==='draw')toColor();else{S.mode=d.m;rndStart();if(d.m==='number'&&S.nsub==='quiz')newQuiz();if(d.m==='number'&&S.nsub==='calc')newAQ();if(d.m==='think')newGQ();fresh(pre)}shut=true}
+ if(d.m==='number'){S.open='';sheet();rail();nmOpen();return}if(d.m==='cr'){S.open='';sheet();rail();crOpen();return}if(d.m==='ws'){S.open='';sheet();rail();wsOpen();return}if(d.m==='wd'){S.open='';sheet();rail();wdOpen();return}if(d.m){const mn=MODES.find(m=>m[0]===d.m);if(mn)speak(mn[1]);if(d.m==='color'&&S.mode==='draw')toColor();else{S.mode=d.m;rndStart();if(d.m==='number'&&S.nsub==='quiz')newQuiz();if(d.m==='number'&&S.nsub==='calc')newAQ();if(d.m==='think')newGQ();fresh(pre)}shut=true}
  if(d.sto!=null){S.sto=+d.sto;S.spg=0;S.gq=null;speak(STORIES[S.sto].t);shut=true}
  if(d.cat){S.pcat=+d.cat}
  if('back' in d)S.pcat=null;
@@ -2070,200 +2068,6 @@ $('ws').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
 function wsTools(){document.querySelectorAll('#ws [data-wc]').forEach(b=>b.setAttribute('aria-pressed',!wsEr&&b.dataset.wc===wsPen));const e=document.querySelector('#ws [data-we]');if(e)e.setAttribute('aria-pressed',wsEr)}
 
 const ri=rnd,pick=a=>a[rnd(a.length)];
-/* ===== 문센 복습: 수업에서 배운 것 다시 해 보기 (국기·대륙·영어·모양·한자·100까지·낱말) ===== */
-function speakEn(t,queue){if(!S.voice)return;const ss=window.speechSynthesis;if(!ss||!t)return;
- try{if(!queue)ss.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;const v=ss.getVoices().find(v=>/^en[-_]US/i.test(v.lang))||ss.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}}
-/* --- 국기 (60x40) --- */
-const fR=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
-const fS=(cx,cy,r,c,n=5,k=.4,rot=-90)=>{let p='';for(let i=0;i<n*2;i++){const a=(rot+i*180/n)*Math.PI/180,q=i%2?r*k:r;p+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(2)+' '+(cy+q*Math.sin(a)).toFixed(2)}return `<path d="${p}Z" fill="${c}"/>`};
-const fH=(cs)=>cs.map((c,i)=>fR(0,i*40/cs.length,60,40/cs.length+.1,c)).join(''),fV=(cs)=>cs.map((c,i)=>fR(i*60/cs.length,0,60/cs.length+.1,40,c)).join('');
-const fUJ=(w,h)=>`<svg x="0" y="0" width="${w}" height="${h}" viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#C8102E" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg>`;
-const fTri=(a)=>`<g transform="translate(${a[0]} ${a[1]}) rotate(${a[2]})">${[-2.2,0,2.2].map(x=>fR(x-.7,-4.2,1.4,8.4,'#000')).join('')}</g>`;
-const FLAGS={
- gh:()=>fH(['#CE1126','#FCD116','#006B3F'])+fS(30,20,6.5,'#000'),
- np:()=>`<path d="M12 2L46 19.5H24L47 38H12Z" fill="#DC143C" stroke="#003893" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 12a6 6 0 0 0 12 0a6 4 0 0 1 -12 0Z" fill="#fff"/>${fS(21,29,4.6,'#fff',12,.6)}`,
- kr:()=>`<rect width="60" height="40" fill="#fff"/><path d="M22.5 15A9 9 0 0 1 37.5 25A4.5 4.5 0 0 0 30 20A4.5 4.5 0 0 1 22.5 15Z" fill="#CD2E3A"/><path d="M22.5 15A4.5 4.5 0 0 0 30 20A4.5 4.5 0 0 1 37.5 25A9 9 0 0 1 22.5 15Z" fill="#0047A0"/>${[[16.5,10.7,33.7],[43.5,29.3,33.7],[43.5,10.7,-33.7],[16.5,29.3,-33.7]].map(fTri).join('')}`,
- la:()=>fR(0,0,60,10,'#CE1126')+fR(0,10,60,20,'#002868')+fR(0,30,60,10,'#CE1126')+`<circle cx="30" cy="20" r="6.5" fill="#fff"/>`,
- us:()=>Array.from({length:13},(_,i)=>fR(0,i*40/13,60,40/13+.1,i%2?'#fff':'#B22234')).join('')+fR(0,0,25,21.5,'#3C3B6E')+Array.from({length:20},(_,i)=>`<circle cx="${2.6+(i%5)*5}" cy="${2.6+(i/5|0)*5.2}" r=".9" fill="#fff"/>`).join(''),
- vn:()=>fR(0,0,60,40,'#DA251D')+fS(30,20,11,'#FFFF00'),
- ch:()=>fR(0,0,60,40,'#FF0000')+fR(26,8,8,24,'#fff')+fR(18,16,24,8,'#fff'),
- jp:()=>`<rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="11" fill="#BC002D"/>`,
- cn:()=>fR(0,0,60,40,'#EE1C25')+fS(10,10,6,'#FFFF00')+[[20,4],[23.5,8],[23.5,13],[20,17]].map(p=>fS(p[0],p[1],2,'#FFFF00')).join(''),
- cz:()=>fR(0,0,60,20,'#fff')+fR(0,20,60,20,'#D7141A')+`<path d="M0 0L30 20L0 40Z" fill="#11457E"/>`,
- ca:()=>fV(['#FF0000','#fff','#fff','#FF0000'])+fR(15,0,30,40,'#fff')+`<path d="M30 6L32.2 10.8L35.2 9.4L34.2 16L38.4 13.6L37.6 16.6L42 17.6L37.4 21.8L38.4 24L31.2 23.2L31.2 31H28.8V23.2L21.6 24L22.6 21.8L18 17.6L22.4 16.6L21.6 13.6L25.8 16L24.8 9.4L27.8 10.8Z" fill="#FF0000"/>`,
- th:()=>fR(0,0,60,40,'#A51931')+fR(0,6.67,60,26.66,'#F4F5F8')+fR(0,13.33,60,13.34,'#2D2A4A'),
- fr:()=>fV(['#0055A4','#fff','#EF4135']),
- au:()=>fR(0,0,60,40,'#012169')+fUJ(30,20)+fS(15,30,5,'#fff',7,.45)+[[45,33],[38,17],[45,7],[52,15]].map(p=>fS(p[0],p[1],2.6,'#fff',7,.45)).join('')+fS(48,21.5,1.3,'#fff'),
- qa:()=>{let d='M0 0H16';for(let i=0;i<9;i++)d+=`L22 ${((i+.5)*40/9).toFixed(2)}L16 ${((i+1)*40/9).toFixed(2)}`;return fR(0,0,60,40,'#8A1538')+`<path d="${d}H0Z" fill="#fff"/>`},
- mm:()=>fH(['#FECB00','#34B233','#EA2839'])+fS(30,21,13,'#fff'),
- ru:()=>fH(['#fff','#0039A6','#D52B1E']),
- uk:()=>fUJ(60,40),
- de:()=>fH(['#000','#DD0000','#FFCE00']),
- jo:()=>fH(['#000','#fff','#007A3D'])+`<path d="M0 0L30 20L0 40Z" fill="#CE1126"/>`+fS(10,20,2.8,'#fff',7,.5),
- kp:()=>fR(0,0,60,40,'#024FA2')+fR(0,6,60,28,'#fff')+fR(0,7.5,60,25,'#ED1C27')+`<circle cx="20" cy="20" r="7.5" fill="#fff"/>`+fS(20,20.6,7,'#ED1C27'),
- nz:()=>fR(0,0,60,40,'#012169')+fUJ(30,20)+[[45,32,3],[39,18,2.6],[51,16,2.6],[45,8,2.4]].map(p=>fS(p[0],p[1],p[2]+.9,'#fff')+fS(p[0],p[1],p[2],'#C8102E')).join(''),
- br:()=>fR(0,0,60,40,'#009C3B')+`<path d="M30 4L56 20L30 36L4 20Z" fill="#FFDF00"/><circle cx="30" cy="20" r="8.5" fill="#002776"/><path d="M21.8 18Q30 15 38.4 21.5" stroke="#fff" stroke-width="1.6" fill="none"/>`,
- il:()=>`<rect width="60" height="40" fill="#fff"/>`+fR(0,4,60,5,'#0038B8')+fR(0,31,60,5,'#0038B8')+`<path d="M30 12.5L36.5 23.8H23.5ZM30 27.5L23.5 16.2H36.5Z" fill="none" stroke="#0038B8" stroke-width="1.6"/>`,
- ma:()=>fR(0,0,60,40,'#C1272D')+`<path d="${[0,2,4,1,3].map((k,i)=>{const a=(-90+k*72)*Math.PI/180;return (i?'L':'M')+(30+9*Math.cos(a)).toFixed(2)+' '+(20.5+9*Math.sin(a)).toFixed(2)}).join('')}Z" fill="none" stroke="#006233" stroke-width="1.6" stroke-linejoin="round"/>`,
- za:()=>fR(0,0,60,20,'#E03C31')+fR(0,20,60,20,'#001489')+`<path d="M0 0L25 20L0 40M25 20H60" stroke="#fff" stroke-width="13" fill="none"/><path d="M0 0L25 20L0 40M25 20H60" stroke="#007749" stroke-width="8" fill="none"/><path d="M0 4L20 20L0 36Z" fill="#FFB81C"/><path d="M0 8.5L15 20L0 31.5Z" fill="#000"/>`,
- so:()=>fR(0,0,60,40,'#4189DD')+fS(30,20,9,'#fff'),
- ke:()=>fR(0,0,60,40,'#fff')+fR(0,0,60,12,'#000')+fR(0,14,60,12,'#BB0000')+fR(0,28,60,12,'#006600')+`<path d="M24 6L36 34M36 6L24 34" stroke="#fff" stroke-width="1.4"/><ellipse cx="30" cy="20" rx="5" ry="12" fill="#BB0000" stroke="#000" stroke-width="1.6"/><path d="M30 10v20" stroke="#fff" stroke-width="1.2"/><circle cx="30" cy="20" r="1.4" fill="#fff"/>`,
- tz:()=>`<path d="M0 0H60L0 40Z" fill="#1EB53A"/><path d="M60 0V40H0Z" fill="#00A3DD"/><path d="M0 40L60 0" stroke="#FCD116" stroke-width="15"/><path d="M0 40L60 0" stroke="#000" stroke-width="10"/>`,
- ao:()=>fR(0,0,60,20,'#CC092F')+fR(0,20,60,20,'#000')+`<path d="M25 13A9 9 0 1 0 38 20" stroke="#FFCB00" stroke-width="2.6" fill="none"/><path d="M23 27L36 16" stroke="#FFCB00" stroke-width="2.4" stroke-linecap="round"/>`+fS(25.5,15,3,'#FFCB00'),
- et:()=>fH(['#078930','#FCDD09','#DA121A'])+`<circle cx="30" cy="20" r="9.5" fill="#0F47AF"/><path d="${[0,2,4,1,3].map((k,i)=>{const a=(-90+k*72)*Math.PI/180;return (i?'L':'M')+(30+6.5*Math.cos(a)).toFixed(2)+' '+(20.6+6.5*Math.sin(a)).toFixed(2)}).join('')}Z" fill="none" stroke="#FCDD09" stroke-width="1.3"/>`,
- sd:()=>fH(['#D21034','#fff','#000'])+`<path d="M0 0L22 20L0 40Z" fill="#007229"/>`,
- ng:()=>fV(['#008751','#fff','#008751']),
- eg:()=>fH(['#CE1126','#fff','#000'])+`<path d="M30 15.5l3 3.5-1 4h-4l-1-4z" fill="#C09300"/><path d="M27 18q-4 1-5 4M33 18q4 1 5 4" stroke="#C09300" stroke-width="1.6" fill="none"/>`,
- sn:()=>fV(['#00853F','#FDEF42','#E31B23'])+fS(30,20,5.5,'#00853F'),
- tn:()=>fR(0,0,60,40,'#E70013')+`<circle cx="30" cy="20" r="10" fill="#fff"/><circle cx="29" cy="20" r="7.5" fill="#E70013"/><circle cx="31.2" cy="20" r="6" fill="#fff"/>`+fS(32,20,3.6,'#E70013',5,.4,-90),
- dz:()=>fR(0,0,30,40,'#006233')+fR(30,0,30,40,'#fff')+`<path d="M34.5 11.6A9 9 0 1 0 34.5 28.4A7.2 7.2 0 1 1 34.5 11.6Z" fill="#D21034"/>`+fS(35,20,4,'#D21034',5,.4,-72)};
-const flag=k=>`<svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><g>${FLAGS[k]()}</g><rect width="60" height="40" fill="none" stroke="#0002" stroke-width=".8"/></svg>`;
-/* [코드, 나라, 강조할 글자 위치, 글자, 대륙] */
-const RV_CON=[['gh','가나',0,'ㄱ','아프리카'],['np','네팔',0,'ㄴ','아시아'],['kr','대한민국',0,'ㄷ','아시아'],['la','라오스',0,'ㄹ','아시아'],['us','미국',0,'ㅁ','북아메리카'],['vn','베트남',0,'ㅂ','아시아'],['ch','스위스',0,'ㅅ','유럽'],['jp','일본',0,'ㅇ','아시아'],['cn','중국',0,'ㅈ','아시아'],['cz','체코',0,'ㅊ','유럽'],['ca','캐나다',0,'ㅋ','북아메리카'],['th','태국',0,'ㅌ','아시아'],['fr','프랑스',0,'ㅍ','유럽'],['au','호주',0,'ㅎ','오세아니아']];
-const RV_VOW=[['qa','카타르',0,'ㅏ','아시아'],['mm','미얀마',1,'ㅑ','아시아'],['ru','러시아',0,'ㅓ',''],['uk','영국',0,'ㅕ','유럽'],['de','독일',0,'ㅗ','유럽'],['jo','요르단',0,'ㅛ','아시아'],['kp','북한',0,'ㅜ','아시아'],['nz','뉴질랜드',0,'ㅠ','오세아니아'],['br','브라질',0,'ㅡ','남아메리카'],['il','이스라엘',0,'ㅣ','아시아']];
-const RV_WLD=[['ma','모로코','아프리카'],['nz','뉴질랜드','오세아니아'],['au','호주','오세아니아'],['za','남아프리카 공화국','아프리카'],['so','소말리아','아프리카'],['ke','케냐','아프리카'],['tz','탄자니아','아프리카'],['ao','앙골라','아프리카'],['et','에티오피아','아프리카'],['sd','수단','아프리카'],['ng','나이지리아','아프리카'],['eg','이집트','아프리카'],['sn','세네갈','아프리카'],['tn','튀니지','아프리카'],['dz','알제리','아프리카']];
-const RV_CONT=[['아시아','🐼','우리나라 대한민국이 있어요'],['유럽','🏰','프랑스, 독일, 영국이 있어요'],['아프리카','🦒','기린과 사자가 살아요'],['북아메리카','🗽','미국과 캐나다가 있어요'],['남아메리카','🦜','브라질이 있어요'],['오세아니아','🦘','호주와 뉴질랜드가 있어요'],['남극','🐧','아주 추운 얼음 땅이에요']];
-const RV_OCEAN=[['태평양','🐋','가장 큰 바다예요'],['대서양','🐬','두 번째로 큰 바다예요'],['인도양','🐢','인도 아래에 있는 바다예요'],['북극해','🐻‍❄️','북극곰이 사는 차가운 바다예요'],['남극해','🧊','남극을 둘러싼 차가운 바다예요']];
-const RV_ABC=[['soap','🧼','비누'],['star','⭐','별'],['sun','☀️','해'],['squirrel','🐿️','다람쥐'],['skeleton','💀','해골'],['telephone','☎️','전화기'],['turtle','🐢','거북이'],['toys','🧸','장난감'],['train','🚃','기차'],['tiger','🐯','호랑이'],['tree','🌳','나무'],['umbrella','☂️','우산'],['uncle','👨','삼촌'],['underwear','🩲','속옷'],['up','⬆️','위로'],['violin','🎻','바이올린'],['vest','🦺','조끼'],['vase','🏺','꽃병'],['volleyball','🏐','배구공'],['van','🚐','승합차'],['volcano','🌋','화산']];
-const RV_SHP=[['circle','동그라미','🍊','orange'],['circle','동그라미','🕐','clock'],['circle','동그라미','⚽','ball'],['circle','동그라미','🍭','lollipop'],['square','네모','🎁','gift'],['square','네모','🪟','window'],['square','네모','🧇','waffle'],['square','네모','🖼️','picture'],['triangle','세모','🍕','pizza'],['triangle','세모','🍉','watermelon'],['triangle','세모','⛰️','mountain'],['triangle','세모','🧀','cheese']];
-const SHPSVG={circle:'<circle cx="30" cy="30" r="24" fill="#ff3b30" stroke="#2a1f3d" stroke-width="2"/>',square:'<rect x="8" y="8" width="44" height="44" fill="#ffc21a" stroke="#2a1f3d" stroke-width="2"/>',triangle:'<path d="M30 6L55 52H5Z" fill="#14b0f0" stroke="#2a1f3d" stroke-width="2" stroke-linejoin="round"/>',pent:'<path d="M30 5L55 23L45 53H15L5 23Z" fill="#ff3b30" stroke="#2a1f3d" stroke-width="2" stroke-linejoin="round"/>',sq:'<rect x="6" y="6" width="48" height="48" fill="#e8262b" stroke="#2a1f3d" stroke-width="2"/>'};
-const rvShp=k=>`<svg class="shp" viewBox="0 0 60 60" aria-hidden="true">${SHPSVG[k]}</svg>`;
-/* 한자: [낱말, 읽기, 배운 글자 위치, 훈음, 그림] */
-const RV_HJ=[['王子','왕자',0,'임금 왕','🤴'],['居室','거실',1,'집 실','🛋️'],['火山','화산',1,'메 산','🌋'],['先生','선생',0,'먼저 선','🧑‍🏫'],['小便','소변',0,'작을 소','🚽'],['生日','생일',0,'날 생','🎂'],['水泳','수영',0,'물 수','🏊'],['西海','서해',0,'서녘 서','🌊'],['人魚','인어',0,'사람 인','🧜‍♀️'],['外套','외투',0,'바깥 외','🧥'],['四月','사월',1,'달 월','🌸'],['五角形','오각형',0,'다섯 오','svg:pent'],['弟子','제자',0,'아우 제','📖'],['長靴','장화',0,'긴 장','👢'],['十分','십분',0,'열 십','⏲️'],['青葡萄','청포도',0,'푸를 청','🍇'],['中央','중앙',0,'가운데 중','🎯'],['三寸','삼촌',1,'마디 촌','👨'],['七面鳥','칠면조',0,'일곱 칠','🦃'],['粘土','점토',1,'흙 토','🎨'],['八層','팔층',0,'여덟 팔','🏢'],['火災','화재',0,'불 화','🔥'],['學校','학교',0,'배울 학','🏫'],['韓國','한국',0,'한국 한','flag:kr'],['四角','사각',0,'넉 사','svg:sq'],['日記','일기',0,'날 일','📔'],['兄弟','형제',0,'형 형','👬'],['花','꽃',0,'꽃 화','🌸'],['草','풀',0,'풀 초','🌱'],['林','숲',0,'수풀 림','🌳'],['王','왕',0,'임금 왕','👑']];
-const RV_BUS=[['공룡','🦖'],['치즈','🧀'],['우유','🥛'],['주스','🧃'],['버스','🚌'],['아이스크림','🍦']];
-const rvPic=p=>p.startsWith('svg:')?rvShp(p.slice(4)):p.startsWith('flag:')?flag(p.slice(5)):`<span class="em">${p}</span>`;
-const rvHi=(w,i)=>[...w].map((c,j)=>j===i?`<b>${c}</b>`:c).join('');
-const rvPick=(a,n,not)=>shuf(a.filter(x=>x!==not)).slice(0,n);
-/* 주제: 카드 + 퀴즈 */
-const RVT=[
- {id:'flag',t:'국기 가나다',ic:flag('kr'),sub:'자음·모음 국기',
-  cards:()=>[...RV_CON,...RV_VOW].map(f=>({h:`${flag(f[0])}<div class="rvw">${rvHi(f[1],f[2])}</div><div class="rvl">${f[3]}</div>`,say:`${f[3]}, ${f[1]}`})),
-  quiz:[['글자 맞히기',()=>{const all=[...RV_CON,...RV_VOW],f=pick(all),src=RV_CON.includes(f)?RV_CON:RV_VOW,o=shuf([f,...rvPick(src,2,f)]);
-    return {p:`${flag(f[0])}<div class="rvw">${f[1]}</div>`,say:`${f[1]}! ${RV_CON.includes(f)?'어떤 자음으로 시작할까요?':'어떤 모음이 들어 있을까요?'}`,o:o.map(x=>({h:`<span class="rvbig">${x[3]}</span>`,ok:x===f})),good:`${f[1]}의 ${f[3]}!`}}],
-   ['국기 찾기',()=>{const all=[...RV_CON,...RV_VOW],f=pick(all),src=RV_CON.includes(f)?RV_CON:RV_VOW,o=shuf([f,...rvPick(src,2,f)]);
-    return {p:`<div class="rvl">${f[3]}</div>`,say:`${f[3]}! ${f[1]} 국기는 어느 것일까요?`,o:o.map(x=>({h:flag(x[0]),ok:x===f})),good:`맞아요, ${f[1]} 국기예요!`}}]]},
- {id:'world',t:'세계 국기',ic:flag('ke'),sub:'아프리카·오세아니아',
-  cards:()=>RV_WLD.map(f=>({h:`${flag(f[0])}<div class="rvw">${f[1]}</div><div class="rvs">${f[2]}</div>`,say:`${f[1]}, ${f[2]}`})),
-  quiz:[['국기 찾기',()=>{const f=pick(RV_WLD),o=shuf([f,...rvPick(RV_WLD,2,f)]);return {p:`<div class="rvw">${f[1]}</div>`,say:`${f[1]} 국기는 어느 것일까요?`,o:o.map(x=>({h:flag(x[0]),ok:x===f})),good:`맞아요, ${f[1]}!`}}],
-   ['어느 대륙?',()=>{const all=[...RV_WLD.map(f=>[f[0],f[1],f[2]]),...[...RV_CON,...RV_VOW].filter(f=>f[4]).map(f=>[f[0],f[1],f[4]])],f=pick(all),cs=shuf([f[2],...rvPick(RV_CONT.map(c=>c[0]).filter(c=>c!=='남극'),2,f[2])]);
-    return {p:`${flag(f[0])}<div class="rvw">${f[1]}</div>`,say:`${f[1]}는 어느 대륙에 있을까요?`,o:cs.map(c=>({h:`<span class="em sm">${RV_CONT.find(x=>x[0]===c)[1]}</span><span>${c}</span>`,ok:c===f[2]})),good:`${f[1]}는 ${f[2]}에 있어요!`}}]]},
- {id:'earth',t:'5대양 7대륙',ic:'<span class="em">🌏</span>',sub:'큰 바다와 큰 땅',
-  cards:()=>[{h:'<span class="em">🌏</span><div class="rvw">지구에는</div><div class="rvs">큰 바다 5개, 큰 땅 7개</div>',say:'지구에는 큰 바다 다섯 개, 큰 땅 일곱 개가 있어요. 오대양 칠대륙!'},...RV_CONT.map(c=>({h:`<span class="em">${c[1]}</span><div class="rvw">${c[0]}</div><div class="rvs">대륙 · ${c[2]}</div>`,say:`${c[0]}. ${c[2]}`})),...RV_OCEAN.map(c=>({h:`<span class="em">${c[1]}</span><div class="rvw">${c[0]}</div><div class="rvs">대양 · ${c[2]}</div>`,say:`${c[0]}. ${c[2]}`}))],
-  quiz:[['어디일까?',()=>{const Q=[['기린이 사는 대륙은?','🦒','아프리카'],['캥거루가 사는 대륙은?','🦘','오세아니아'],['펭귄이 사는 얼음 대륙은?','🐧','남극'],['판다가 사는 대륙은?','🐼','아시아'],['우리나라가 있는 대륙은?','flag:kr','아시아'],['미국이 있는 대륙은?','flag:us','북아메리카'],['브라질이 있는 대륙은?','flag:br','남아메리카'],['프랑스가 있는 대륙은?','flag:fr','유럽'],['가장 큰 바다는?','🐋','태평양'],['북극곰이 사는 바다는?','🐻‍❄️','북극해'],['큰 바다는 모두 몇 개?','🌊','5개'],['큰 땅(대륙)은 모두 몇 개?','🌏','7개']],q=pick(Q);
-    const pool=q[2].endsWith('개')?['5개','7개','3개','10개']:RV_OCEAN.some(o=>o[0]===q[2])?RV_OCEAN.map(o=>o[0]):RV_CONT.map(c=>c[0]);const cs=shuf([q[2],...rvPick(pool,2,q[2])]);
-    return {p:`${rvPic(q[1])}<div class="rvw sm">${q[0]}</div>`,say:q[0].replace('(대륙)',''),o:cs.map(c=>({h:`<span>${c}</span>`,ok:c===q[2]})),good:`정답은 ${q[2]}!`}}]]},
- {id:'abc',t:'영어 S T U V',ic:'<span class="rvbig en">STUV</span>',sub:'리틀 패럿 · 그림자',en:1,
-  cards:()=>RV_ABC.map(w=>({h:`<span class="em">${w[1]}</span><div class="rvw en"><b>${w[0][0].toUpperCase()}</b>${w[0].slice(1)}</div><div class="rvs">${w[2]}</div>`,en:w[0]})),
-  quiz:[['그림자 찾기',()=>{const w=pick(RV_ABC),o=shuf([w,...rvPick(RV_ABC,2,w)]);return {p:`<span class="em sil">${w[1]}</span>`,say:'이 그림자는 누구일까요?',o:o.map(x=>({h:`<span class="em sm">${x[1]}</span>`,ok:x===w})),good:'',goodEn:w[0]}}],
-   ['첫 글자',()=>{const w=pick(RV_ABC),L=w[0][0].toUpperCase(),o=shuf([L,...rvPick(['S','T','U','V'],2,L)]);return {p:`<span class="em">${w[1]}</span>`,say:'',sayEn:w[0],o:o.map(x=>({h:`<span class="rvbig en">${x}</span>`,ok:x===L})),good:'',goodEn:`${L}. ${w[0]}`}}],
-   ['듣고 찾기',()=>{const w=pick(RV_ABC),o=shuf([w,...rvPick(RV_ABC,2,w)]);return {p:'<span class="em">👂</span><div class="rvs">잘 듣고 그림을 골라요</div>',say:'',sayEn:w[0],o:o.map(x=>({h:`<span class="em sm">${x[1]}</span>`,ok:x===w})),good:'',goodEn:w[0]}}]]},
- {id:'shape',t:'Here is a ~',ic:rvShp('triangle'),sub:'모양 영어',en:1,
-  cards:()=>['circle','square','triangle'].map(k=>({h:`${rvShp(k)}<div class="rvw en">${k[0].toUpperCase()+k.slice(1)}</div><div class="rvitems">${RV_SHP.filter(s=>s[0]===k).map(s=>s[2]).join(' ')}</div>`,en:`Here is a ${k}.`})),
-  quiz:[['어떤 모양?',()=>{const s=pick(RV_SHP),o=shuf(['circle','square','triangle']);return {p:`<span class="em">${s[2]}</span>`,say:"무슨 모양일까요?",o:o.map(k=>({h:rvShp(k)+`<span class="en">${k}</span>`,ok:k===s[0]})),good:'',goodEn:`Here is a ${s[0]}.`}}],
-   ['찾아 보세요',()=>{const k=pick(['circle','square','triangle']),yes=pick(RV_SHP.filter(s=>s[0]===k)),no=rvPick(RV_SHP.filter(s=>s[0]!==k),2),o=shuf([yes,...no]);return {p:rvShp(k),say:'',sayEn:`Where is a ${k}?`,o:o.map(x=>({h:`<span class="em sm">${x[2]}</span>`,ok:x===yes})),good:'',goodEn:`Here is a ${k}!`}}]]},
- {id:'hanja',t:'한자 임금 왕',ic:'<span class="rvbig hj">王</span>',sub:'8급 한자 · 꽃 풀 숲',
-  cards:()=>RV_HJ.map(h=>({h:`${rvPic(h[4])}<div class="rvw hj">${rvHi(h[0],h[2])}</div><div class="rvl sm">${h[1]}</div><div class="rvs"><b>${h[0][h[2]]}</b> ${h[3]}</div>`,say:`${h[1]}. ${h[3]}`})),
-  quiz:[['읽어 보기',()=>{const h=pick(RV_HJ),o=shuf([h,...rvPick(RV_HJ,2,h)]);return {p:`${rvPic(h[4])}<div class="rvw hj">${h[0]}</div>`,say:'이 한자는 어떻게 읽을까요?',o:o.map(x=>({h:`<span class="rvbig sm">${x[1]}</span>`,ok:x===h})),good:`${h[1]}! ${h[3]}`}}],
-   ['한자 찾기',()=>{const h=pick(RV_HJ),c=h[0][h[2]],pool=[...new Set(RV_HJ.map(x=>x[0][x[2]]))].filter(x=>x!==c),o=shuf([c,...shuf(pool).slice(0,2)]);return {p:`<div class="rvw">${h[3]}</div>`,say:`${h[3]}. 어떤 한자일까요?`,o:o.map(x=>({h:`<span class="rvbig hj">${x}</span>`,ok:x===c})),good:`맞아요, ${h[3]}!`}}]]},
- {id:'num',t:'1부터 100까지',ic:'<span class="rvbig">100</span>',sub:'수 세기',board:1,
-  quiz:[['빈칸 숫자',()=>{const s=1+ri(96),miss=ri(5),n=s+miss,row=[0,1,2,3,4].map(i=>i===miss?'<i>?</i>':`<span>${s+i}</span>`).join(''),o=shuf([n,...rvPick([n-1,n+1,n+10,n-10].filter(v=>v>0&&v<=100&&v!==n),2)]);
-    return {p:`<div class="rvrow">${row}</div>`,say:'빈칸에 들어갈 수는 무엇일까요?',o:o.map(v=>({h:`<span class="rvbig">${v}</span>`,ok:v===n})),good:`${n}!`}}],
-   ['다음 수',()=>{const n=1+ri(99),a=n+1,o=shuf([a,...rvPick([n-1,a+1,a+10,n].filter(v=>v>0&&v<=100&&v!==a),2)]);return {p:`<div class="rvrow"><span>${n}</span><i>?</i></div>`,say:`${n} 다음 수는 무엇일까요?`,o:o.map(v=>({h:`<span class="rvbig">${v}</span>`,ok:v===a})),good:`${n} 다음은 ${a}!`}}]]},
- {id:'bus',t:'한글버스',ic:'<span class="em">🚌</span>',sub:'공룡 나들이 낱말',
-  cards:()=>RV_BUS.map(w=>({h:`<span class="em">${w[1]}</span><div class="rvw">${w[0]}</div>`,say:w[0]})),
-  quiz:[['낱말 고르기',()=>{const w=pick(RV_BUS),o=shuf([w,...rvPick(RV_BUS,2,w)]);return {p:`<span class="em">${w[1]}</span>`,say:'이 그림의 낱말은 무엇일까요?',o:o.map(x=>({h:`<span class="rvbig sm">${x[0]}</span>`,ok:x===w})),good:`${w[0]}!`}}],
-   ['그림 고르기',()=>{const w=pick(RV_BUS),o=shuf([w,...rvPick(RV_BUS,2,w)]);return {p:`<div class="rvw">${w[0]}</div>`,say:`${w[0]}는 어느 그림일까요?`,o:o.map(x=>({h:`<span class="em sm">${x[1]}</span>`,ok:x===w})),good:`맞아요, ${w[0]}!`}}]]}];
-let RVS={t:null,v:'home',i:0,q:null,n:0,ok:0,miss:0,qi:0,lock:false,last:''};
-function rvSay(o){if(!o)return;if(o.say)speak(o.say);if(o.sayEn){if(o.say)setTimeout(()=>speakEn(o.sayEn,true),50);else speakEn(o.sayEn)}}
-function rvOpen(){$('rv').hidden=false;RVS.v='home';rvRender();speak('문센 복습! 무엇을 복습할까요?')}
-function rvClose(){sgStop();$('rv').hidden=true;$('rv').innerHTML='';if(crOn)return crOpen();try{speechSynthesis.cancel()}catch(e){}}
-function rvBar(title,back){return `<div class="wsbar"><button class="wsx" data-r="${back}" aria-label="${back==='x'?'닫기':'뒤로'}">${back==='x'?'✕':'◀'}</button><b class="wst">${title}</b><span class="wsst">★ ${STARS}</span>${RVS.v==='quiz'||RVS.v==='card'?'<button class="wsx" data-r="say" aria-label="다시 듣기">🔊</button>':''}</div>`}
-function rvRender(){const e=$('rv'),T=RVT.find(t=>t.id===RVS.t);let h='';
- if(RVS.v==='songs'||RVS.v==='play')h=sgView();
- else if(RVS.v==='home'){h=rvBar('문센 복습','x')+`<div class="rvhome"><button class="rvt sgt" data-r="songs"><span class="rvic"><span class="em">🎵</span></span><b>수업 노래</b><small>${SGS.length?SGS.length+'곡 듣기':'노래 불러오기'}</small></button>${RVT.map(t=>`<button class="rvt" data-t="${t.id}"><span class="rvic">${t.ic}</span><b>${t.t}</b><small>${t.sub}</small></button>`).join('')}</div>`}
- else if(RVS.v==='topic'){h=rvBar(T.t,'home')+`<div class="rvmenu">${T.cards?`<button class="rvm" data-r="card"><span class="em sm">🃏</span>카드 보기</button>`:''}${T.board?`<button class="rvm" data-r="board"><span class="em sm">💯</span>100판 보기</button>`:''}${T.quiz.map((q,i)=>`<button class="rvm q" data-qz="${i}"><span class="em sm">❓</span>${q[0]}</button>`).join('')}${sgTopicBtns(T)}</div>`}
- else if(RVS.v==='card'){const C=T.cards(),c=C[RVS.i];h=rvBar(T.t+' · 카드','topic')+`<div class="rvstage"><button class="arw" data-r="prev" aria-label="이전">◀</button><button class="rvcard" data-r="say">${c.h}</button><button class="arw go" data-r="next" aria-label="다음">▶</button></div><div class="rvdots">${RVS.i+1} / ${C.length}</div>`}
- else if(RVS.v==='board'){let b='';for(let i=1;i<=100;i++)b+=`<button data-nb="${i}" class="${i%10===0?'ten':''}">${i}</button>`;h=rvBar('1부터 100까지','topic')+`<div class="rvboard">${b}</div><p class="rvtip">숫자를 누르면 읽어 줘요</p>`}
- else if(RVS.v==='quiz'){const q=RVS.q;h=rvBar(T.t+' · '+T.quiz[RVS.qi][0],'topic')+`<div class="rvprog">${Array.from({length:10},(_,i)=>`<i class="${i<RVS.n?'on':i===RVS.n?'now':''}"></i>`).join('')}</div><button class="rvq" data-r="say">${q.p}</button><div class="rvopts${q.o.length>3?' four':''}">${q.o.map((o,i)=>`<button data-o="${i}">${o.h}</button>`).join('')}</div>`}
- else if(RVS.v==='end'){h=rvBar(T.t,'topic')+`<div class="rvend"><span class="em">${RVS.ok>=8?'🏆':RVS.ok>=5?'🌟':'💪'}</span><b>10문제 중 ${RVS.ok}개를 한 번에 맞혔어요!</b><div class="rvmenu"><button class="rvm q" data-qz="${RVS.qi}">한 번 더</button><button class="rvm" data-r="topic">다른 놀이</button></div></div>`}
- e.innerHTML=h}
-function rvNewQ(){const T=RVT.find(t=>t.id===RVS.t);let q,g=0;do{q=T.quiz[RVS.qi][1]();g++}while(q.p===RVS.last&&g<8);RVS.last=q.p;RVS.q=q;RVS.miss=0;RVS.lock=false;rvRender();rvSay(q)}
-function rvAnswer(i,btn){const q=RVS.q;if(RVS.lock||!q)return;const o=q.o[i];
- if(o.ok){RVS.lock=true;btn.classList.add('ok');const first=!RVS.miss;if(first){RVS.ok++;STARS+=1;try{localStorage.setItem(SK,STARS)}catch(e){}$('bub').textContent='★ '+STARS}
-  try{const e=logDay(),v=e.a.rv||(e.a.rv=[0,0]);v[first?0:1]++;const T=RVT.find(t=>t.id===RVS.t),w='rv|'+T.t;e.w=e.w.filter(x=>x!==w);e.w.push(w);if(e.w.length>18)e.w.shift();logSave()}catch(x){}
-  sfx('pop');const pr=['딩동댕!','맞았어요!','잘했어요!','최고!'][Math.floor(Math.random()*4)];speak(pr+(q.good?' '+q.good:''));if(q.goodEn)setTimeout(()=>speakEn(q.goodEn,true),60);
-  setTimeout(()=>{if(RVS.v!=='quiz')return;RVS.n++;if(RVS.n>=10){crHit('rv');crBack('rv',4200);RVS.v='end';rvRender();sfx('tada');speak(`다 했어요! 10문제 중 ${RVS.ok}개를 한 번에 맞혔어요`)}else rvNewQ()},q.goodEn?2300:1700)}
- else{RVS.miss++;btn.classList.add('no');btn.disabled=true;sfx('blub');speak(RVS.miss>=2?'정답은 반짝이는 거예요':'다시 골라 볼까요?');if(RVS.miss>=2){const k=q.o.findIndex(x=>x.ok);const b=$('rv').querySelector(`[data-o="${k}"]`);if(b)b.classList.add('hint')}}}
-function rvCardSay(){const T=RVT.find(t=>t.id===RVS.t),c=T.cards()[RVS.i];if(c.say)speak(c.say);if(c.en)(c.say?setTimeout(()=>speakEn(c.en,true),50):speakEn(c.en))}
-/* ===== 수업 노래: 부모님 기기에 있는 MP3를 이 기기에만 저장해서 틀어 줘요 (서버로 올리지 않아요) ===== */
-const SG_META=[['인사','👋'],['체조','🤸'],['뻐꾸기','🐦'],['자음모음','🌍','flag'],['자음','🔤','flag'],['모음','🔡','flag'],['거미','🕷️'],['루돌프','🦌'],['한글버스','🚌','bus'],['공룡','🦖'],['알파벳','🔠','abc'],['Here','🔺','shape'],['리틀패럿','🦜','abc'],['5대양','🌏','earth'],['국기','🚩','world'],['임금','👑','hanja'],['꽃','🌸','hanja'],['수창','💯','num']];
-let SGS=[],sgDB=null,sgMem=false,sgCur=-1,sgFrom='songs',sgMsg='';
-const sgAu=new Audio();sgAu.preload='auto';
-const sgTitle=n=>n.replace(/\.(mp3|m4a|wav|ogg|aac)$/i,'').replace(/^\d+\s*[-_.]?\s*/,'').replace(/\s*\(별\)|\(별\)/,'').trim();
-const sgNum=n=>{const m=n.match(/^(\d+)/);return m?+m[1]:999};
-function sgInfo(n){const m=SG_META.find(x=>n.includes(x[0]));return {ic:m?m[1]:'🎵',topic:m&&m[2]||''}}
-function sgOpenDB(){return new Promise(res=>{if(sgDB)return res(sgDB);try{const r=indexedDB.open('kkoma-songs',1);r.onupgradeneeded=()=>r.result.createObjectStore('s',{keyPath:'name'});r.onsuccess=()=>{sgDB=r.result;res(sgDB)};r.onerror=()=>res(null)}catch(e){res(null)}})}
-async function sgLoad(){const db=await sgOpenDB();if(!db){sgMem=true;return}
- await new Promise(res=>{try{const q=db.transaction('s').objectStore('s').getAll();q.onsuccess=()=>{if(!sgMem||!SGS.length)SGS=q.result||[];res()};q.onerror=res}catch(e){res()}});sgSort()}
-function sgSort(){SGS.sort((a,b)=>sgNum(a.name)-sgNum(b.name)||a.name.localeCompare(b.name))}
-async function sgPut(list){const db=await sgOpenDB();
- for(const s of list){const i=SGS.findIndex(x=>x.name===s.name);if(i>=0)SGS[i]=s;else SGS.push(s)}sgSort();
- if(!db){sgMem=true;return}
- try{await new Promise((res,rej)=>{const t=db.transaction('s','readwrite');list.forEach(s=>t.objectStore('s').put(s));t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}catch(e){sgMem=true}
- try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
-async function sgClear(){sgStop();SGS=[];const db=await sgOpenDB();if(db)try{db.transaction('s','readwrite').objectStore('s').clear()}catch(e){}}
-/* zip 풀기: 브라우저 기본 기능(DecompressionStream)만 사용 */
-function sgName(bytes,utf){const n=new TextDecoder('utf-8').decode(bytes);if(utf||!n.includes(String.fromCharCode(65533)))return n.normalize('NFC');try{return new TextDecoder('euc-kr').decode(bytes).normalize('NFC')}catch(e){return n}}
-async function sgUnzip(file){const buf=await file.arrayBuffer(),v=new DataView(buf),u8=new Uint8Array(buf),out=[];
- let e=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65600);i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
- if(e<0)throw new Error('zip');let p=v.getUint32(e+16,true);const cnt=v.getUint16(e+10,true);
- for(let k=0;k<cnt;k++){if(v.getUint32(p,true)!==0x02014b50)break;
-  const fl=v.getUint16(p+8,true),meth=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
-  const full=sgName(u8.subarray(p+46,p+46+nl),fl&0x800);p+=46+nl+xl+cl;
-  const base=full.split('/').pop();if(full.includes('__MACOSX')||base.startsWith('._')||!/\.(mp3|m4a|wav|ogg|aac)$/i.test(base))continue;
-  const ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),raw=buf.slice(ds,ds+cs);let blob;
-  if(meth===0)blob=new Blob([raw]);else if(meth===8)blob=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();else continue;
-  out.push({name:base,blob:new Blob([blob],{type:'audio/mpeg'})})}
- return out}
-async function sgFiles(files){const list=[];sgMsg='불러오는 중…';rvRender();
- for(const f of files){try{if(/\.zip$/i.test(f.name)||f.type.includes('zip'))list.push(...await sgUnzip(f));else if(/^audio\//.test(f.type)||/\.(mp3|m4a|wav|ogg|aac)$/i.test(f.name))list.push({name:f.name.normalize('NFC'),blob:f})}catch(e){}}
- if(list.length){await sgPut(list);sgMsg=`${list.length}곡을 넣었어요!`+(sgMem?' (이 기기 저장이 막혀 있어서 창을 닫으면 사라져요)':'');sfx('tada')}else sgMsg='노래 파일을 찾지 못했어요. MP3나 ZIP 파일을 골라 주세요.';
- if(RVS.v==='songs')rvRender()}
-function sgPlay(i){const s=SGS[i];if(!s)return;try{speechSynthesis.cancel()}catch(e){}
- if(sgAu.src)URL.revokeObjectURL(sgAu.src);sgAu.src=URL.createObjectURL(s.blob);sgCur=i;sgAu.play().catch(()=>{});RVS.v='play';rvRender()}
-function sgStop(){try{sgAu.pause()}catch(e){}}
-sgAu.addEventListener('play',()=>{const e=$('rv').querySelector('.sgplay');if(e)e.classList.add('on');const b=$('rv').querySelector('[data-r="sgpp"]');if(b)b.textContent='⏸'});
-sgAu.addEventListener('pause',()=>{const e=$('rv').querySelector('.sgplay');if(e)e.classList.remove('on');const b=$('rv').querySelector('[data-r="sgpp"]');if(b)b.textContent='▶'});
-sgAu.addEventListener('ended',()=>{try{const e=logDay(),v=e.a.rv||(e.a.rv=[0,0]);const w='rv|수업 노래';e.w=e.w.filter(x=>x!==w);e.w.push(w);if(e.w.length>18)e.w.shift();logSave()}catch(x){}});
-sgAu.addEventListener('timeupdate',()=>{const b=$('rv').querySelector('.sgbar i');if(b&&sgAu.duration)b.style.width=(100*sgAu.currentTime/sgAu.duration)+'%'});
-function sgList(ix){return ix.map(i=>{const s=SGS[i],f=sgInfo(s.name);return `<button class="sgi${i===sgCur?' cur':''}" data-sg="${i}"><span class="em sm">${f.ic}</span><b>${sgTitle(s.name)}</b></button>`}).join('')}
-function sgView(){
- if(RVS.v==='play'){const s=SGS[sgCur],f=sgInfo(s.name),on=!sgAu.paused;
-  return rvBar('수업 노래',sgFrom)+`<div class="sgplay${on?' on':''}"><div class="sgdance"><span class="em">${f.ic}</span><span class="sgpet">🐥</span></div><b class="sgname">${sgTitle(s.name)}</b><div class="sgbar"><i></i></div><div class="sgctl"><button class="arw" data-r="sgprev" aria-label="앞 노래">⏮</button><button class="arw go sgpp" data-r="sgpp" aria-label="재생/멈춤">${on?'⏸':'▶'}</button><button class="arw" data-r="sgnext" aria-label="다음 노래">⏭</button></div></div>`}
- const has=SGS.length;
- return rvBar('수업 노래','home')+`<div class="sgwrap">${has?`<div class="sglist">${sgList(SGS.map((_,i)=>i))}</div>`:`<div class="sgempty"><span class="em">🎵</span><b>아직 노래가 없어요</b><p>어른이 문센에서 받은 노래 파일(MP3 여러 개 또는 ZIP 한 개)을 한 번만 불러오면 돼요.<br>노래는 <b>이 기기 안에만</b> 저장되고 인터넷에 올라가지 않아요. 다른 기기에서는 그 기기에서 한 번 더 불러와 주세요.</p></div>`}
- <div class="sgadd"><label class="rvm sgload"><span class="em sm">📂</span>${has?'노래 더 넣기':'노래 파일 불러오기'}<input type="file" id="sgfile" accept=".mp3,.m4a,.zip,audio/*,application/zip" multiple hidden></label>${has?'<button class="sgdel" data-r="sgdel">노래 모두 지우기</button>':''}</div>${sgMsg?`<p class="rvtip">${sgMsg}</p>`:''}</div>`}
-function sgTopicBtns(T){const ix=SGS.map((s,i)=>[s,i]).filter(([s])=>sgInfo(s.name).topic===T.id).map(x=>x[1]);
- return ix.map(i=>`<button class="rvm sgm" data-sg="${i}"><span class="em sm">🎵</span>${sgTitle(SGS[i].name)}</button>`).join('')}
-$('rv').addEventListener('change',e=>{if(e.target.id==='sgfile'&&e.target.files.length){const fs=[...e.target.files];e.target.value='';sgFiles(fs)}});
-sgLoad();
-$('rv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.t){RVS.t=d.t;RVS.v='topic';rvRender();speak(RVT.find(t=>t.id===d.t).t);return}
- if(d.qz!=null){clearTimeout(crT);RVS.qi=+d.qz;RVS.v='quiz';RVS.n=0;RVS.ok=0;RVS.last='';rvNewQ();return}
- if(d.o!=null){rvAnswer(+d.o,b);return}
- if(d.sg!=null){sgFrom=RVS.v==='topic'?'topic':'songs';sgPlay(+d.sg);return}
- if(d.nb){const n=+d.nb;speak(String(n));b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');return}
- const r=d.r;if(!r)return;
- if(RVS.v==='play'&&['x','home','topic','songs'].includes(r))sgStop();
- if(r==='songs'){RVS.v='songs';sgMsg='';rvRender();speak('수업 노래! 듣고 싶은 노래를 눌러요');return}
- if(r==='sgpp'){if(sgAu.paused)sgAu.play().catch(()=>{});else sgAu.pause();return}
- if(r==='sgprev'||r==='sgnext'){const n=SGS.length;sgPlay((sgCur+(r==='sgnext'?1:n-1))%n);return}
- if(r==='sgdel'){if(confirm('이 기기에 넣은 노래를 모두 지울까요?')){sgClear();sgMsg='';rvRender()}return}
- if(r==='x')rvClose();else if(r==='home'){RVS.v='home';rvRender()}else if(r==='topic'){RVS.v='topic';rvRender()}
- else if(r==='card'){RVS.v='card';RVS.i=0;rvRender();rvCardSay()}else if(r==='board'){RVS.v='board';rvRender();speak('1부터 100까지! 숫자를 눌러 봐요')}
- else if(r==='prev'||r==='next'){const n=RVT.find(t=>t.id===RVS.t).cards().length;RVS.i=(RVS.i+(r==='next'?1:n-1))%n;rvRender();rvCardSay()}
- else if(r==='say'){if(RVS.v==='quiz')rvSay(RVS.q);else rvCardSay()}});
-
 /* ===== 낱말 만들기: 글자 블록 / 자음+모음 ===== */
 const WD_L='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',WD_V='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
 const wdSplit=c=>{const k=c.charCodeAt(0)-0xAC00;return [WD_L[Math.floor(k/588)],WD_V[Math.floor(k%588/28)],k%28]};
@@ -2310,20 +2114,20 @@ $('wd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  if('wdx' in d)return wdClose();if('wdsay' in d)return speak(WDS.w+'. '+wdAsk());if('wdagain' in d)return wdRound();
  if(d.wdlv){if(WDS.lv!==d.wdlv){WDS.lv=d.wdlv;wdRound()}return}if(d.wo!=null)wdPick(+d.wo,b)});
 
-/* ===== 오늘의 코스: 학습지 3장 → 낱말 만들기 → 문센 복습 → 도장 ===== */
+/* ===== 오늘의 코스: 학습지 3장 → 낱말 만들기 → 도장 ===== */
 let crOn=false,crT=0;
-const CRN=[['ws','학습지 3장',3],['wd','낱말 만들기',1],['rv','문센 복습 퀴즈',1]];
+const CRN=[['ws','학습지 3장',3],['wd','낱말 만들기',1]];
 function crNextWs(){const a=WSWK.indexOf(WSD.wk||2);for(const w of [...WSWK.slice(a),...WSWK.slice(0,a)]){const n=wsNext(w);if(n)return [w,n[0],n[1]]}return null}
 const crCnt=k=>k==='ws'&&!crNextWs()?3:Math.min(CR.n[k]||0,CRN.find(x=>x[0]===k)[2]);
 const crNow=()=>CRN.findIndex(x=>crCnt(x[0])<x[2]);
 function crSave(){try{localStorage.setItem(CK,JSON.stringify(CR))}catch(e){}}
 /* 놀이에서 한 가지를 마칠 때마다 불러요. 코스로 들어온 게 아니어도 오늘 한 것으로 세요 */
-function crHit(k){crFix();CR.n[k]=(CR.n[k]||0)+1;
- if(crNow()<0&&!CR.st.includes(CR.d)){CR.st.push(CR.d);if(CR.st.length>120)CR.st.shift();STARS+=3;try{localStorage.setItem(SK,STARS)}catch(e){}$('bub').textContent='★ '+STARS;CR.fresh=1}crSave()}
+function crHit(k){crFix();CR.n[k]=(CR.n[k]||0)+1;crStamp();crSave()}
+function crStamp(){if(crNow()<0&&!CR.st.includes(CR.d)){CR.st.push(CR.d);if(CR.st.length>120)CR.st.shift();STARS+=3;try{localStorage.setItem(SK,STARS)}catch(e){}$('bub').textContent='★ '+STARS;CR.fresh=1}}
 /* 코스 중이고 이 단계를 다 했으면 코스 길로 돌아가요 */
 function crBack(k,ms){if(!crOn||crCnt(k)<CRN.find(x=>x[0]===k)[2])return false;clearTimeout(crT);crT=setTimeout(()=>{if(crOn)crOpen()},ms);return true}
 function crHide(){clearTimeout(crT);$('cr').hidden=true;$('cr').innerHTML=''}
-function crOpen(){clearTimeout(crT);crFix();if(!$('ws').hidden){wsStore();wsCur=null;$('ws').hidden=true;$('ws').innerHTML=''}if(!$('wd').hidden)wdHide();if(!$('rv').hidden){sgStop();$('rv').hidden=true;$('rv').innerHTML=''}
+function crOpen(){clearTimeout(crT);crFix();crStamp();crSave();if(!$('ws').hidden){wsStore();wsCur=null;$('ws').hidden=true;$('ws').innerHTML=''}if(!$('wd').hidden)wdHide();
  crOn=true;$('cr').hidden=false;crRender();const i=crNow(),nm=S.kname?callName()+', ':'';
  if(i<0){if(CR.fresh){delete CR.fresh;crSave();sfx('tada');speak(nm+'오늘의 코스를 다 했어요! 도장 꾹! 별 세 개를 더 받았어요');party(true)}else speak(nm+'오늘 코스는 다 했어요. 내일 또 만나요!')}
  else speak(nm+(i||crCnt('ws')?'다음은 ':'오늘은 ')+CRN[i][1]+'! 초록 단추를 눌러요')}
@@ -2335,8 +2139,7 @@ function crRender(){const now=crNow(),all=now<0,t=new Date(),mon=new Date(t);mon
  <div class="crk"><h3>이번 주 도장 <small>모두 ${CR.st.length}개</small></h3><div class="crds">${wk}</div></div></div>`}
 function crGo(){const i=crNow();if(i<0)return;const k=CRN[i][0];crHide();
  if(k==='ws'){const n=crNextWs();WSD.wk=n[0];$('ws').hidden=false;wsShow(...n)}
- else if(k==='wd')wdOpen();
- else{const dn=Math.floor(Date.now()/864e5),T=RVT[dn%RVT.length];$('rv').hidden=false;RVS.t=T.id;RVS.qi=rnd(T.quiz.length);RVS.v='quiz';RVS.n=0;RVS.ok=0;RVS.last='';rvNewQ()}}
+ else wdOpen()}
 $('cr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c==='go')crGo();else{crOn=false;crHide();S.open='mode';sheet();rail()}});
 
 /* ===== 숫자 놀이터: 만지면서 세고, 담고, 더하고, 빼는 놀이. 5문제를 풀면 로켓이 별나라에 도착해요 ===== */
@@ -2416,7 +2219,7 @@ function syMerge(V){if(!V||typeof V!=='object')return;const r=k=>typeof V[k]==='
  const rv=r('kkoma-lv-v1');if(rv&&typeof rv==='object'){let c=false;for(const k in rv)if(!LVS[k]&&rv[k]&&typeof rv[k]==='object'){LVS[k]=rv[k];c=true}if(c){ch=true;try{localStorage.setItem('kkoma-lv-v1',JSON.stringify(LVS))}catch(e){}}}
  const rm=r(MK);if(rm&&rm.d===today()&&rm.c&&rm.done){misFix();let c=false;for(const k in rm.c)if((+rm.c[k]||0)>(MIS.c[k]||0)){MIS.c[k]=+rm.c[k];c=true}for(const k in rm.done)if(!MIS.done[k]){MIS.done[k]=1;c=true}if(c){ch=true;try{localStorage.setItem(MK,JSON.stringify(MIS))}catch(e){}}}
  const rn=r(NK);if(rn&&rn.lv&&typeof rn.lv==='object'){let c=false;const p=Math.floor(+rn.p)||0;if(p>NM.p){NM.p=p;c=true}for(const g in NMM)if(NM.lv[g]===undefined&&rn.lv[g]!==undefined){NM.lv[g]=Math.min(2,Math.max(0,+rn.lv[g]||0));c=true}if(c){ch=true;nmSave()}}
- const rc=r(CK);if(rc&&Array.isArray(rc.st)){crFix();let c=false;rc.st.forEach(d=>{if(typeof d==='string'&&/^[\d-]{8,10}$/.test(d)&&!CR.st.includes(d)){CR.st.push(d);c=true}});if(rc.d===CR.d&&rc.n)for(const k of ['ws','wd','rv'])if((+rc.n[k]||0)>(CR.n[k]||0)){CR.n[k]=+rc.n[k];c=true}if(c){ch=true;crSave();if(!$('cr').hidden)crRender()}}
+ const rc=r(CK);if(rc&&Array.isArray(rc.st)){crFix();let c=false;rc.st.forEach(d=>{if(typeof d==='string'&&/^[\d-]{8,10}$/.test(d)&&!CR.st.includes(d)){CR.st.push(d);c=true}});if(rc.d===CR.d&&rc.n)for(const k of ['ws','wd'])if((+rc.n[k]||0)>(CR.n[k]||0)){CR.n[k]=+rc.n[k];c=true}if(c){ch=true;crSave();if(!$('cr').hidden)crRender()}}
  const rp=r(PK);if(rp&&typeof rp==='object'){let c=false;if(typeof rp.kname==='string'&&rp.kname&&!S.kname){S.kname=rp.kname.slice(0,4);c=true}
   if(SYFRESH){['help','limit','music','voice'].forEach(k=>{if(rp[k]!==undefined&&typeof rp[k]===typeof S[k]&&rp[k]!==S[k]){S[k]=rp[k];c=true}});SYFRESH=false}if(c){ch=true;saveSt()}}
  if(ch){$('bub').textContent='★ '+STARS;if(S.open)sheet();if(!$('ws').hidden&&!wsCur)wsList(false)}}
