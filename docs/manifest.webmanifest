@@ -5,7 +5,11 @@
  "lang": "ko",
  "start_url": "./",
  "scope": "./",
- "display": "standalone",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
  "background_color": "#ffd34d",
  "theme_color": "#ffd34d",
  "icons": [

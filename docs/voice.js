@@ -1,6 +1,6 @@
 /* 꼬미 목소리: 미리 만들어 둔 AI 음성(voice/<이름>/)을 이어서 들려줘요. 없는 말(아이 이름 등)만 폰 음성으로 읽어요 */
 (()=>{
-const V=[['a','밝은 목소리'],['b','차분한 목소리'],['c','남자 목소리 1'],['d','남자 목소리 2'],['phone','폰 기본 음성']].filter(x=>x[0]==='phone'||(window.KKVO||'abcd').includes(x[0])),KEY='kkoma-voice-v1';
+const V=[['a','밝은 목소리'],['phone','폰 기본 음성']].filter(x=>x[0]==='phone'||(window.KKVO||'a').includes(x[0])),KEY='kkoma-voice-v1';
 let cur='a';try{const v=localStorage.getItem(KEY);if(V.some(x=>x[0]===v))cur=v}catch(e){}
 const U=['','일','이','삼','사','오','육','칠','팔','구'],N1=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉'],N10=['','열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'];
 const sino=n=>n===0?'영':n>999?String(n):(n>=100?(n>=200?U[n/100|0]:'')+'백':'')+(n%100>=10?(n%100>=20?U[(n%100)/10|0]:'')+'십':'')+U[n%10];

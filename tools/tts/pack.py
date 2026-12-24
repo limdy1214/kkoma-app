@@ -2,7 +2,7 @@
 import json,sys,os,hashlib,glob
 w=sys.argv[1];out=sys.argv[2] if len(sys.argv)>2 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../docs/voice')
 C=json.load(open(w+'/corpus.json'))
-for v in 'abcd':
+for v in (sys.argv[3] if len(sys.argv)>3 else 'a'):
     o=f'{out}/{v}';os.makedirs(o,exist_ok=True);[os.remove(f) for f in glob.glob(o+'/*')]
     packs=[];clips={};buf=b'';items=[];grp=None;miss=0
     def flush():

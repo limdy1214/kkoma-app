@@ -110,6 +110,13 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 .rec2 div{border:3px solid var(--line);border-radius:14px;padding:6px;text-align:center;font-size:15px}
 .rec2 b{display:block;font-size:24px;color:var(--acc)}
 .sheet h2{font-size:21px;font-weight:400;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.rsb button[data-rs]{color:#c22d22}
+#gx{position:fixed;inset:0;z-index:99;background:#2a1f3dcc;display:flex;align-items:center;justify-content:center;padding:20px}#gx[hidden]{display:none}
+#gx>div{background:var(--card);border:4px solid var(--line);border-radius:28px;padding:24px;width:min(420px,100%);text-align:center;display:grid;gap:16px;justify-items:center}
+#gx svg{width:110px;height:110px}#gx b{font-size:28px;font-weight:400}#gx p{margin:0;color:var(--soft);font-size:16px;line-height:1.5}
+#gx .go{width:100%;min-height:72px;font-size:28px;border-radius:22px;border:4px solid var(--line);background:#22b35a;color:#fff}
+#gx .hold{position:relative;overflow:hidden;min-height:48px;padding:0 20px;font-size:16px;border-radius:16px;border:2px solid var(--soft);background:none;color:var(--soft);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gx .hold i{position:absolute;inset:0;background:#ff5a4e55;transform:scaleX(0);transform-origin:left}#gx .hold.on i{transform:scaleX(1);transition:transform 3s linear}
 .phcr{margin-top:14px;color:var(--soft);font-size:14px}.phcr summary{padding:10px 2px;cursor:pointer}.phcr ul{margin:0;padding-left:18px;overflow-wrap:anywhere}.phcr a{color:inherit}
 .sheet h3{font-size:16px;font-weight:400;color:var(--soft);margin:12px 2px 6px}
 .x{width:44px;height:44px;border-radius:14px;border:3px solid var(--line);font-size:20px}
@@ -1517,11 +1524,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&S.open){S.open='';sheet();ra
 const close='<button class="x" data-x aria-label="닫기">✕</button>';
 const swBtn=(c,n)=>`<button data-c="${c}" style="background:${c}" aria-label="${n}" title="${n}" aria-pressed="${!S.rainbow&&S.color===c}"></button>`;
 /* 사진·그림 출처 */
+/* 기록 지우기: 지운 때(RK)를 같이 저장해서, 다른 기기에 남은 옛 기록이 되살아나지 않게 해요. s=별만, a=모두 */
+const RK='kkoma-reset-v1',RBK='kkoma-undo-v1';let RS={s:0,a:0};try{const v=JSON.parse(localStorage.getItem(RK));if(v)RS={s:+v.s||0,a:+v.a||0}}catch(e){}
+let rsArm='',syDead=false;const rsUndo=()=>{try{return JSON.parse(localStorage.getItem(RBK))}catch(e){return null}};
+const GDK='kkoma-guard-v1',inApp=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches;let gPref=1,gOff=false,gCW=null,gT=0,gWas=inApp();try{if(localStorage.getItem(GDK)==='0')gPref=0}catch(e){}
 const phEsc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const phCr=()=>`<details class="phcr"><summary>사진·그림 출처</summary><p>사진은 <a href="https://storage.googleapis.com/openimages/web/index.html" target="_blank" rel="noopener">Open Images</a>에 실린 <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> 사진이에요. 배경을 지우고 크기를 줄였고 일부는 색을 바꿨어요. 그림은 Microsoft Fluent Emoji (MIT)예요.</p><ul>${PHOC.map(c=>`<li>${c[0]}: <a href="${phEsc(c[2])}" target="_blank" rel="noopener">${phEsc(c[3])}</a>, ${phEsc(c[1])}</li>`).join('')}</ul></details>`;
 function sheet(){const sh=$('sheet'),k=S.open;sh.hidden=$('scrim').hidden=!k;if(!k)return;let h='';
  sh.classList.toggle('home',k==='mode');
- if(k==='mode')h=`<h2>무엇을 하고 놀까?${close}</h2><p class="hello"><svg viewBox="0 0 100 100" aria-hidden="true">${$('pet').querySelector('svg').innerHTML}</svg>${S.kname?callName()+', ':''}꼬미랑 같이 놀자! 모은 별 ★ ${STARS}</p><div class="modes"><button data-m="cr" class="feat crb"><svg viewBox="0 0 64 64"><path d="M12 52C12 36 52 44 52 28S30 16 22 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="12" cy="52" r="7" fill="#22b35a" stroke="currentColor" stroke-width="4"/><path d="M20 26V6l16 6-16 6" fill="#ff5a4e" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg><span>오늘의 코스<small>${crMenu()}</small></span></button>${MODES.map(m=>`<button data-m="${m[0]}"${m[0]==='story'?' class="feat"':''} aria-pressed="${S.mode===m[0]}"><svg viewBox="0 0 64 64">${MI[m[0]]}</svg>${m[1]}</button>`).join('')}</div><details${S.adm?' open':''}><summary>어른 설정 (도움·시간 알림)</summary><h3>따라 그리기 도움</h3><div class="seg"><button data-help="1" aria-pressed="${S.help===1}">쉽게 (어린 아이)</button><button data-help="0" aria-pressed="${S.help===0}">꼼꼼하게</button></div><h3>놀이 시간 알림 <small>(어른용)</small></h3><div class="seg">${[[0,'끄기'],[10,'10분'],[20,'20분'],[30,'30분']].map(([v,n])=>`<button data-limit="${v}" aria-pressed="${S.limit===v}">${n}</button>`).join('')}</div><h3>아이 이름 <small>(이 기기에만 저장 · 꼬미가 불러 주고, 한글 낱말에서 써 볼 수 있어요)</small></h3><input id="kname" class="kname" maxlength="4" value="${(S.kname||'').replace(/[<>&"]/g,'')}" placeholder="예: 지우" autocomplete="off"><p class="muted" id="knote">${S.kname&&!okWord(S.kname)?'이 이름은 아직 따라 쓰기를 지원하지 않아요 (부르기는 돼요)':''}</p><h3>기록 저장 <small>(별·학습지·리포트)</small></h3><p class="muted">${SYON?'☁️ claude.ai 계정에 저장 중이에요. 같은 계정으로 로그인한 다른 기기·브라우저에서도 이어서 할 수 있어요.':'이 기기에만 저장돼요. claude.ai에 로그인한 상태로 열면 다른 기기와 기록이 이어져요.'}</p>${mvHtml()}<h3>학습 리포트 <small>(오늘 무엇을 배웠는지 · 아이와 나눌 이야기)</small></h3><button class="wide" data-rep>리포트 보기</button>${window.KKVOICE?KKVOICE.html():''}<h3>배경 음악</h3><div class="seg"><button data-mu="1" aria-pressed="${!!S.music}">켜기</button><button data-mu="0" aria-pressed="${!S.music}">끄기</button></div>${phCr()}</details>`;
+ if(k==='mode')h=`<h2>무엇을 하고 놀까?${close}</h2><p class="hello"><svg viewBox="0 0 100 100" aria-hidden="true">${$('pet').querySelector('svg').innerHTML}</svg>${S.kname?callName()+', ':''}꼬미랑 같이 놀자! 모은 별 ★ ${STARS}</p><div class="modes"><button data-m="cr" class="feat crb"><svg viewBox="0 0 64 64"><path d="M12 52C12 36 52 44 52 28S30 16 22 16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/><circle cx="12" cy="52" r="7" fill="#22b35a" stroke="currentColor" stroke-width="4"/><path d="M20 26V6l16 6-16 6" fill="#ff5a4e" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg><span>오늘의 코스<small>${crMenu()}</small></span></button>${MODES.map(m=>`<button data-m="${m[0]}"${m[0]==='story'?' class="feat"':''} aria-pressed="${S.mode===m[0]}"><svg viewBox="0 0 64 64">${MI[m[0]]}</svg>${m[1]}</button>`).join('')}</div><details${S.adm?' open':''}><summary>어른 설정 (도움·시간 알림)</summary><h3>따라 그리기 도움</h3><div class="seg"><button data-help="1" aria-pressed="${S.help===1}">쉽게 (어린 아이)</button><button data-help="0" aria-pressed="${S.help===0}">꼼꼼하게</button></div><h3>놀이 시간 알림 <small>(어른용)</small></h3><div class="seg">${[[0,'끄기'],[10,'10분'],[20,'20분'],[30,'30분']].map(([v,n])=>`<button data-limit="${v}" aria-pressed="${S.limit===v}">${n}</button>`).join('')}</div><h3>아이 이름 <small>(이 기기에만 저장 · 꼬미가 불러 주고, 한글 낱말에서 써 볼 수 있어요)</small></h3><input id="kname" class="kname" maxlength="4" value="${(S.kname||'').replace(/[<>&"]/g,'')}" placeholder="예: 지우" autocomplete="off"><p class="muted" id="knote">${S.kname&&!okWord(S.kname)?'이 이름은 아직 따라 쓰기를 지원하지 않아요 (부르기는 돼요)':''}</p><h3>기록 저장 <small>(별·학습지·리포트)</small></h3><p class="muted">${SYON?'☁️ claude.ai 계정에 저장 중이에요. 같은 계정으로 로그인한 다른 기기·브라우저에서도 이어서 할 수 있어요.':'이 기기에만 저장돼요. claude.ai에 로그인한 상태로 열면 다른 기기와 기록이 이어져요.'}</p>${mvHtml()}${rsHtml()}<h3>학습 리포트 <small>(오늘 무엇을 배웠는지 · 아이와 나눌 이야기)</small></h3><button class="wide" data-rep>리포트 보기</button>${window.KKVOICE?KKVOICE.html():''}<h3>배경 음악</h3><div class="seg"><button data-mu="1" aria-pressed="${!!S.music}">켜기</button><button data-mu="0" aria-pressed="${!S.music}">끄기</button></div>${gHtml()}${phCr()}</details>`;
  if(k==='pick'&&S.mode==='story'){h=`<h2>어떤 이야기를 들을까?${close}</h2><div class="slist">${STORIES.map((st,i)=>{const t=tpN(st.ic);return `<button data-sto="${i}" class="${DONE['t:'+i]?'done':''}" aria-pressed="${S.sto===i}"><svg viewBox="0 0 600 600" aria-hidden="true">${picFill(t)}<path d="${t.s.map(x=>x[1]).join('')}" fill="none" stroke="#2a1f3d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>${st.t}</button>`}).join('')}</div><p class="muted">꼬미가 이야기를 읽어 줘요. 중간중간 나오는 문제를 맞히면 다음 이야기로 넘어가요. 끝까지 들으면 별을 더 받아요!</p>`}
  else if(k==='pick'){
   if(S.mode==='draw'||S.mode==='color'){
@@ -2181,7 +2192,37 @@ $('nm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
   nmBad(b,NR.miss?'같이 세어 봐요. 반짝이는 게 정답이에요':'다시 세어 볼까요?');if(NR.miss>=2)nmHint()}});
 
 /* ===== 다른 기기·브라우저와 기록 맞추기 (claude.ai 같은 계정으로 로그인해서 열면) ===== */
-const SYK=[SK,DK,WSK,LGK,'kkoma-lv-v1',MK,PK,CK,NK];let syRef=null,syLast='',syBusy=false,syAgain=false,syReady=false,syRemote=null;
+const SYK=[SK,DK,WSK,LGK,'kkoma-lv-v1',MK,PK,CK,NK,RK],RSK=SYK.filter(k=>k!==PK&&k!==RK);
+const rsSave=()=>{try{localStorage.setItem(RK,JSON.stringify(RS))}catch(e){}};
+function rsBak(t){try{const v={};RSK.forEach(k=>{const x=localStorage.getItem(k);if(x!=null)v[k]=x});v[SK]=String(STARS);localStorage.setItem(RBK,JSON.stringify({t,n:STARS,v}))}catch(e){}}
+function rsPut(v){syDead=true;try{RSK.forEach(k=>typeof v[k]==='string'?localStorage.setItem(k,v[k]):localStorage.removeItem(k));if(v[SK]==null)localStorage.setItem(SK,'0')}catch(e){}rsSave();location.reload()}
+function rsHtml(){const u=rsUndo(),b=(k,t)=>`<button data-rs="${k}">${rsArm===k?'한 번 더 누르면 지워요':t}</button>`;return `<h3>기록 지우기 <small>(어른이 시험해 본 기록을 지울 때)</small></h3><div class="seg rsb">${b('s','별만 0으로')}${b('a','모든 기록 지우기')}</div><p class="muted">모든 기록은 별, 완성 표시, 학습지, 리포트, 도장이에요. 그림첩과 아이 이름은 남아요. 구글로 로그인했다면 다른 기기에서도 같이 지워져요.</p>${u?`<button class="wide" data-rs="u">${rsArm==='u'?'한 번 더 누르면 되돌려요':u.t==='s'?`지운 별 ★ ${+u.n||0} 되돌리기`:`지우기 전 기록(★ ${+u.n||0})으로 되돌리기`}</button>`:''}`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rs]');if(!b)return;e.stopPropagation();e.preventDefault();const k=b.dataset.rs;S.adm=1;if(rsArm!==k){rsArm=k;sheetKeep();return}rsArm='';const now=Date.now(),u=rsUndo();
+ if(k==='s'){rsBak('s');RS.s=now;STARS=0}
+ else if(k==='a'){rsBak('a');RS={s:now,a:now};rsPut({});return}
+ else if(u&&u.t==='s'){STARS+=+u.n||0;RS.s=now;try{localStorage.removeItem(RBK)}catch(x){}}
+ else if(u){RS={s:now,a:now};try{localStorage.removeItem(RBK)}catch(x){}rsPut(u.v||{});return}
+ try{localStorage.setItem(SK,STARS)}catch(x){}rsSave();$('bub').textContent='★ '+STARS;sheetKeep();toast(k==='s'?'별을 0으로 지웠어요':'별을 되돌렸어요');syPush()},true);
+function sheetKeep(){const y=$('sheet').scrollTop;sheet();const d=$('sheet').querySelector('details');if(d)d.open=true;$('sheet').scrollTop=y}
+/* 나가기 막기: 설치한 앱에서 뒤로가기를 누르면 바로 꺼지지 않고 물어봐요. 나가기는 3초 꾹 */
+const gOn=()=>gPref&&!gOff&&gWas;
+function gArm(){if(!gOn())return;if(window.CloseWatcher&&!gCW)try{gCW=new CloseWatcher();gCW.onclose=()=>{gCW=null;if(gOn()){gAsk();gArm()}}}catch(e){gCW=null}
+ if(!(history.state&&history.state.kk))try{history.pushState({kk:1},'')}catch(e){}}
+addEventListener('popstate',()=>{if(gOn()&&!(history.state&&history.state.kk)){gAsk();gArm()}});
+function gFull(){if(!gOn()||document.fullscreenElement||!/Android/.test(navigator.userAgent)||matchMedia('(display-mode: fullscreen)').matches)return;const a=document.activeElement;if(a&&a.tagName==='INPUT')return;try{const p=document.documentElement.requestFullscreen({navigationUI:'hide'});p&&p.catch(()=>{})}catch(e){}}
+document.addEventListener('click',()=>{gArm();gFull()},true);
+document.body.insertAdjacentHTML('beforeend',`<div id="gx" hidden role="dialog" aria-modal="true" aria-label="앱 나가기"></div>`);
+function gAsk(done){const g=$('gx');g.hidden=false;g.innerHTML=`<div><svg viewBox="0 0 100 100" aria-hidden="true">${$('pet').querySelector('svg').innerHTML}</svg>${done?'<b>이제 나갈 수 있어요</b><p>뒤로가기나 홈을 누르면 나가요.</p>':'<b>더 놀까요?</b>'}<button class="go" data-gx="go">계속 놀기</button>${done?'':'<button class="hold" data-gx="hold"><i></i>어른: 3초 꾹 누르면 나가기</button>'}</div>`;if(!done)speak('더 놀까요?')}
+$('gx').addEventListener('click',e=>{const b=e.target.closest('[data-gx]');if(b&&b.dataset.gx==='go'){gOff=false;$('gx').hidden=true;gArm()}});
+$('gx').addEventListener('contextmenu',e=>e.preventDefault());
+$('gx').addEventListener('pointerdown',e=>{const b=e.target.closest('.hold');if(!b)return;b.classList.add('on');clearTimeout(gT);gT=setTimeout(gExit,3000)});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>{clearTimeout(gT);const b=$('gx').querySelector('.hold');if(b)b.classList.remove('on')}));
+function gExit(){gOff=true;if(gCW){try{gCW.destroy()}catch(e){}gCW=null}gAsk(1);const x=document.fullscreenElement?document.exitFullscreen().catch(()=>{}):Promise.resolve();x.then(()=>{if(history.state&&history.state.kk)history.back();setTimeout(()=>{try{window.close()}catch(e){}},300)})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gOff){gOff=false;$('gx').hidden=true;gArm()}});
+function gHtml(){return !gWas?'':`<h3>나가기 막기 <small>(뒤로가기를 눌러도 앱이 안 꺼져요)</small></h3><div class="seg"><button data-gd="1" aria-pressed="${!!gPref}">켜기</button><button data-gd="0" aria-pressed="${!gPref}">끄기</button></div><button class="wide" data-gd="x">앱 나가기</button><p class="muted">홈 버튼까지 막으려면 폰 설정에서 '앱 고정'을 찾아 켠 다음, 최근 앱 화면에서 이 앱의 아이콘을 눌러 고정해 주세요.</p>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gd]');if(!b)return;e.stopPropagation();const v=b.dataset.gd;if(v==='x'){gAsk();return}gPref=+v;try{localStorage.setItem(GDK,v)}catch(x){}if(gPref)gArm();else{if(gCW){gCW.destroy();gCW=null}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(history.state&&history.state.kk)history.back()}sheetKeep()},true);
+gArm();
+let syRef=null,syLast='',syBusy=false,syAgain=false,syReady=false,syRemote=null;
 const syJ=s=>{try{return JSON.parse(s)}catch(e){return null}};
 function syLocal(){const o={};SYK.forEach(k=>{let v=null;try{v=localStorage.getItem(k)}catch(e){}if(k===SK)v=String(STARS);else if(k===DK)v=JSON.stringify(DONE);else if(k===WSK)v=JSON.stringify({done:WSD.done||{},wk:WSD.wk||2});if(v==null)return;o[k]=v});return o}
 /* 설치형 앱으로 기록 옮기기: 기록은 주소의 # 뒤에만 담겨서 서버로 가지 않아요 */
@@ -2189,8 +2230,9 @@ function mvUrl(){let b='';new TextEncoder().encode(JSON.stringify(syLocal())).fo
 function mvHtml(){return window.KKACCT||location.hostname.endsWith('github.io')?'':`<p class="muted">폰에 설치하는 앱이 생겼어요. 지금 기록(★ ${STARS})을 앱으로 옮길 수 있어요. 여기 기록은 그대로 남아요.</p><div class="seg"><a class="mva" href="https://limdy1214.github.io/kkoma-app/" target="_blank" rel="noopener">앱으로 기록 옮기기</a><button data-mvc>옮기기 주소 복사</button></div>`}
 document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('.mva');if(m){m.href=mvUrl();return}const b=e.target.closest&&e.target.closest('[data-mvc]');if(!b)return;e.stopPropagation();const no=()=>b.textContent='복사가 안 돼요';try{navigator.clipboard.writeText(mvUrl()).then(()=>b.textContent='복사했어요! 크롬에 붙여넣기',no)}catch(x){no()}},true);
 function syDate(d){const [m,dd]=String(d).split('/').map(Number),n=new Date();let t=new Date(n.getFullYear(),m-1,dd);if(t-n>864e5)t=new Date(n.getFullYear()-1,m-1,dd);return +t}
-function syMerge(V){if(!V||typeof V!=='object')return;const r=k=>typeof V[k]==='string'?syJ(V[k]):null;let ch=false;
- const rs=+r(SK)||0;if(rs>STARS){STARS=rs;ch=true;try{localStorage.setItem(SK,STARS)}catch(e){}}
+function syMerge(V,add){if(!V||typeof V!=='object'||syDead)return;const r=k=>typeof V[k]==='string'?syJ(V[k]):null;let ch=false;
+ const rr=r(RK)||{},ra=+rr.a||0,rz=+rr.s||0;if(!add){if(ra<RS.a)return;if(ra>RS.a){rsBak('a');RS={s:rz,a:ra};rsPut(V);return}}
+ const rs=+r(SK)||0;if(!add&&rz>RS.s){RS.s=rz;rsSave();if(STARS!==rs){STARS=rs;ch=true;try{localStorage.setItem(SK,STARS)}catch(e){}}}else if((add||rz===RS.s)&&rs>STARS){STARS=rs;ch=true;try{localStorage.setItem(SK,STARS)}catch(e){}}
  const rd=r(DK);if(rd&&typeof rd==='object'){let c=false;for(const k in rd)if(!DONE[k]){DONE[k]=1;c=true}if(c){ch=true;try{localStorage.setItem(DK,JSON.stringify(DONE))}catch(e){}}}
  const rw=r(WSK);if(rw&&rw.done&&typeof rw.done==='object'){let c=false;for(const k in rw.done){const v=rw.done[k];if(v===1&&WSD.done[k]!==1||v&&!WSD.done[k]){WSD.done[k]=v===1?1:'h';c=true}}if(c){ch=true;wsSave()}}
  const rl=r(LGK);if(Array.isArray(rl)){let c=false;rl.forEach(e=>{if(!e||typeof e.d!=='string'||!e.a)return;let l=LOG.find(x=>x.d===e.d);if(!l){LOG.push({d:e.d,a:e.a,w:Array.isArray(e.w)?e.w:[],m:+e.m||0});c=true;return}
@@ -2204,7 +2246,7 @@ function syMerge(V){if(!V||typeof V!=='object')return;const r=k=>typeof V[k]==='
  const rp=r(PK);if(rp&&typeof rp==='object'){let c=false;if(typeof rp.kname==='string'&&rp.kname&&!S.kname){S.kname=rp.kname.slice(0,4);c=true}
   if(SYFRESH){['help','limit','music','voice'].forEach(k=>{if(rp[k]!==undefined&&typeof rp[k]===typeof S[k]&&rp[k]!==S[k]){S[k]=rp[k];c=true}});SYFRESH=false}if(c){ch=true;saveSt()}}
  if(ch){$('bub').textContent='★ '+STARS;if(S.open)sheet();if(!$('ws').hidden&&!wsCur)wsList(false)}}
-function syPush(){if(!syRef||!syReady)return;if(syRemote)syMerge(syRemote);const o=syLocal(),s=JSON.stringify(o);if(s===syLast)return;if(syBusy){syAgain=true;return}syBusy=true;
+function syPush(){if(!syRef||!syReady||syDead)return;if(syRemote)syMerge(syRemote);const o=syLocal(),s=JSON.stringify(o);if(s===syLast)return;if(syBusy){syAgain=true;return}syBusy=true;
  syRef.set({v:o}).then(()=>{syLast=s}).catch(e=>{if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='quota_exceeded')){syRef=null;SYON=false}}).finally(()=>{syBusy=false;if(syAgain){syAgain=false;syPush()}})}
 (async()=>{try{if(!window.claude||typeof window.claude.use!=='function')return;const db=await window.claude.use('db'),us=await window.claude.use('user');if(!db||!us)return;const id=await us.id();if(!id)return;
  const ref=db.doc('data/users/'+id+'/kkoma');
