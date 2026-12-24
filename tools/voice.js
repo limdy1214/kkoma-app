@@ -1,0 +1,42 @@
+/* 꼬미 목소리: 미리 만들어 둔 AI 음성(voice/<이름>/)을 이어서 들려줘요. 없는 말(아이 이름 등)만 폰 음성으로 읽어요 */
+(()=>{
+const V=[['a','밝은 목소리'],['b','차분한 목소리'],['c','남자 목소리 1'],['d','남자 목소리 2'],['phone','폰 기본 음성']].filter(x=>x[0]==='phone'||(window.KKVO||'abcd').includes(x[0])),KEY='kkoma-voice-v1';
+let cur='a';try{const v=localStorage.getItem(KEY);if(V.some(x=>x[0]===v))cur=v}catch(e){}
+const U=['','일','이','삼','사','오','육','칠','팔','구'],N1=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉'],N10=['','열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'];
+const sino=n=>n===0?'영':n>999?String(n):(n>=100?(n>=200?U[n/100|0]:'')+'백':'')+(n%100>=10?(n%100>=20?U[(n%100)/10|0]:'')+'십':'')+U[n%10];
+const cnt=n=>n===0?'영':(n>=100?sino(n-n%100):'')+(N10[(n%100)/10|0]+N1[n%10]).replace(/하나$/,'한').replace(/둘$/,'두').replace(/셋$/,'세').replace(/넷$/,'네').replace(/스물$/,'스무');
+/* 숫자와 기호를 읽는 말로: 5개→다섯 개, 3주차→삼주차, ㄱ(기역)→기역 */
+const norm=t=>String(t).replace(/[ㄱ-ㅎㅏ-ㅣ]\(([가-힣]+)\)/g,'$1').replace(/(\d+) ?(개|번|장|마리|시)/g,(_,n,u)=>cnt(+n)+' '+u).replace(/\d+/g,n=>sino(+n)).replace(/ *· */g,', ').replace(/ *\(([^)]*)\)/g,', $1').replace(/\b[A-Z] [a-z], /g,'').replace(/[“”"]/g,'').replace(/\s+/g,' ');
+const key=s=>s.replace(/·/g,',').replace(/[.!?,~“”"…\s]+$/,'').replace(/^[\s“”"]+/,'').replace(/\s+/g,' ');
+const sents=t=>(norm(t).match(/[^.!?]+[.!?]*/g)||[]).map(s=>s.trim()).filter(s=>key(s));
+/* 문장이 있으면 문장째, 없으면 쉼표로 나눠서, 그래도 없으면 폰 음성 */
+function plan(t,has){const o=[];for(const s of sents(t)){if(has(key(s))){o.push({k:key(s),gap:.22});continue}
+  const c=s.split(',').map(x=>x.trim()).filter(x=>key(x));if(c.length>1)c.forEach((x,i)=>o.push(has(key(x))?{k:key(x),gap:i<c.length-1?.1:.22}:{t:x,gap:.05}));else o.push({t:s,gap:.1})}
+ const m=[];for(const x of o){const l=m[m.length-1];if(x.t&&l&&l.t)l.t+=' '+x.t;else m.push(x)}return m}
+const IX={},PK={};let AC=null,run=0,src=null,tail=Promise.resolve(),stopNow=()=>{};
+const url=(v,f)=>'voice/'+v+'/'+f;
+/* 받은 소리는 폰에 저장해 두고 다음엔 거기서 꺼내요 */
+async function get(u){let c=null;try{c=await caches.open('kkoma-voice');const m=await c.match(u);if(m)return m}catch(e){}const r=await fetch(u);if(!r.ok)throw 0;if(c)try{await c.put(u,r.clone())}catch(e){}return r}
+const idx=v=>IX[v]||(IX[v]={p:get(url(v,'index.json?'+(window.KKVIX||''))).then(r=>r.json()).then(j=>IX[v].j=j).catch(()=>{setTimeout(()=>{delete IX[v]},15000);return null})});
+const pack=(v,f)=>{const u=url(v,f);return PK[u]||(PK[u]=get(u).then(r=>r.arrayBuffer()).catch(()=>{delete PK[u];return null}))};
+const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+const bufs=new Map();
+async function clip(v,k){const id=v+k;if(bufs.has(id))return bufs.get(id);const j=IX[v]&&IX[v].j,c=j&&j.clips[k];if(!c)return null;const d=await wait(pack(v,j.packs[c[0]]),3000);if(!d)return null;
+ try{const b=await AC.decodeAudioData(d.slice(c[1],c[1]+c[2]));bufs.set(id,b);if(bufs.size>120)bufs.delete(bufs.keys().next().value);return b}catch(e){return null}}
+const phone=t=>new Promise(r=>{const ss=window.speechSynthesis;if(!ss)return r();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;const v=ss.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;const T=setTimeout(r,1500+t.length*350);stopNow=()=>{clearTimeout(T);r()};u.onend=u.onerror=()=>{clearTimeout(T);r()};ss.speak(u)});
+const play=(b,gap)=>new Promise(r=>{const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);src=s;const T=setTimeout(r,(b.duration+gap)*1000+400);stopNow=()=>{clearTimeout(T);r()};s.onended=()=>{clearTimeout(T);setTimeout(r,gap*1000)};s.start()});
+function stop(){run++;try{src&&src.stop()}catch(e){}src=null;try{speechSynthesis.cancel()}catch(e){}stopNow()}
+async function go(t,me){const v=cur;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')await wait(AC.resume(),300)}catch(e){}
+ if(me!==run)return;if(!AC||AC.state!=='running')return;const j=v==='phone'?null:await wait(idx(v).p,2500);if(me!==run)return;
+ const has=k=>!!(j&&Object.prototype.hasOwnProperty.call(j.clips,k)),P=j?plan(t,has):[{t:norm(t),gap:.1}];
+ P.forEach(x=>x.b=x.k?clip(v,x.k):null);
+ for(const x of P){const b=x.b?await x.b:null;if(me!==run)return;if(b)await play(b,x.gap);else{A.miss&&A.miss(x.t||x.k);await phone(x.t||x.k)}if(me!==run)return}}
+/* 와이파이 등에서는 나머지 소리 묶음도 미리 받아 둬서 인터넷 없이도 나와요 */
+async function warm(){const v=cur;if(v==='phone')return;const j=await idx(v).p;if(!j)return;await pack(v,j.packs[0]);try{const c=await caches.open('kkoma-voice');for(const r of await c.keys()){const x=new URL(r.url),m=/voice\/(\w)\/([^/]+)$/.exec(x.pathname);if(m&&(m[2].endsWith('.bin')?m[1]===v&&!j.packs.includes(m[2]):x.search!=='?'+(window.KKVIX||'')))c.delete(r)}}catch(e){}const n=navigator.connection;if(n&&(n.saveData||n.type==='cellular'))return;for(const f of j.packs.slice(1)){if(cur!==v)return;const u=url(v,f);if(!PK[u]){await pack(v,f)}}}
+const A=window.KKVOICE={plan,key,sents,stop,cur:()=>cur,list:V,
+ say(t,q){if(!t)return;if(!q){stop();const me=run;tail=go(t,me)}else{const me=run;tail=tail.then(()=>me===run?go(t,me):0)}tail.catch(()=>{})},
+ set(v){if(!V.some(x=>x[0]===v))return;cur=v;try{localStorage.setItem(KEY,v)}catch(e){}warm()},
+ html:()=>`<h3>꼬미 목소리 <small>(AI로 만든 목소리예요)</small></h3><div class="seg vsel">${V.map(x=>`<button data-vo="${x[0]}" aria-pressed="${x[0]===cur}">${x[1]}</button>`).join('')}</div>`};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vo]');if(!b)return;e.stopPropagation();A.set(b.dataset.vo);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));A.say('안녕! 나는 꼬미야. 오늘은 무엇을 하고 놀까요?')},true);
+addEventListener('load',()=>setTimeout(warm,1500));
+})();

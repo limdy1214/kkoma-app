@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:512,height:512}});await p.goto('file://'+require('path').resolve(__dirname,'../src/index.html')+'');await p.waitForTimeout(400);
+const h=await p.evaluate(()=>{const s=document.querySelector('#pet svg');return `<svg viewBox="${s.getAttribute('viewBox')}" style="position:absolute;left:13%;top:12%;width:74%;height:74%;overflow:visible">${document.querySelector('#imst defs').outerHTML}${s.innerHTML}</svg>`});
+for(const n of [192,512]){await p.setViewportSize({width:n,height:n});await p.setContent(`<body style="margin:0;background:#8fd3ff">${h}`);await p.screenshot({path:require('path').resolve(__dirname,'../docs/icon-'+n+'.png')})}await b.close()})();
