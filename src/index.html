@@ -259,7 +259,7 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 .subs button[aria-pressed=true]{background:var(--acc);color:#fff}
 .lt.shp button svg{width:70%;height:70%}
 /* 짝 맞추기 카드 */
-.mem{position:absolute;inset:5%;display:none;gap:3%;z-index:1}
+.mem{position:absolute;inset:5%;display:none;gap:3%;z-index:1;grid-auto-rows:minmax(0,1fr)}
 .memon .mem{display:grid}
 .mus{position:absolute;inset:15% 4% 4%;display:none;flex-direction:column;align-items:center;justify-content:space-evenly;gap:3%;z-index:1;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .muson .mus{display:flex}
@@ -308,8 +308,8 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 .talk{margin:0;padding-left:20px;line-height:1.5;font-size:15px}.talk li{margin:4px 0}
 .wk{display:flex;gap:6px;align-items:flex-end;height:110px}.wk>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px}
 .wk i{display:block;width:70%;min-height:3px;background:var(--acc);border-radius:6px 6px 0 0}.wk b{font-size:13px}.wk small{color:var(--soft)}
-.mc{border-radius:18px;border:5px solid #2a1f3d;background:#ff5a4e;display:grid;place-items:center;color:#fff;font-size:clamp(28px,8cqw,70px);padding:6%;box-shadow:0 5px 0 #2a1f3d33}
-.mc svg{width:100%;height:100%}
+.mc{border-radius:18px;border:5px solid #2a1f3d;background:#ff5a4e;display:grid;place-items:center;color:#fff;font-size:clamp(28px,8cqw,70px);padding:0;min-width:0;min-height:0;position:relative;overflow:hidden;box-shadow:0 5px 0 #2a1f3d33}
+.mc svg{position:absolute;left:6%;top:6%;width:88%;height:88%}
 .mc.up{background:#fff8e6;animation:flip .3s}
 .mc.ok{background:#e4f8ea;border-color:var(--go)}
 @keyframes flip{from{transform:scaleX(.05)}to{transform:none}}
