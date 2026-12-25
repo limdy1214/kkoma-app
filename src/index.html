@@ -81,7 +81,7 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 @keyframes march{to{stroke-dashoffset:-20}}
 .quiz .layer canvas{visibility:hidden}
 .choices{position:absolute;left:0;right:0;bottom:5%;display:none;justify-content:center;gap:4%}
-.quiz .choices{display:flex}
+.quiz .choices{display:flex}.choices,.choices button,.mem,.mc{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.nmq button,.wdo{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .choices button{width:24%;aspect-ratio:1.2;border-radius:22px;border:5px solid #2a1f3d;background:#fff8e6;color:#2a1f3d;font-size:clamp(28px,7cqw,64px)}
 .choices button.no{animation:shake .4s}
 @keyframes shake{25%{translate:-8px}75%{translate:8px}}
@@ -1136,12 +1136,12 @@ function newGQ0(){const T=S.tsub,q={id:++GID,m:gqKey()};if(S.mode==='music'){mus
  S.gq=q}
 function memRender(){const q=S.gq,m=$('mem');if(!q||!q.cards){m.innerHTML='';return}const n=q.cards.length,cols=n===6?3:4;m.style.gridTemplateColumns=`repeat(${cols},1fr)`;
  m.innerHTML=q.cards.map((c,i)=>`<button class="mc${c.up||c.ok?' up':''}${c.ok?' ok':''}" data-mi="${i}" aria-label="${c.up||c.ok?STK[c.k][0]:'카드 '+(i+1)}">${c.up||c.ok?stkSvg(c.k):'?'}</button>`).join('')}
-$('mem').onclick=e=>{const b=e.target.closest('.mc');if(!b||S.busy)return;const q=S.gq,i=+b.dataset.mi,c=q.cards[i];if(c.up||c.ok||q.open.length>1)return;
+$('mem').onclick=e=>{const b=e.target.closest('.mc');if(!b||S.busy)return;const q=S.gq,i=+b.dataset.mi,c=q.cards[i];if(c.up||c.ok)return;if(q.open.length>1){if(!q.cl)return;q.cl()}
  c.up=1;q.open.push(i);sfx('pop');memRender();
  if(q.open.length===2){q.tries++;const[x,y]=q.open.map(j=>q.cards[j]);
   if(x.k===y.k){x.ok=y.ok=1;x.up=y.up=0;q.open=[];q.found++;setTimeout(()=>{speak(STK[x.k][0]+'! 찾았다');memRender();
     if(q.found*2===q.cards.length){party();sfx('tada');markDone('m:'+Date.now()%1e6);toast(`다 찾았어요! ${q.tries}번 만에`,1);S.busy=true;setTimeout(()=>{S.busy=false;newGQ();render()},2600)}},250)}
-  else setTimeout(()=>{x.up=y.up=0;q.open=[];memRender()},950)}};
+  else{const T=setTimeout(()=>q.cl&&q.cl(),950);q.cl=()=>{clearTimeout(T);q.cl=null;x.up=y.up=0;q.open=[];if(S.gq===q)memRender()}}}};
 
 /* ---------- 맞춤 난이도 (잘하면 보기 3개, 어려워하면 보기 2개) ---------- */
 const LVK=()=>S.mode+':'+(S.mode==='music'?S.msub:S.mode==='think'?S.tsub:S.mode==='number'?S.nsub:S.mode==='abc'?S.asub:S.mode==='hangul'?S.hsub+'-'+S.hset:'');
@@ -2211,6 +2211,17 @@ function gArm(){if(!gOn())return;if(window.CloseWatcher&&!gCW)try{gCW=new CloseW
 addEventListener('popstate',()=>{if(gOn()&&!(history.state&&history.state.kk)){gAsk();gArm()}});
 function gFull(){if(!gOn()||document.fullscreenElement||!/Android/.test(navigator.userAgent)||matchMedia('(display-mode: fullscreen)').matches)return;const a=document.activeElement;if(a&&a.tagName==='INPUT')return;try{const p=document.documentElement.requestFullscreen({navigationUI:'hide'});p&&p.catch(()=>{})}catch(e){}}
 document.addEventListener('click',()=>{gArm();gFull()},true);
+/* 고르기 단추는 손이 닿는 순간 바로 눌려요. 아이는 손가락이 밀리거나 다른 손이 닿아 있어서 보통 클릭으로는 자주 놓쳐요 */
+const FTB='#choices button,#mem .mc,#nm .nmq button,#wd .wdo',FTW='#choices,#mem,#nm .nmq,#wd .wdopts',ftId=new Set();let ftUp=0,ftOn=false;
+function ftFind(e){const t=e.target;if(!t.closest)return null;const b=t.closest(FTB);if(b)return b;if(t.closest('button,a,input,canvas,.sheet'))return null;
+ let m=null,md=30;for(const w of document.querySelectorAll(FTW)){const r=w.getBoundingClientRect();if(!r.width||e.clientX<r.left-30||e.clientX>r.right+30||e.clientY<r.top-30||e.clientY>r.bottom+30)continue;
+  for(const x of w.querySelectorAll('button')){if(!x.matches(FTB))continue;const q=x.getBoundingClientRect(),d=Math.hypot(Math.max(q.left-e.clientX,0,e.clientX-q.right),Math.max(q.top-e.clientY,0,e.clientY-q.bottom));if(q.width&&d<md){const o=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(o&&x.contains(o)){md=d;m=x}}}}return m}
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;const b=ftFind(e);if(!b)return;const w=b.closest('.nmq,#wd');if(w&&w.scrollHeight>w.clientHeight+2)return;
+ if(ftId.size>30)ftId.clear();ftId.add(e.pointerId);ftOn=true;b.click()},true);
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,e=>{if(ftId.has(e.pointerId)){ftUp=Date.now();ftOn=false}},true));
+/* 이미 누른 걸로 친 손가락의 늦은 클릭은 버려요 */
+addEventListener('click',e=>{if(!e.isTrusted||e.pointerType==='mouse')return;if(e.pointerId>0?ftId.has(e.pointerId):ftOn||Date.now()-ftUp<500){e.stopImmediatePropagation();e.preventDefault();gArm();gFull()}},true);
+addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(FTW))e.preventDefault()});
 document.body.insertAdjacentHTML('beforeend',`<div id="gx" hidden role="dialog" aria-modal="true" aria-label="앱 나가기"></div>`);
 function gAsk(done){const g=$('gx');g.hidden=false;g.innerHTML=`<div><svg viewBox="0 0 100 100" aria-hidden="true">${$('pet').querySelector('svg').innerHTML}</svg>${done?'<b>이제 나갈 수 있어요</b><p>뒤로가기나 홈을 누르면 나가요.</p>':'<b>더 놀까요?</b>'}<button class="go" data-gx="go">계속 놀기</button>${done?'':'<button class="hold" data-gx="hold"><i></i>어른: 3초 꾹 누르면 나가기</button>'}</div>`;if(!done)speak('더 놀까요?')}
 $('gx').addEventListener('click',e=>{const b=e.target.closest('[data-gx]');if(b&&b.dataset.gx==='go'){gOff=false;$('gx').hidden=true;gArm()}});
