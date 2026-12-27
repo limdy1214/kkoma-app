@@ -34,6 +34,11 @@ g='ws';for(const w of WSWK){for(let d=0;d<5;d++){add(w+'주차 '+(d+1)+'일 차�
 for(let i=1;i<=12;i++){add(i+'개는 잘했어요!');add(i+'개 맞았어요!')}
 ['학습지를 해 볼까요?','선 밖으로 많이 나갔어요. 지우개로 지우고 점선 위로 다시 그려 봐요','노란 곳의 점선을 끝까지 따라 그려 봐요','노란 그림을 다시 이어 볼까요?','노란 곳을 다시 볼까요? 틀린 표시는 지우개로 지워요','고쳐서 다 맞았어요!','다시 해서 해냈어요!','다 맞았어요!','참 잘했어요!','최고예요!','멋지게 해냈어요!','별 스티커를 받았어요','오늘의 코스를 다 했어요! 도장 꾹! 별 세 개를 더 받았어요','오늘 코스는 다 했어요. 내일 또 만나요!'].forEach(add);
 Object.values(CRD).forEach(c=>['다음은 ','오늘은 '].forEach(p=>add(p+c[0]+'! 초록 단추를 눌러요')));['어려웠던 문제를 모두 해냈어요!','다시 만난 문제를 다 풀었어요!'].forEach(add);
+g='jong';add('자음과 모음에 받침까지 넣어서 글자를 만들어요!');WD_JONG.forEach(w=>[...w].forEach(c=>{const [l,v,t]=wdSplit(c),b=wdJoin(l,v),n=wdName(l);add(c+'! 어떤 자음일까요?');add(c);add(n);add(wdName(v));if(t){add(n+'에 어떤 모음을 더하면 '+jo(b,'이','가')+' 될까요?');add(b);add(b+'에 어떤 받침을 넣으면 '+jo(c,'이','가')+' 될까요?');add(wdName(WD_T[t])+' 받침')}else add(n+'에 어떤 모음을 더하면 '+c+'가 될까요?')}));
+g='sh';SHK.forEach(([k])=>{for(let n=1;n<=5;n++){add(k+' '+nmK(n)+'를 담아요!');add(k+' '+nmK(n))}});for(let n=1;n<=5;n++)add('동전 '+nmK(n)+'를 내요!');['가게에 왔어요!','담아요','한 개에 동전 하나!','모두 몇 개인지 세어서 동전을 내요!','값을 더하면 모두 얼마일까요? 동전을 내요!','잘 담았어요!','다른 게 들어 있어요. 바구니에서 누르면 빠져요','조금 모자라요','너무 많아요','다시 세어 볼까요?','딱 맞아요! 고맙습니다! 또 오세요!','장보기를 다 했어요!','다음 단계가 열렸어요!','참 잘했어요!'].forEach(add);
+g='sy';for(const k in SYW)SYW[k].forEach(w=>add(w[0]));['꼬미를 따라 말해 봐요!','마이크를 쓸 수 없어요. 그래도 큰 소리로 따라 말해 봐요!','잘 안 들렸어요. 조금 더 크게 말해 볼까요?','다시 한 번 말해 볼까요?','다섯 개를 모두 말했어요! 또박또박 잘했어요!'].forEach(add);PRAISE.forEach(add);
+g='room';RMI.forEach(x=>{add(x[2]);add(x[2]+'!')});['꼬미 방이에요!','선물을 고를 수 있어요!','예쁘게 꾸며 봐요!','별을 더 모으면 받을 수 있어요!','우와, 새 선물!','안녕! 내 방에 놀러 왔구나!','방이 정말 예뻐요!','고마워요!'].forEach(add);
+g='live';TPL.forEach(t=>{add('우와! '+jo(t.n,'이','가')+' 움직여요!');add(t.n+'!')});LVP.forEach(p=>add(p[1]));['내가 색칠한 그림이 움직여요! 그림을 톡 눌러 봐요','그림을 색칠하면 여기서 움직여요! 무엇을 색칠할까요?','안녕! 나는 꼬미야!'].forEach(add);
 g='stars';for(let i=0;i<=200;i++)add('별을 '+i+'개 모았어요');
 const o={};for(const k in G)o[k]=[...G[k]];return o};`+h.slice(e0);
 fs.writeFileSync(D+'h2.html',h);
@@ -41,7 +46,7 @@ fs.writeFileSync(D+'h2.html',h);
 const G=await p.evaluate(l=>H(l),lits);
 const O=await p.evaluate(G=>{const {key,sents}=KKVOICE,base=new Set,out=[];const seen=new Set;
  // 숫자 나열은 쉼표 조각으로 이어 붙여요
- const small=new Set;for(const k of ['core','hangul','abc','wd'])for(const t of G[k]||[])if(!/[,.!?]/.test(t)&&t.length<=8)small.add(key(t));
+ const small=new Set;for(const k of ['core','hangul','abc','wd','jong','sh'])for(const t of G[k]||[])if(!/[,.!?]/.test(t)&&t.length<=8)small.add(key(t));
  for(const g in G)for(const t of G[g])for(const s of sents(t)){const c=s.split(',').map(x=>x.trim()).filter(Boolean);let L=[s];if(c.length>1&&c.every(x=>small.has(key(x))))L=c;for(const x of L){const k=key(x);if(!seen.has(k)&&!/^[A-Za-z+.(]/.test(k)&&!/undefined|○/.test(k)){seen.add(k);out.push({g,k,t:x})}}}return out},G);
 fs.writeFileSync(D+'corpus_new.json',JSON.stringify(O,null,0));const c={};O.forEach(x=>{c[x.g]=(c[x.g]||0)+1});console.log(O.length,c,'chars',O.reduce((a,x)=>a+x.k.length,0));
 console.log('digits/latin',O.filter(x=>/[0-9A-Za-z]/.test(x.t)).length,O.filter(x=>/[A-Za-z○<>=+×]|undefined|null/.test(x.t)).slice(0,30).map(x=>x.t));
