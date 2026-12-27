@@ -33,7 +33,7 @@ g='wd';WD_ALL.forEach(w=>{add('이건 '+jo(w,'이에요','예요')+'.');add(w+'!
 g='ws';for(const w of WSWK){for(let d=0;d<5;d++){add(w+'주차 '+(d+1)+'일 차례예요');for(let s=0;s<3;s++){const p=wsPage(w,d,s);add(p.title);add(p.ins.replace(/○표/g,'동그라미'))}}add(w+'주차를 다 했어요! 다른 주차를 골라요')}
 for(let i=1;i<=12;i++){add(i+'개는 잘했어요!');add(i+'개 맞았어요!')}
 ['학습지를 해 볼까요?','선 밖으로 많이 나갔어요. 지우개로 지우고 점선 위로 다시 그려 봐요','노란 곳의 점선을 끝까지 따라 그려 봐요','노란 그림을 다시 이어 볼까요?','노란 곳을 다시 볼까요? 틀린 표시는 지우개로 지워요','고쳐서 다 맞았어요!','다시 해서 해냈어요!','다 맞았어요!','참 잘했어요!','최고예요!','멋지게 해냈어요!','별 스티커를 받았어요','오늘의 코스를 다 했어요! 도장 꾹! 별 세 개를 더 받았어요','오늘 코스는 다 했어요. 내일 또 만나요!'].forEach(add);
-CRN.forEach(c=>['다음은 ','오늘은 '].forEach(p=>add(p+c[1]+'! 초록 단추를 눌러요')));
+Object.values(CRD).forEach(c=>['다음은 ','오늘은 '].forEach(p=>add(p+c[0]+'! 초록 단추를 눌러요')));['어려웠던 문제를 모두 해냈어요!','다시 만난 문제를 다 풀었어요!'].forEach(add);
 g='stars';for(let i=0;i<=200;i++)add('별을 '+i+'개 모았어요');
 const o={};for(const k in G)o[k]=[...G[k]];return o};`+h.slice(e0);
 fs.writeFileSync(D+'h2.html',h);
