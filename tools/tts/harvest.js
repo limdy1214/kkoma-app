@@ -39,6 +39,16 @@ g='sh';SHK.forEach(([k])=>{for(let n=1;n<=5;n++){add(k+' '+nmK(n)+'를 담아요
 g='sy';for(const k in SYW)SYW[k].forEach(w=>add(w[0]));['꼬미를 따라 말해 봐요!','마이크를 쓸 수 없어요. 그래도 큰 소리로 따라 말해 봐요!','잘 안 들렸어요. 조금 더 크게 말해 볼까요?','다시 한 번 말해 볼까요?','다섯 개를 모두 말했어요! 또박또박 잘했어요!'].forEach(add);PRAISE.forEach(add);
 g='room';RMI.forEach(x=>{add(x[2]);add(x[2]+'!')});['꼬미 방이에요!','선물을 고를 수 있어요!','예쁘게 꾸며 봐요!','별을 더 모으면 받을 수 있어요!','우와, 새 선물!','안녕! 내 방에 놀러 왔구나!','방이 정말 예뻐요!','고마워요!'].forEach(add);
 g='live';TPL.forEach(t=>{add('우와! '+jo(t.n,'이','가')+' 움직여요!');add(t.n+'!')});LVP.forEach(p=>add(p[1]));['내가 색칠한 그림이 움직여요! 그림을 톡 눌러 봐요','그림을 색칠하면 여기서 움직여요! 무엇을 색칠할까요?','안녕! 나는 꼬미야!'].forEach(add);
+g='num';[5,10,20].forEach(m=>{for(let x=1;x<m;x++)if(m<20||x>10)add(sino(x)+' 더하기 '+jo(sino(m-x),'은','는')+' '+sino(m)+'!')});
+g='play';['꼬미 놀이터! 무엇을 하고 놀까요?','손가락으로 길을 따라가요!','발자국을 따라가 볼까요?','벽이에요. 다른 길로 가요!','도착! 꼬미가 신났어요!','다 했어요! 다음 단계가 열렸어요! 참 잘했어요!','어디에 담을까요?','어디에서 만날 수 있을까요?','같은 것끼리 모아요!','다시 생각해 볼까요?','모두 알맞게 담았어요!','그림을 차례대로 눌러요!','제일 먼저 일어난 일은 무엇일까요?','그다음은 무엇일까요?','음, 그 전에 무슨 일이 있었을까요?','이야기를 완성했어요!','이럴 땐 어떻게 할까요?','다른 방법을 골라 봐요.','오늘은 무슨 요일일까요?','그건 어제예요.','어제 바로 다음 날은 무슨 요일일까요?','맞아요!','창밖을 봐요. 오늘 날씨는 어때요?','밖에 나가면 추울까요, 더울까요?','꼬미가 밖에 나가요.','오늘은 안 어울려요. 다시 골라 봐요.','좋아요!','꼬미도 나갈 준비 끝! 오늘도 신나게 놀아요!','이야기를 만들어요!','새 이야기를 만들까요? 내가 만든 이야기를 다시 들을까요?','이야기가 완성됐어요!'].forEach(add);
+MZG.forEach(x=>add('꼬미를 '+x[1]));for(const k in SOK)SOK[k].forEach(n=>{add(n+'!');add(jo(n,'은','는')+' '+k+(SOP.includes(k)?'에서 만날 수 있어요!':'에 담아요!'))});
+ODS.forEach(s=>s.slice(2).forEach(x=>add(x[1])));SFQ.forEach(x=>{add(x.q);add(x.y);add(x.n);add(x.a[0]+'.');add(x.b[0]+'.');add('아니면, '+x.a[0]+'.');add('아니면, '+x.b[0]+'.')});
+WTD.forEach(d=>{add('어제는 '+jo(d,'이었어요','였어요')+'.');add('오늘은 '+d+'이에요.')});WTW.concat(WTT).forEach(x=>add(x[1]+'!'));[1,2,3].forEach(n=>add('필요한 것을 '+nmK(n)+' 골라 주세요!'));Object.keys(WTI).forEach(x=>add(x+'!'));
+MKS.forEach(x=>add(x[0]));[...MKH,...MKF,...MKT].forEach(n=>add(MKN(n)+'!'));MKP.forEach(x=>add(x[1]+'!'));MKE.forEach(x=>add(x[0]+'!'));MKH.forEach(x=>add(MKN(x)+'의 이야기!'));
+for(let i=0;i<48;i++)mkPages({h:MKH[i%8],p:i%6,f:MKF[i%8],e:i%5,t:MKT[i%6]}).forEach(x=>add(x[2]));
+try{S.kname='';S.fam='';nameL().forEach(add)}catch(e){}
+g='du';['둘이 하기! 무엇을 할까요?','같은 그림을 먼저 찾는 사람이 이겨요!','한 번씩 번갈아 가며 짝을 찾아요!','단추를 빨리 톡톡 누르면 줄이 끌려와요!','한 번 더!','와, 똑같아요!','둘 다 정말 잘했어요. 하이파이브!'].forEach(add);DUT.forEach(t=>{add(t+' 차례!');add(t+'이 이겼어요!')});DUP.forEach(n=>{add(jo(n,'을','를')+' 찾아요!');add(jo(n,'을','를')+' 찾았어요!')});
+g='bed';BDS.forEach(s=>{add(s[0]);s[2].forEach(add)});add('이제 잘 시간이에요. 조용한 이야기를 들려줄게요.');add('잘 자요.');
 g='stars';for(let i=0;i<=200;i++)add('별을 '+i+'개 모았어요');
 const o={};for(const k in G)o[k]=[...G[k]];return o};`+h.slice(e0);
 fs.writeFileSync(D+'h2.html',h);

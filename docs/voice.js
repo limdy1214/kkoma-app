@@ -13,7 +13,7 @@ const sents=t=>(norm(t).match(/[^.!?]+[.!?]*/g)||[]).map(s=>s.trim()).filter(s=>
 function plan(t,has){const o=[];for(const s of sents(t)){if(has(key(s))){o.push({k:key(s),gap:.22});continue}
   const c=s.split(',').map(x=>x.trim()).filter(x=>key(x));if(c.length>1)c.forEach((x,i)=>o.push(has(key(x))?{k:key(x),gap:i<c.length-1?.1:.22}:{t:x,gap:.05}));else o.push({t:s,gap:.1})}
  const m=[];for(const x of o){const l=m[m.length-1];if(x.t&&l&&l.t)l.t+=' '+x.t;else m.push(x)}return m}
-const IX={},PK={};let AC=null,run=0,on=null,src=null,tail=Promise.resolve(),stopNow=()=>{};
+const IX={},PK={};let AC=null,gn=null,lv=1,run=0,on=null,src=null,tail=Promise.resolve(),stopNow=()=>{};
 const url=(v,f)=>'voice/'+v+'/'+f;
 /* 받은 소리는 폰에 저장해 두고 다음엔 거기서 꺼내요 */
 async function get(u){let c=null;try{c=await caches.open('kkoma-voice');const m=await c.match(u);if(m)return m}catch(e){}const r=await fetch(u);if(!r.ok)throw 0;if(c)try{await c.put(u,r.clone())}catch(e){}return r}
@@ -24,7 +24,7 @@ const bufs=new Map();
 async function clip(v,k){const id=v+k;if(bufs.has(id))return bufs.get(id);const j=IX[v]&&IX[v].j,c=j&&j.clips[k];if(!c)return null;const d=await wait(pack(v,j.packs[c[0]]),3000);if(!d)return null;
  try{const b=await AC.decodeAudioData(d.slice(c[1],c[1]+c[2]));bufs.set(id,b);if(bufs.size>120)bufs.delete(bufs.keys().next().value);return b}catch(e){return null}}
 const phone=t=>new Promise(r=>{const ss=window.speechSynthesis;if(!ss)return r();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;const v=ss.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;const T=setTimeout(r,1500+t.length*350);stopNow=()=>{clearTimeout(T);r()};u.onend=u.onerror=()=>{clearTimeout(T);r()};ss.speak(u)});
-const play=(b,gap)=>new Promise(r=>{const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);src=s;const T=setTimeout(r,(b.duration+gap)*1000+400);stopNow=()=>{clearTimeout(T);r()};s.onended=()=>{clearTimeout(T);setTimeout(r,gap*1000)};s.start()});
+const play=(b,gap)=>new Promise(r=>{const s=AC.createBufferSource();s.buffer=b;if(!gn){gn=AC.createGain();gn.connect(AC.destination)}gn.gain.value=lv;s.connect(gn);src=s;const T=setTimeout(r,(b.duration+gap)*1000+400);stopNow=()=>{clearTimeout(T);r()};s.onended=()=>{clearTimeout(T);setTimeout(r,gap*1000)};s.start()});
 function stop(){run++;try{src&&src.stop()}catch(e){}src=null;try{speechSynthesis.cancel()}catch(e){}stopNow()}
 async function go(t,me){const v=cur;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')await wait(AC.resume(),300)}catch(e){}
  if(me!==run)return;if(!AC||AC.state!=='running')return;const j=v==='phone'?null:await wait(idx(v).p,2500);if(me!==run)return;
@@ -35,7 +35,7 @@ async function go(t,me){const v=cur;try{AC=AC||new(window.AudioContext||window.w
 async function warm(){const v=cur;if(v==='phone')return;const j=await idx(v).p;if(!j)return;await pack(v,j.packs[0]);try{const c=await caches.open('kkoma-voice');for(const r of await c.keys()){const x=new URL(r.url),m=/voice\/(\w)\/([^/]+)$/.exec(x.pathname);if(m&&(m[2].endsWith('.bin')?m[1]===v&&!j.packs.includes(m[2]):x.search!=='?'+(window.KKVIX||'')))c.delete(r)}}catch(e){}const n=navigator.connection;if(n&&(n.saveData||n.type==='cellular'))return;for(const f of j.packs.slice(1)){if(cur!==v)return;const u=url(v,f);if(!PK[u]){await pack(v,f)}}}
 const A=window.KKVOICE={plan,key,sents,stop,cur:()=>cur,list:V,
  say(t,q){if(!t)return;if(!q){stop();const me=run;tail=go(t,me)}else{const me=run;tail=tail.then(()=>me===run?go(t,me):0)}const w=tail;on=w;w.catch(()=>{}).finally(()=>{if(on===w)on=null})},
- busy:()=>!!on,
+ busy:()=>!!on,vol:v=>{lv=v;if(gn)gn.gain.value=v},
  set(v){if(!V.some(x=>x[0]===v))return;cur=v;try{localStorage.setItem(KEY,v)}catch(e){}warm()},
  html:()=>`<h3>꼬미 목소리 <small>(AI로 만든 목소리예요)</small></h3><div class="seg vsel">${V.map(x=>`<button data-vo="${x[0]}" aria-pressed="${x[0]===cur}">${x[1]}</button>`).join('')}</div>`};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vo]');if(!b)return;e.stopPropagation();A.set(b.dataset.vo);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));A.say('안녕! 나는 꼬미야. 오늘은 무엇을 하고 놀까요?')},true);
