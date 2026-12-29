@@ -1,8 +1,10 @@
 const {chromium}=require('playwright');const fs=require('fs');const D=__dirname+'/';
 let h=fs.readFileSync('/home/user/kids-draw/index.html','utf8');const e0=h.lastIndexOf('\n}\n</script>');
 const lits=[...h.matchAll(/(?:speak|toast)\(((?:[^()`]|\([^()]*\))*)\)/g)].flatMap(m=>[...m[1].matchAll(/'([^'\n]*[가-힣][^'\n]*)'/g)].map(x=>x[1]));
+/* 놀이터 새 놀이의 글 가운데 문장 부호로 끝나는 말 */
+const lits4=[['/* ===== 돈 계산 놀이:','/* 일기와 자주 하는 놀이 저장'],['/* ===== 빙고','DUG.push(']].flatMap(([a,b])=>{const i=h.indexOf(a);return [...h.slice(i,h.indexOf(b,i)).matchAll(/'([^'\n<>$]*[가-힣][^'\n<>$]*[.!?] ?)'/g)].map(m=>m[1])});
 h=h.slice(0,e0)+`
-window.H=async lits=>{const G={};let g='core';const add=t=>{if(t)(G[g]=G[g]||new Set).add(String(t))};
+window.H=async ([lits,lits4])=>{const G={};let g='core';const add=t=>{if(t)(G[g]=G[g]||new Set).add(String(t))};
 speak=t=>add(t);sfx=()=>{};party=()=>{};
 for(let i=1;i<=100;i++){add(sino(i));add(nat(i))}['영','뭘까','까지'].forEach(add);
 ['안녕! 나는 꼬미야. 오늘은 무엇을 하고 놀까요?','딩동댕!','맞았어요!','잘했어요!','최고야!','신난다!','다시 세어 볼까요?'].forEach(add);
@@ -65,12 +67,17 @@ g='pl3';PLT.forEach(t=>add(t[1]+'!'));PLG.forEach(x=>add(x[1]));{const run=(id,L
 ENQ.forEach(y=>{add(y[1]);add(y[2]+' 영어로 뭐라고 할까요?')});for(let i=0;i<=16;i++)add('딩동댕! '+nmK(i)+'!');GRI.forEach(n=>{add(jo(n,'은','는')+' 몇 개일까요?');add(jo(n,'이에요','예요')+'!')});
 LBF.forEach(x=>add(jo(x[0],'은','는')+' 물에 '+(x[2]?'떠요':'가라앉아요')+'!'));HDT.forEach(x=>add(x[0]+'!'));SSQ.forEach(s=>{add(s[0]+' 그림이 됐어요!');s[2].forEach(t=>add(t[0]+'!'))});DGL.forEach(p=>{add(p[0]+'!');p[1].forEach(x=>{add(x[0]+'!');add(x[2])})});for(const k in AWT)AWT[k].forEach(t=>add(t+'!'));
 YM.slice(1).forEach(t=>add(t+'!'));for(let i=1;i<6;i++)add(nmK(i).replace(/ 개$/,' 칸')+' 가요!');['맞았어요!','어머나!','하는 말이에요.','다시 골라 봐요!','눌러서 들어 봐요!','다른 계절에 더 어울려요.','빨강!','노랑!','파랑!','어느 말을 움직일까요?','말 두 개가 한꺼번에 집에 왔어요!','말이 집에 왔어요!','와, 잡았어요!','업었어요! 이제 같이 가요!','한 번 더!','꼬미 팀 차례! 윷을 던져요!','토끼 팀 차례!','보기와 똑같이 쌓아 봐요!','색을 고르고 칸을 눌러요.','그래프가 됐어요!','가장 적은 것은 무엇일까요?','가장 많은 것은 무엇일까요?','가장 많은 것은 가장 적은 것보다 몇 개 더 많을까요?','정말 축하해요!','꼬미 도감이에요! 놀이에서 만난 친구들이 모여요!','내가 받은 상장이에요!','한 주에 나흘 놀면 상장을 받아요!','내 작품 전시회에 온 걸 환영해요!','숨은 그림을 찾아요!','숨은 그림을 다 찾았어요!','찾았어요!','다른 곳을 다 찾았어요!','다른 숨은 블록도 세어요!','뒤에 숨은 블록도 세어요!','꼬미가 쓰는 걸 잘 봐요!','이제 따라 써 봐요!','과일과 간식이 섞여 있어요.','하나씩 눌러서 그래프에 담아 봐요!','그래프의 키를 견주어 봐요!','여기는 다 쌓았어요!','보기를 다시 봐요. 무슨 색일까요?','보기와 똑같이 쌓았어요!'].forEach(add);
+g='pl4';lits4.forEach(add);PLG.slice(-11).forEach(x=>{add(x[1]);add(x[1]+'!')});DUG.forEach(x=>add(x[1]));{const run=(id,L,n)=>{for(let i=0;i<n;i++){NM.lv[id]=L;PL={g:id,n:i%4,ok:0,miss:0,lock:false,last:[]};PLN[id](i%2===0);const q=PL.q;[q.say,q.win,q.no].forEach(add);(q.o||[]).forEach&&(q.o||[]).forEach(x=>x.no&&add(x.no));clearTimeout(plT)}};
+ for(const [id,L,n] of [['mo',0,300],['mo',1,600],['mo',2,300],['hf',0,60],['hf',1,60],['hf',2,60],['bc',0,1200],['bc',1,1200],['bc',2,150],['dy',0,40],['dy',1,40],['dy',2,150]])run(id,L,n);PL={g:'',n:0}}
+for(let i=1;i<=15;i++){add(won(i*100));add('딩동댕! '+won(i*100)+'을 딱 맞게 냈어요!')}DYQ.forEach(x=>add(dyS(x)));['엄마','아빠','할머니','할아버지','선생님','친구'].forEach(w=>add(w+'에게!'));['꼬미','엄마','아빠','할머니','할아버지','언니','오빠','누나','형','동생'].forEach(n=>{add(n+'!');add(jo(n,'을','를')+' 써요!');add(jo(n,'을','를')+' 멋지게 썼어요!');[...n].forEach(c=>add(c+'!'))});
+for(let i=1;i<=100;i++)add(nat(i)+'!');for(let i=1;i<7;i++)add(nmK(i).replace(/ 개$/,' 칸')+' 가요!');DUT.forEach(t=>add(t+' 차례!'));DIM.forEach(x=>add(x[0]+'!'));WTW.forEach(x=>add(x[1]+'!'));['이제 혼자 써 봐요!','따라 써 봐요!','이름을 써요!','이름을 멋지게 썼어요!'].forEach(add);
+/* 이름에 자주 쓰는 글자 (이름 쓰기에서 한 글자씩 불러요) */[...'강건경고관광교구국권규근금기길나남노누늘다단달담대도동두라란람랑래련령로록룡루류률름리린림마만명모목무문미민바박반방배백범벼변별병보복봄봉비빈빛사산상새샘서석선설섭성세소손솔송수숙순슬승시신심아안애양언엄여연열엽영예오옥온완왕용우욱운웅원월위유윤율으은을음의이인일임자장재전정제조종주준중지진찬창채천철청초최추춘충치탁태택하학한해향허헌혁현협형혜호홍화환황회효후훈휘흠희'].forEach(c=>add(c+'!'));for(let i=1;i<=20;i++)add(sino(i)+'!');[...'가나다라마바사아자차카타파하고노'].forEach(c=>add(c+'!'));DUP.forEach(n=>add(n+'!'));TPL.forEach(t=>add(t.n+'!'));ORM.forEach(m=>add(m[0]+'!'));add('서른까지 가요!');add('백까지 가요!');add('주사위를 굴려서 서른까지 가요!');add('주사위를 굴려서 백까지 가요!');
 g='en3';ENQ.forEach(y=>add(y[0]));
 g='stars';for(let i=0;i<=200;i++)add('별을 '+i+'개 모았어요');
 const o={};for(const k in G)o[k]=[...G[k]];return o};`+h.slice(e0);
 fs.writeFileSync(D+'h2.html',h);
 (async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('console',m=>console.log('>',m.text()));p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+D+'h2.html');await p.waitForTimeout(500);await p.addScriptTag({path:'/home/user/kkoma-app/tools/voice.js'});
-const G=await p.evaluate(l=>H(l),lits);
+const G=await p.evaluate(l=>H(l),[lits,lits4]);
 const O=await p.evaluate(G=>{const {key,sents}=KKVOICE,base=new Set,out=[];const seen=new Set;
  // 숫자 나열은 쉼표 조각으로 이어 붙여요
  const small=new Set;for(const k of ['core','hangul','abc','wd','jong','sh'])for(const t of G[k]||[])if(!/[,.!?]/.test(t)&&t.length<=8)small.add(key(t));

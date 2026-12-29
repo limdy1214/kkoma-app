@@ -1,7 +1,7 @@
 /* 구글 로그인 + 기록 저장(Firestore). 앱 본문은 claude.ai와 같은 모양(window.claude.use)으로 이걸 써요 */
 import {initializeApp} from 'firebase/app';
 import {initializeAuth,indexedDBLocalPersistence,browserLocalPersistence,browserPopupRedirectResolver,onAuthStateChanged,signInWithPopup,signOut,GoogleAuthProvider,connectAuthEmulator,signInWithCredential} from 'firebase/auth';
-import {initializeFirestore,doc,setDoc,onSnapshot,connectFirestoreEmulator} from 'firebase/firestore';
+import {initializeFirestore,doc,setDoc,onSnapshot,connectFirestoreEmulator,collection,query,where,serverTimestamp,Timestamp} from 'firebase/firestore';
 const cfg=window.KK_FIREBASE;
 if(cfg&&cfg.apiKey){
  const app=initializeApp(cfg),auth=initializeAuth(app,{persistence:[indexedDBLocalPersistence,browserLocalPersistence],popupRedirectResolver:browserPopupRedirectResolver}),fs=initializeFirestore(app,{});
@@ -16,6 +16,9 @@ if(cfg&&cfg.apiKey){
   A.msg='';const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   signInWithPopup(auth,p).then(()=>say('')).catch(x=>say({'auth/popup-closed-by-user':'로그인 창이 닫혔어요. 다시 눌러 주세요.','auth/cancelled-popup-request':'','auth/popup-blocked':'로그인 창이 막혔어요. 크롬에서 팝업을 허용해 주세요.','auth/network-request-failed':'인터넷 연결을 확인해 주세요.','auth/unauthorized-domain':'이 주소가 Firebase의 승인된 도메인에 아직 없어요.'}[x.code]??'로그인하지 못했어요 ('+x.code+')'));A.busy=true;A.redraw()},true);
  const D=p=>{const r=doc(fs,p);return{set:v=>setDoc(r,v),onSnapshot:(ok,no)=>onSnapshot(r,{includeMetadataChanges:true},s=>ok({exists:s.exists(),data:()=>s.data(),metadata:s.metadata}),no)}};
+ /* 그림첩: users/아이디/pics 에 한 장씩. 지난번 뒤로 바뀐 것만 받아요 */
+ A.pics=async()=>{const uid=await ready,C=collection(fs,'users',uid,'pics');return{uid,put:(id,v)=>setDoc(doc(C,id),{...v,s:serverTimestamp()}),
+  watch:(since,ok,no)=>onSnapshot(query(C,where('s','>',Timestamp.fromMillis(since))),{includeMetadataChanges:true},q=>{const L=[];let last=0;q.docChanges().forEach(c=>{if(c.type==='removed'||c.doc.metadata.hasPendingWrites)return;const d=c.doc.data();if(!d.s)return;last=Math.max(last,d.s.toMillis());L.push({id:c.doc.id,u:d.u,t:d.t,x:d.x})});ok(L,last,!q.metadata.fromCache)},no)}};
  window.claude={use:async n=>{if(n==='user')return{id:()=>ready};if(n==='db')return{doc:p=>D('users/'+p.split('/')[2])};throw Error('없음')}};
  if(EMU)window.KKTEST=s=>signInWithCredential(auth,GoogleAuthProvider.credential(JSON.stringify({sub:s,email:s+'@example.com',email_verified:true})));
 }

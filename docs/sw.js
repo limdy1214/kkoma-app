@@ -1,5 +1,5 @@
 /* 인터넷이 되면 항상 새 버전, 안 되면 저장해 둔 버전 */
-const C='kkoma-app',F=['./','manifest.webmanifest','icon-192.png','icon-512.png','firebase-config.js?24f1009a7a6a','account.js?24f1009a7a6a','voice.js?24f1009a7a6a','pics.js?87cb5272bc72','photos.js?87cb5272bc72'];
+const C='kkoma-app',F=['./','manifest.webmanifest','icon-192.png','icon-512.png','firebase-config.js?181141c9d355','account.js?181141c9d355','voice.js?181141c9d355','pics.js?87cb5272bc72','photos.js?87cb5272bc72'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.pathname.endsWith('/version.txt'))return;

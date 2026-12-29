@@ -5,6 +5,12 @@ service cloud.firestore {
       allow get, delete: if request.auth != null && request.auth.uid == uid;
       allow create, update: if request.auth != null && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['v']) && request.resource.data.v is map && request.resource.data.v.size() <= 20;
+      match /pics/{id} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid && id.size() <= 40
+          && request.resource.data.keys().hasOnly(['u', 't', 'x', 's']) && request.resource.data.t is number && request.resource.data.s == request.time
+          && (request.resource.data.get('x', 0) == 1 || (request.resource.data.u is string && request.resource.data.u.size() < 500000));
+      }
     }
   }
 }
