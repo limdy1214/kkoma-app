@@ -1570,7 +1570,17 @@ const STORIES=[
   ['snow',[['베짱이',180,280,190],['초가집',430,230,220]],'베짱이는 춥고 배가 고파요. 먹을 것을 하나도 모으지 못했거든요. 똑똑똑, 개미네 집 문을 두드렸어요.'],
   ['room',[['개미',160,280,160],['베짱이',420,280,190]],'문을 연 개미는 어떻게 했을까요?',{k:'txt',a:'들어오라고 해요',c:['들어오라고 해요','문을 닫아요','놀려요']}],
   ['room',[['개미',120,290,130],['베짱이',300,280,180],['🍚',440,320,90],['🎵',300,130,80]],'어서 와! 따뜻한 밥을 먹은 베짱이는 고마워서 예쁜 노래를 불러 줬어요. 개미들도 짝짝짝 손뼉을 쳤지요.'],
-  ['forest',[['베짱이',150,280,170],['개미',310,290,130],['개미',430,290,130],['K',530,300,100],['꽃',60,330,80]],'다시 봄이 왔어요. 이제 베짱이도 개미와 함께 일하고, 일을 마치면 다 같이 노래해요. 끝!']]}];
+  ['forest',[['베짱이',150,280,170],['개미',310,290,130],['개미',430,290,130],['K',530,300,100],['꽃',60,330,80]],'다시 봄이 왔어요. 이제 베짱이도 개미와 함께 일하고, 일을 마치면 다 같이 노래해요. 끝!']]},
+ {t:'팥죽 할머니와 호랑이',ic:'팥죽',p:[
+  ['forest',[['초가집',430,235,240],['👵',210,280,170],['팥죽',90,310,90]],'옛날 산골에 팥죽을 아주 맛있게 끓이는 할머니가 살았어요.'],
+  ['snow',[['🐯',180,270,200],['👵',430,280,170]],'추운 겨울날, 호랑이가 어흥! 하고 나타났어요. 할머니, 오늘 밤에 팥죽을 몽땅 먹으러 올 테다!'],
+  ['room',[['👵',180,280,180],['💧',128,292,44],['💧',234,300,44],['팥죽',400,300,120]],'할머니는 팥죽을 끓이며 훌쩍훌쩍 울었어요. 할머니는 어떤 마음일까요?',{k:'txt',a:'무서워요',c:['무서워요','신나요','졸려요']}],
+  ['room',[['🌰',130,300,110],['거북이',300,290,150],['꿀벌',460,170,110]],'할머니, 팥죽 한 그릇 주면 우리가 도와줄게요! 도와주러 온 친구는 모두 몇일까요?',{k:'num',a:3,c:[2,3,4]}],
+  ['room',[['👵',110,280,150],['팥죽',250,320,90],['팥죽',360,320,90],['팥죽',470,320,90],['꿀벌',470,190,90]],'할머니는 따끈한 팥죽을 한 그릇씩 나눠 줬어요. 냠냠, 정말 맛있다! 친구들은 집 안 곳곳에 꼭꼭 숨었어요.'],
+  ['night',[['초가집',420,240,230],['🐯',160,280,190],['달님',90,90,90]],'깜깜한 밤에 호랑이가 살금살금 왔어요. 지금은 언제일까요?',{k:'txt',a:'밤',c:['밤','아침','낮']}],
+  ['room',[['🐯',300,270,220],['🌰',110,200,90],['꿀벌',480,170,110],['거북이',480,330,110]],'알밤이 톡! 꿀벌이 콕! 거북이가 앙! 아이고, 아야야! 호랑이는 깜짝 놀라 데굴데굴 굴렀어요.'],
+  ['draw','꿀벌','용감한 꿀벌을 그려 줘요. 선을 따라 그려요.'],
+  ['snow',[['🐯',150,280,170],['👵',320,280,160],['팥죽',430,330,90],['K',510,310,100]],'잘못했어요, 할머니! 호랑이는 이제 착해지기로 약속했어요. 할머니는 호랑이에게도 팥죽을 한 그릇 나눠 줬답니다. 끝!']]}];
 STORIES.forEach(st=>{st.ix={};st.p.forEach((p,i)=>{if(p[4]&&p[4].id)st.ix[p[4].id]=i});st.en=st.p.filter(p=>p[4]&&p[4].e).map(p=>p[4].e)});
 const spEnd=(st,i)=>i>=st.p.length-1||!!(st.p[i][4]&&st.p[i][4].e),spGo=()=>{const p=stPg();return S.mode==='story'&&!!p[3]&&p[3].k==='go'};
 const stPg=()=>{const st=STORIES[S.sto]||STORIES[0];return st.p[Math.min(S.spg,st.p.length-1)]},stDraw=()=>S.mode==='story'&&stPg()[0]==='draw';
@@ -2225,7 +2235,7 @@ $('stage').addEventListener('click',e=>{if(e.target.closest('button')||item().ki
  if(cntTap(e)||stTap(e))return;
  speak(lastSp)});
 /* 이야기 그림을 톡 누르면 폴짝 뛰고 소리를 내요 (세어 보는 그림은 위의 cntTap이 먼저 세요) */
-const STS={고양이:'야옹 야옹!',강아지:'멍멍 멍멍!',돼지:'꿀꿀 꿀꿀!',사자:'어흥!',생쥐:'찍찍 찍찍!',병아리:'삐약 삐약!',부엉이:'부엉 부엉!',꿀벌:'붕붕 붕붕!',코끼리:'뿌우우!',새:'짹짹 짹짹!',자동차:'빵빵!',기차:'칙칙폭폭!',헬리콥터:'두두두두!',공룡:'크아앙!',로봇:'삐리삐리!','🎁':'선물!','🥚':'톡톡!','🌬️':'후우 후우!','🕵️':'아저씨!','🙋‍♂️':'아저씨!','🧥':'외투!','👨‍🌾':'안녕하세요!','🧙‍♂️':'허허허!',놀부:'에헴!',늑대:'아우우!',베짱이:'띵가띵가!',개미:'영차 영차!',벽돌집:'튼튼해요!',초가집:'똑똑똑!',통나무집:'똑똑똑!','🍚':'냠냠!','🌾':'바스락!','🪵':'통나무!','🎵':'랄랄라!','💎':'반짝반짝!','*':'반짝반짝!',NET:'그물!',RB:'무지개!'},STHI=['안녕!','우와!','좋아요!','신난다!'];
+const STS={고양이:'야옹 야옹!',강아지:'멍멍 멍멍!',돼지:'꿀꿀 꿀꿀!',사자:'어흥!',생쥐:'찍찍 찍찍!',병아리:'삐약 삐약!',부엉이:'부엉 부엉!',꿀벌:'붕붕 붕붕!',코끼리:'뿌우우!',새:'짹짹 짹짹!',자동차:'빵빵!',기차:'칙칙폭폭!',헬리콥터:'두두두두!',공룡:'크아앙!',로봇:'삐리삐리!','🎁':'선물!','🥚':'톡톡!','🌬️':'후우 후우!','🕵️':'아저씨!','🙋‍♂️':'아저씨!','🧥':'외투!','👨‍🌾':'안녕하세요!','🧙‍♂️':'허허허!',놀부:'에헴!',늑대:'아우우!',팥죽:'보글보글!','💧':'훌쩍훌쩍!','🐯':'어흥!','👵':'어서 오렴!','🌰':'데굴데굴!',베짱이:'띵가띵가!',개미:'영차 영차!',벽돌집:'튼튼해요!',초가집:'똑똑똑!',통나무집:'똑똑똑!','🍚':'냠냠!','🌾':'바스락!','🪵':'통나무!','🎵':'랄랄라!','💎':'반짝반짝!','*':'반짝반짝!',NET:'그물!',RB:'무지개!'},STHI=['안녕!','우와!','좋아요!','신난다!'];
 function stTap(e){const q=S.gq;if(S.mode!=='story'||!q||!q.st||q.dr||S.busy)return false;const r=$('stage').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*600,y=(e.clientY-r.top)/r.height*600,L=stPg()[1];
  let b=-1,bd=1e9;L.forEach((a,i)=>{const d=Math.hypot(a[1]-x,a[2]-y)/a[3];if(d<.62&&d<bd){bd=d;b=i}});if(b<0)return false;
  const a=L[b],g=$('ov').querySelectorAll('.pgin>.pin')[b],on=window.KKVOICE?KKVOICE.busy&&KKVOICE.busy():window.speechSynthesis&&speechSynthesis.speaking;sfx('pop');
@@ -3097,10 +3107,10 @@ function plBar(t,b,say){const g=PL.g&&plG(PL.g),L=g&&g[4]&&PL.q&&!PL.rv?plLv(g[0
 const plProg=()=>{const N=plG(PL.g)[5];return N>1&&!PL.rv?`<div class="rvprog">${Array.from({length:N},(_,i)=>`<i class="${i<PL.n?'on':i===PL.n?'now':''}"></i>`).join('')}</div>`:''};
 function plOpen(){clearTimeout(crT);$('pl').hidden=false;plHome();speak('꼬미 놀이터! 무엇을 하고 놀까요?')}
 /* 새로 나온 놀이는 한 번 해 볼 때까지 '새 놀이' 표시 */
-const NEWG=['sb','jn','br','su','rc','cs','gb','mg','md','wh','tc','er','mm','ew','bc','nw','mo','hf','dy','xw','di','lt','or','sw','pr'],plNw=g=>NEWG.includes(g)&&!GD.pg[g];
+const NEWG=['sb','jn','br','su','rc','cs','gb','mg','md','wh','tc','er','mm'],plNw=g=>NEWG.includes(g)&&!GD.pg[g];
 /* 하던 놀이: 이 기기에서 요즘 한 놀이 여섯 가지 */
 const plRc=()=>(Array.isArray(GD.rc)?GD.rc:[]).filter((g,i,a)=>typeof g==='string'&&PLG.some(p=>p[0]===g)&&!gHid(g)&&a.indexOf(g)===i).slice(0,6),plMe=()=>{const L=plRc();return L.length<3?null:['me','하던 놀이',()=>artSvg('🕰️'),L]};
-function plHome(){plStop();PL={g:'',n:0,ok:0,miss:0,lock:false};const TT=[plMe(),...PLT].filter(t=>t&&t[3].some(g=>!gHid(g)));if(!TT.length){$('pl').innerHTML=plBar('꼬미 놀이터','x')+'<div class="ovb"><p class="syt">어른 설정에서 놀이를 모두 숨겼어요</p></div>';return}const T=TT.find(t=>t[0]===plTab)||TT[0];$('pl').innerHTML=plBar('꼬미 놀이터','x')+`<div class="nmh ovb"><div class="pltb" role="group">${TT.map(t=>`<button data-pq="${t[0]}" aria-pressed="${t===T}">${t[2]()}${t[1]}${t[0]!=='me'&&t[3].some(g=>!gHid(g)&&plNw(g))?'<i class="nwd" aria-label="새 놀이 있음"></i>':''}</button>`).join('')}</div><div class="nmg plg">${T[3].filter(g=>!gHid(g)).map(plG).map(g=>`<div class="nmtw"><button class="nmt" data-pg="${g[0]}">${plNw(g[0])?'<em class="nwb">새 놀이</em>':''}<i>${g[3]()}</i><b>${g[1]}</b><small>${g[2]}</small></button>${g[4]?`<button class="nml" data-pv="${g[0]}" aria-label="${g[1]} 단계 바꾸기, 지금 ${g[4][plLv(g[0])]}">${g[4].map((_,i)=>`<i class="${i<=plLv(g[0])?'on':''}"></i>`).join('')} ${g[4][plLv(g[0])]}</button>`:''}</div>`).join('')}</div></div>`}
+function plHome(){plStop();PL={g:'',n:0,ok:0,miss:0,lock:false};const TT=[plMe(),...PLT].filter(t=>t&&t[3].some(g=>!gHid(g)));if(!TT.length){$('pl').innerHTML=plBar('꼬미 놀이터','x')+'<div class="ovb"><p class="syt">어른 설정에서 놀이를 모두 숨겼어요</p></div>';return}const T=TT.find(t=>t[0]===plTab)||TT[0];$('pl').innerHTML=plBar('꼬미 놀이터','x')+`<div class="nmh ovb"><div class="pltb" role="group">${TT.map(t=>`<button data-pq="${t[0]}" aria-pressed="${t===T}">${t[2]()}${t[1]}${t[0]!=='me'&&t[3].some(g=>!gHid(g)&&plNw(g))?'<i class="nwd" aria-label="새 놀이 있음"></i>':''}</button>`).join('')}</div><div class="nmg plg">${(T[0]==='me'?T[3]:[...NEWG.filter(g=>T[3].includes(g)&&plNw(g)),...T[3].filter(g=>!plNw(g))]).filter(g=>!gHid(g)).map(plG).map(g=>`<div class="nmtw"><button class="nmt" data-pg="${g[0]}">${plNw(g[0])?'<em class="nwb">새 놀이</em>':''}<i>${g[3]()}</i><b>${g[1]}</b><small>${g[2]}</small></button>${g[4]?`<button class="nml" data-pv="${g[0]}" aria-label="${g[1]} 단계 바꾸기, 지금 ${g[4][plLv(g[0])]}">${g[4].map((_,i)=>`<i class="${i<=plLv(g[0])?'on':''}"></i>`).join('')} ${g[4][plLv(g[0])]}</button>`:''}</div>`).join('')}</div></div>`}
 function plStart(g){plStop();clearTimeout(crT);if(plTab!=='me'||!plMe())plTab=PLT.find(t=>t[3].includes(g))[0];GD.pg[g]=ymd(new Date());GD.rc=[g,...plRc().filter(x=>x!==g)].slice(0,8);gdSave();PL={g,n:0,ok:0,miss:0,lock:false,last:[]};plNew(true)}
 function plNew(first){PL.miss=0;PL.lock=false;PL.sd=null;plSeed(first)}
 /* ===== 놀이터에서 틀린 문제도 다시 만나요: 문제를 만든 씨앗을 기억했다가 똑같이 다시 내요 ===== */
