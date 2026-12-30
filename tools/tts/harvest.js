@@ -28,6 +28,7 @@ STK.forEach(s=>add(s[0]+'! 찾았다'));for(let i=3;i<=40;i++)add('다 찾았어
 g='draw';for(let i=0;i<TPL.length;i++){const n=TPL[i].n;S.mode='draw';S.ti=i;S.step=0;const it=item();(it.labels||[]).forEach(add);[n+', 예쁘게 색칠해요','짜잔! '+jo(n,'이에요','예요'),'퍼즐 완성! '+jo(n,'이에요','예요'),'와! '+n+' 완성! 이제 색칠해요','짜잔! '+jo(n,'이','가')+' 나왔어요','이건 '+jo(n,'이에요','예요')+'. 빈 칸에 들어갈 글자를 찾아 보세요','딩동댕! '+n,'딩동댕! '+n+'의 그림자예요'].forEach(add)}
 COLORS.forEach(c=>add(c[1]));
 g='story';STORIES.forEach((st,si)=>{add(st.t);st.p.forEach((p,pi)=>{add(p[2]);S.mode='story';S.sto=si;S.spg=pi;S.gq=null;try{newGQ();add(S.gq.say);add(S.gq.ok)}catch(e){console.log('story'+e)}})});
+for(const k in STS)add(STS[k]);STHI.forEach(add);STORIES.forEach(s=>s.p.forEach(p=>{if(Array.isArray(p[1]))p[1].forEach(a=>{if(a[0]!=='K'&&!STS[a[0]])add(a[0]+'!')})}));
 g='music';try{for(const m of MSUB)for(const plv of [4,6,8])for(let so=-1;so<SONGS.length;so++){run({mode:'music',msub:m[0],plv,song:so},8);if(so>=0)add((SONGS[so].t||SONGS[so].n||SONGS[so][0])+' 완성! 꼬미가 다시 들려줄게요')}}catch(e){console.log('music '+e)}
 for(let i=1;i<=12;i++){add('북을 '+nat(i)+' 번 쳐야 해요. 다시 들어 봐요');add(i+'개를 기억했어요! 대단해요')}for(let i=3;i<=60;i++)add(i+'번 연속! 보너스 별');
 g='wd';WD_ALL.forEach(w=>{add('이건 '+jo(w,'이에요','예요')+'.');add(w+'!')});[...new Set(WD_ALL.join(''))].forEach(add);WD_EASY.forEach(w=>[...w].forEach(c=>{const [l,v]=wdSplit(c);add(c+'! 어떤 자음일까요?');add(wdName(l)+'에 어떤 모음을 더하면 '+c+'가 될까요?');add(wdName(l));add(wdName(v));add(c)}));

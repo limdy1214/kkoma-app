@@ -720,11 +720,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?b933a199846c').then(()=>add('account.js?b933a199846c'));await add('art.js?b59a0e56e2fb');add('photo.js?b59a0e56e2fb')},0)))})()</script><script>window.KKVIX="b933a199846c";window.KKVO="ae"</script><script src="voice.js?b933a199846c"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?8ec54617e57d').then(()=>add('account.js?8ec54617e57d'));await add('art.js?b59a0e56e2fb');add('photo.js?b59a0e56e2fb')},0)))})()</script><script>window.KKVIX="8ec54617e57d";window.KKVO="ae"</script><script src="voice.js?8ec54617e57d"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='b933a199846c')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='8ec54617e57d')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -2040,7 +2040,7 @@ $('rail').onclick=e=>{const b=e.target.closest('button');if(!b)return;delArm='';
 /* 그림을 콕콕 눌러 세기 (개수 세기, 이야기 속 세기 문제). 가까운 그림을 찾아 주고 이미 센 그림은 그 수를 다시 말해요 */
 function cntSet(){if(S.busy||item().kind!=='quiz')return null;if(S.mode==='number'&&S.nsub==='quiz')return S.q.n<=20?{q:S.q,p:qGrid(S.q.n)}:null;
  if(S.mode!=='story'||!gqOn()||!S.gq||S.gq.nar||S.gq.dr)return null;const pg=stPg(),Q=pg[3];if(!Q||Q.k!=='num')return null;
- const m=pg[1].filter(o=>!o[4]&&o[0]!=='K'),g=m.filter(o=>new RegExp((o[0]==='*'?'별':o[0])+'(은|는) 몇').test(pg[2])),l=g.length===Q.a?g:m.length===Q.a?m:null;return l&&{q:S.gq,st:1,p:l.map(o=>({x:o[1],y:o[2],s:o[3]}))}}
+ const m=pg[1].filter(o=>!o[4]&&o[0]!=='K'),g=m.filter(o=>new RegExp((o[0]==='*'?'별':o[0])+'(은|는) 몇').test(pg[2])),k=[...new Set(m.map(o=>o[0]))].map(n=>m.filter(o=>o[0]===n)).filter(v=>v.length===Q.a&&Q.a>1),l=g.length===Q.a?g:m.length===Q.a?m:k.length===1?k[0]:null;return l&&{q:S.gq,st:1,p:l.map(o=>({x:o[1],y:o[2],s:o[3]}))}}
 function cntTap(e){const c=cntSet();if(!c)return false;const r=$('ov').getBoundingClientRect(),z=r.width/600;if(!z)return false;const x=(e.clientX-r.left)/z,y=(e.clientY-r.top)/z,T=c.q.tap=c.q.tap||[];
  let a=-1,ad=1e9,b=-1,bd=1e9;c.p.forEach((p,i)=>{const d=Math.hypot(p.x-x,p.y-y);if(T.includes(i)){if(d<bd){bd=d;b=i}}else if(d<ad){ad=d;a=i}});
  if(b>=0&&bd<c.p[b].s*.4&&bd<ad){speak(nat(T.indexOf(b)+1));return true}
@@ -2048,8 +2048,16 @@ function cntTap(e){const c=cntSet();if(!c)return false;const r=$('ov').getBoundi
   $('ov').insertAdjacentHTML('beforeend',`<g class="cnt"><circle cx="${f(X)}" cy="${f(Y)}" r="${f(R)}" fill="#22b35a" stroke="#fff" stroke-width="4"/><text x="${f(X)}" y="${f(Y+R*.4)}" text-anchor="middle" font-size="${f(Math.min(28,p.s*.36))}" font-family="Jua" fill="#fff" stroke="none">${T.length}</text></g>`);return true}
  if(b>=0&&bd<c.p[b].s*.7){speak(nat(T.indexOf(b)+1));return true}return false}
 $('stage').addEventListener('click',e=>{if(e.target.closest('button')||item().kind!=='quiz'||(S.mode==='think'&&S.tsub==='memory'))return;
- if(cntTap(e))return;
+ if(cntTap(e)||stTap(e))return;
  speak(lastSp)});
+/* 이야기 그림을 톡 누르면 폴짝 뛰고 소리를 내요 (세어 보는 그림은 위의 cntTap이 먼저 세요) */
+const STS={고양이:'야옹 야옹!',강아지:'멍멍 멍멍!',돼지:'꿀꿀 꿀꿀!',사자:'어흥!',생쥐:'찍찍 찍찍!',병아리:'삐약 삐약!',부엉이:'부엉 부엉!',꿀벌:'붕붕 붕붕!',코끼리:'뿌우우!',새:'짹짹 짹짹!',자동차:'빵빵!',기차:'칙칙폭폭!',헬리콥터:'두두두두!',공룡:'크아앙!',로봇:'삐리삐리!','🎁':'선물!','🥚':'톡톡!','*':'반짝반짝!',NET:'그물!',RB:'무지개!'},STHI=['안녕!','우와!','좋아요!','신난다!'];
+function stTap(e){const q=S.gq;if(S.mode!=='story'||!q||!q.st||q.dr||S.busy)return false;const r=$('stage').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*600,y=(e.clientY-r.top)/r.height*600,L=stPg()[1];
+ let b=-1,bd=1e9;L.forEach((a,i)=>{const d=Math.hypot(a[1]-x,a[2]-y)/a[3];if(d<.62&&d<bd){bd=d;b=i}});if(b<0)return false;
+ const a=L[b],g=$('ov').querySelectorAll('.pgin>.pin')[b],on=window.KKVOICE?KKVOICE.busy&&KKVOICE.busy():window.speechSynthesis&&speechSynthesis.speaking;sfx('pop');
+ if(!reduce&&g&&g.animate){g.animate([{transform:'none'},{transform:'translateY(-46px) scale(1.08) rotate(-6deg)',offset:.3},{transform:'translateY(0) scale(1.06,.92)',offset:.62},{transform:'translateY(-14px) rotate(4deg)',offset:.8},{transform:'none'}],{duration:760,easing:'ease-out'});
+  for(let i=0;i<6;i++){const t=i*PI/3+.4,s=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('d',star(a[1],a[2],13,5.5));s.setAttribute('fill',['#ffc21a','#ff5fa2','#4fc3f7'][i%3]);s.style.pointerEvents='none';$('ov').append(s);s.animate([{transform:'none',opacity:1},{transform:`translate(${f(Math.cos(t)*a[3]*.75)}px,${f(Math.sin(t)*a[3]*.75)}px)`,opacity:0}],{duration:620,easing:'ease-out'}).onfinish=()=>s.remove()}}
+ if(!on)speak(a[0]==='K'?STHI[rnd(4)]:STS[a[0]]||a[0]+'!');return true}
 $('again').onclick=()=>{if(gqOn()&&S.gq&&S.gq.play&&!S.busy)S.gq.play();else speak(lastSp);const a=$('again');a.classList.remove('boing');void a.offsetWidth;a.classList.add('boing')};
 $('pet').onclick=()=>{S.open=S.open==='gift'?'':'gift';sheet();rail();speak(STARS>200?'별을 이백 개도 넘게 모았어요':`별을 ${STARS}개 모았어요`)};
 $('sheet').addEventListener('change',e=>{if(e.target.id==='kname'){S.kname=e.target.value.trim().replace(/[^가-힣]/g,'').slice(0,4);saveSt();e.target.value=S.kname;$('knote').textContent=S.kname&&!okWord(S.kname)?'이 이름은 아직 따라 쓰기를 지원하지 않아요 (부르기는 돼요)':S.kname?'좋아요! 한글 놀이 → 이름에서 써 볼 수 있어요':'';if(S.open==='pick')setTimeout(sheetNm,0);if(S.kname)pet(`${callName()} 안녕!`,'hop')}});
