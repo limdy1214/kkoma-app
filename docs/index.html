@@ -720,11 +720,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?4995469de31e').then(()=>add('account.js?4995469de31e'));await add('art.js?b59a0e56e2fb');add('photo.js?b59a0e56e2fb')},0)))})()</script><script>window.KKVIX="4995469de31e";window.KKVO="ae"</script><script src="voice.js?4995469de31e"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?4a05d404866b').then(()=>add('account.js?4a05d404866b'));await add('art.js?b59a0e56e2fb');add('photo.js?b59a0e56e2fb')},0)))})()</script><script>window.KKVIX="4a05d404866b";window.KKVO="ae"</script><script src="voice.js?4a05d404866b"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='4995469de31e')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='4a05d404866b')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -3709,7 +3709,7 @@ const ewG=(v,n)=>{const R=n<4?[n]:n===4?[2,2]:n===5?[3,2]:[3,3];return R.map((c,
 PLN.ew=first=>{const L=plLv('ew');
  if(L===2){const n=2+rnd(5),x=fresh1(EWN,x=>x[0]),W=EWC[1][1][n-1][0],m=shuf([2,3,4,5,6].filter(i=>i!==n))[0],y=pickN(EWN.filter(y=>y!==x),1)[0],t=`${W} ${x[0]}!`;
   return chSet({c:'pics',top:`<div class="ent"><span>🔊</span><b>${t}</b></div>`,t:'어느 그림일까요?',say:`${t} 어느 그림일까요? ${t}`,no:`${t} 몇 개인지도 잘 봐요!`,win:`${t} ${x[1]} ${nb(n)} ${x[3]}!`,word:t,ms:3400,o:shuf([[x,n,1],[x,m,0],[y,n,0]].map(([a,k,ok])=>({h:wide('0 0 200 150',ewG(a[2],k)),ok})))},first?'영어 말을 들어 봐요! ':'')}
- if(!PL.ew||!PL.ew.length)PL.ew=shuf(EWC.map((_,i)=>i));const C=EWC[PL.ew.pop()][1],x=fresh1(C,x=>x[0]),b=pickN(C.filter(y=>y!==x),2),w=x[0]+'!';
+ const C=fresh1(EWC,c=>'갈래'+c[0])[1],x=fresh1(C,x=>x[0]),b=pickN(C.filter(y=>y!==x),2),w=x[0]+'!';
  if(!L)return chSet({c:'pics',top:`<div class="ent"><span>🔊</span><b>${x[0]}</b></div>`,t:'어느 것일까요?',say:`${w} 어느 것일까요? ${w}`,no:`${w} 다시 들어 봐요!`,win:`${w} ${x[1]}!`,word:x[0],ms:2900,o:shuf([[x,1],...b.map(y=>[y,0])].map(([y,ok])=>({h:wide('0 0 200 150',ewP(y[2])),ok})))},first?'영어 말을 들어 봐요! ':'');
  const T=y=>[y[0]+'!',y[1],y[1],()=>(typeof y[2]==='string'&&y[2][0]!=='#'?p2:'<rect width="200" height="150" fill="#f3f8ff"/>')+ewP(y[2])],X=T(x);PL.q={x:X,o:shuf([X,...b.map(T)]),s:-1,m:0,say:'영어로 뭐라고 할까요? 눌러서 들어 봐요!'};enDraw();speak(`${x[1]}! ${PL.q.say}`)};
 PLA.ew=(v,b)=>plLv('ew')===1?enPick(v):chPick(v);
