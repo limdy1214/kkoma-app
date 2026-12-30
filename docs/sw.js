@@ -1,5 +1,5 @@
 /* 인터넷이 되면 항상 새 버전, 안 되면 저장해 둔 버전. ?가 붙은 파일은 바뀌지 않으니 저장해 둔 것을 바로 써요 */
-const C='kkoma-app',F=['manifest.webmanifest','icon-192.png','icon-512.png','firebase-config.js?ba95ad15c808','account.js?ba95ad15c808','voice.js?ba95ad15c808','pics.js?260bb5f2b5b8','art.js?260bb5f2b5b8','photo.js?260bb5f2b5b8','./']; /* './'는 맨 끝: 받다가 끊겨도 예전 화면이 온전해요 */
+const C='kkoma-app',F=['manifest.webmanifest','icon-192.png','icon-512.png','firebase-config.js?c1343fb7a94a','account.js?c1343fb7a94a','voice.js?c1343fb7a94a','pics.js?260bb5f2b5b8','art.js?260bb5f2b5b8','photo.js?260bb5f2b5b8','./']; /* './'는 맨 끝: 받다가 끊겨도 예전 화면이 온전해요 */
 /* skipWaiting은 쓰지 않아요: 예전 일꾼이 바쁠 때 새로고침하면 화면이 안 열려요. 앱을 닫으면 저절로 바뀌어요 */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(async c=>{for(const u of F)if(!(u.includes('?')&&await c.match(u)))await c.add(new Request(u,{cache:'no-cache'}))}))});
 /* 예전 버전 파일은 지워서 자리를 비워요 */
