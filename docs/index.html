@@ -331,7 +331,7 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 .ws{position:fixed;inset:0;z-index:20;background:#fff3d6;display:flex;flex-direction:column;padding:8px 10px 10px;gap:8px}
 .wsbar{display:flex;align-items:center;gap:10px}
 .wst{flex:1;font-size:clamp(20px,3.4vw,30px);font-weight:400;display:flex;align-items:center;gap:10px}
-.wst i{white-space:nowrap;font-style:normal;color:#fff;border-radius:14px;padding:2px 14px}
+.wst i{flex:none;white-space:nowrap;font-style:normal;color:#fff;border-radius:14px;padding:2px 14px}
 .wsst{font-size:22px;color:#b8860b}
 .wsx{min-width:56px;height:56px;border-radius:16px;border:3px solid var(--line);background:#fff;font:24px 'Jua',sans-serif;color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 0 #0001;cursor:pointer}
 .wsx[aria-pressed=true]{background:#ffe3ec;border-color:#ff5fa2}
@@ -366,7 +366,7 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 .wspop span{font-size:30px}
 @keyframes wspop{from{transform:scale(.2)}to{transform:none}}
 .wslist{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;align-items:center}
-.wstabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wstabs{display:flex;gap:8px;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;padding:4px;flex:none;align-self:stretch}.wstabs::-webkit-scrollbar{display:none}.wstabs button{flex:none;touch-action:pan-x}.wstabs button:first-child{margin-left:auto}.wstabs button:last-child{margin-right:auto}.wslist{word-break:keep-all}
 .wstabs button{border:3px solid var(--line);background:#fff;border-radius:18px;padding:8px 18px;font:22px 'Jua',sans-serif;color:var(--ink);display:flex;flex-direction:column;align-items:center;cursor:pointer}
 .wstabs button small{font-size:14px;color:var(--soft)}
 .wstabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.wstabs button[aria-pressed=true] small{color:#ffd84d}
@@ -812,11 +812,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?2b7bdc013306').then(()=>add('account.js?2b7bdc013306'));await add('art.js?4193873d812a');add('photo.js?4193873d812a')},0)))})()</script><script>window.KKVIX="2b7bdc013306";window.KKVO="ae"</script><script src="voice.js?2b7bdc013306"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e96ff15c5e71').then(()=>add('account.js?e96ff15c5e71'));await add('art.js?4193873d812a');add('photo.js?4193873d812a')},0)))})()</script><script>window.KKVIX="e96ff15c5e71";window.KKVO="ae"</script><script src="voice.js?e96ff15c5e71"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='2b7bdc013306')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='e96ff15c5e71')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -2702,6 +2702,32 @@ function wPattern(){let b='';const rh=FH/3,gs=[];for(let r=0;r<3;r++){const y=FY
   const C3=pick(ks.filter(k=>k!==A&&k!==B)),opts=shuf([[A,ca],[B,cb],[C3,pick(KC)]]);b+=`<line x1="${FX+770}" y1="${y+22}" x2="${FX+770}" y2="${y+rh-22}" stroke="#e0d8ee" stroke-width="3"/>`;
   const op=[];gs.push({o:op,need:'all'});opts.forEach((o,i)=>{b+=shape(o[0],FX+840+i*95,y+rh/2,34,o[1]);op.push(O(FX+840+i*95,y+rh/2,94,rh*.9,nxt==='A'?o[0]===A&&o[1]===ca:o[0]===B&&o[1]===cb))})}
  return ['다음은 무엇일까','규칙을 찾아 ? 자리에 올 모양에 ○표 하세요.',b,PICK(gs)]}
+/* ---------- 10주차부터 새 문제 ---------- */
+const optRow=(gs,opts,ok,ox,ow,cy,h,sz=50)=>{let b='';const op=[];gs.push({o:op,need:'all'});opts.forEach((v,i)=>{const cx=ox+ow*i+ow/2,w=Math.max(Math.min(92,ow*.8),String(v).length>1?String(v).length*sz*.62+44:0);op.push(O(cx,cy,ow,h,v===ok));b+=`<rect x="${f(cx-w/2)}" y="${f(cy-44)}" width="${f(w)}" height="88" rx="44" fill="#eaf5ff"/>`+T(cx,cy+sz*.36,v,sz)});return b};
+const near3=(n,mx)=>{const p=shuf([n-2,n-1,n+1,n+2].filter(v=>v>=(n>2?1:0)&&v<=mx&&v!==n)).slice(0,2);return [n,...p].sort((a,b)=>a-b)};
+function mSub(mx){let b='';const rh=FH/3,gs=[],used=new Set();for(let r=0;r<3;r++){const y=FY+r*rh;b+=frame(FX,y,FW,rh);let n,k,g=0;do{n=3+ri(mx-2);k=1+ri(Math.min(4,n-1));g++}while(used.has(n+'-'+k)&&g<20);used.add(n+'-'+k);const p=pick(['사과','딸기','레몬','도넛','컵케이크','풍선','별님','꽃']),G=grid(n,FX+20,y+12,480,rh-24),z=Math.min(104,G[0][2]*.9);
+  G.forEach(([x,yy],i)=>{b+=pic(p,x,yy,z);if(i>=n-k){const q=z*.4;b+=`<path d="M${f(x-q)} ${f(yy-q)}L${f(x+q)} ${f(yy+q)}M${f(x+q)} ${f(yy-q)}L${f(x-q)} ${f(yy+q)}" stroke="#e8262b" stroke-width="9" stroke-linecap="round"/>`}});
+  b+=T(FX+625,y+rh/2+18,`${n} − ${k} =`,54,`fill="${ACC2}"`)+optRow(gs,near3(n-k,10),n-k,FX+750,(FW-770)/3,y+rh/2,rh*.9)}
+ return ['빼기','가위표 한 것을 빼면 몇 개가 남을까요? 알맞은 수에 ○표 하세요.',b,PICK(gs)]}
+function mMiss(mx){let b='';const rh=FH/3,gs=[],used=new Set();for(let r=0;r<3;r++){const y=FY+r*rh;b+=frame(FX,y,FW,rh);let a;do{a=1+ri(mx-4)}while(used.has(a));used.add(a);const h=1+ri(3);
+  for(let i=0;i<5;i++){const cx=FX+85+i*128,q=i===h;b+=`<rect x="${cx-54}" y="${f(y+rh/2-54)}" width="108" height="108" rx="24" fill="${q?'#fff':'#fff3ea'}" stroke="${q?ACC2:'#e0d8ee'}" stroke-width="5"${q?' stroke-dasharray="12 9"':''}/>`+T(cx,y+rh/2+20,q?'?':a+i,56,q?`fill="${ACC2}"`:'')}
+  b+=optRow(gs,near3(a+h,mx),a+h,FX+735,(FW-755)/3,y+rh/2,rh*.9)}
+ return ['빠진 수 찾기','차례로 세어 보고 빈칸에 들어갈 수에 ○표 하세요.',b,PICK(gs)]}
+function mBig(mx,big=true){const {o,cw,ch}=cells(2,3);let b=o;const gs=[];for(let r=0;r<3;r++){let a,c;do{a=1+ri(mx);c=1+ri(mx)}while(a===c||Math.abs(a-c)>mx/2);const op=[];gs.push({o:op,need:'all'});[a,c].forEach((v,i)=>{const x=FX+i*cw+cw/2,y=FY+r*ch+ch/2;b+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(ch*.38)}" fill="${KC[(v+r)%8]}" opacity=".22"/>`+T(x,y+34,v,96);op.push(O(x,y,cw,ch,big?v===Math.max(a,c):v===Math.min(a,c)))})}
+ return [big?'더 큰 수':'더 작은 수',`두 수 가운데 더 ${big?'큰':'작은'} 수에 ○표 하세요.`,b,PICK(gs)]}
+function mClock(){let b='';const rh=FH/3,gs=[],hs=shuf([1,2,3,4,5,6,7,8,9,10,11,12]).slice(0,3);hs.forEach((h,r)=>{const y=FY+r*rh,cx=FX+230,cy=y+rh/2,R=rh*.44,a=h*Math.PI/6;b+=frame(FX,y,FW,rh)+`<circle cx="${cx}" cy="${f(cy)}" r="${f(R)}" fill="#fff" stroke="${INK}" stroke-width="7"/>`;
+  for(let i=1;i<=12;i++)b+=T(cx+Math.sin(i*Math.PI/6)*R*.8,cy-Math.cos(i*Math.PI/6)*R*.8+8,i,22);
+  b+=`<path d="M${cx} ${f(cy)}V${f(cy-R*.62)}" stroke="#1e7be6" stroke-width="7" stroke-linecap="round"/><path d="M${cx} ${f(cy)}L${f(cx+Math.sin(a)*R*.42)} ${f(cy-Math.cos(a)*R*.42)}" stroke="#e8262b" stroke-width="12" stroke-linecap="round"/><circle cx="${cx}" cy="${f(cy)}" r="8" fill="${INK}"/>`;
+  const o=shuf([1,2,3,4,5,6,7,8,9,10,11,12].filter(v=>v!==h)).slice(0,2);b+=optRow(gs,[h,...o].sort((x,z)=>x-z).map(v=>v+'시'),h+'시',FX+440,(FW-470)/3,cy,rh*.9)});
+ return ['시계 보기','짧은바늘이 몇을 가리킬까요? 알맞은 시각에 ○표 하세요.',b,PICK(gs)]}
+function hWord(){let b='';const rh=FH/3,gs=[],P=shuf(D.pics.filter(p=>p.c<=9&&p.n.length>=2&&p.n.length<=3&&!p.n.includes(' '))).slice(0,3);P.forEach((p,r)=>{const y=FY+r*rh,o=shuf(D.pics.filter(q=>q.c<=9&&q.n.length===p.n.length&&q.n!==p.n&&!q.n.includes(' '))).slice(0,2).map(q=>q.n);b+=frame(FX,y,FW,rh)+pic(p.n,FX+170,y+rh/2,rh*.84)+optRow(gs,shuf([p.n,...o]),p.n,FX+330,(FW-350)/3,y+rh/2,rh*.9,52)});
+ return ['이름 찾기','그림의 이름을 찾아 ○표 하세요.',b,PICK(gs)]}
+function hSame(t,no){let b=frame(FX,FY,FW,FH);const n=4+ri(3),L=shuf([...Array(n).fill(t),...Array(15-n).fill(0).map(()=>pick(no))]),op=[];L.forEach((v,i)=>{const x=FX+90+(i%5)*227,y=FY+100+(i/5|0)*200;b+=`<circle cx="${x}" cy="${y}" r="76" fill="${KC[i*3%8]}" opacity=".16"/>`+T(x,y+30,v,88);op.push(O(x,y,178,190,v===t))});
+ return ['같은 글자 찾기',`글자 ${t}, 모두 찾아 ○표 하세요.`,b,PICK([{o:op,need:'all'}])]}
+function wOdd(){let b='';const rh=FH/3,gs=[],K=shuf(['과일','동물','탈것','꽃과 나무']);K.slice(0,3).forEach((k,r)=>{const y=FY+r*rh,o=pick(K.filter(x=>x!==k)),L=shuf([...shuf(SOK[k]).slice(0,3).map(n=>[n,0]),[pick(SOK[o]),1]]),op=[];gs.push({o:op,need:'all'});b+=frame(FX,y,FW,rh);L.forEach(([n,z],i)=>{const x=FX+FW/8+i*FW/4;b+=pic(n,x,y+rh/2,rh*.8);op.push(O(x,y+rh/2,FW/4,rh,!!z))})});
+ return ['다른 하나 찾기','셋은 같은 종류예요. 종류가 다른 하나에 ○표 하세요.',b,PICK(gs)]}
+function wShade(){let b='';const rh=FH/3,gs=[],P=shuf(D.pics.filter(p=>p.c<=9&&FLIPOK.includes(p.n)));for(let r=0;r<3;r++){const y=FY+r*rh,p=P[r*3],L=shuf([p,P[r*3+1],P[r*3+2]]),op=[];gs.push({o:op,need:'all'});b+=frame(FX,y,FW,rh)+pic(p.n,FX+160,y+rh/2,rh*.84)+`<path d="M${FX+300} ${f(y+24)}V${f(y+rh-24)}" stroke="#e0d8ee" stroke-width="3"/>`;L.forEach((q,i)=>{const w=(FW-320)/3,x=FX+310+w*i+w/2;b+=pic(q.n,x,y+rh/2,rh*.78,{sil:true});op.push(O(x,y+rh/2,w,rh,q===p))})}
+ return ['누구의 그림자일까','그림과 똑같은 그림자에 ○표 하세요.',b,PICK(gs)]}
 /* ---------- 표지 ---------- */
 function cover(wk,no,plan){let b=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#fff6e0"/>`;
  for(let i=0;i<26;i++)b+=`<circle cx="${ri(W)}" cy="${ri(H)}" r="${6+ri(14)}" fill="${pick(KC)}" opacity=".18"/>`;
@@ -2720,7 +2746,11 @@ const PLAN={2:[[()=>hBody('눈'),()=>mSize(true),()=>wLines('v')],[()=>hFirst(['
  6:[[()=>hTrace(['ㅈ','ㅊ']),()=>mAdd(4),()=>wLines('l')],[()=>hFirst(['ㅎ','ㅍ']),()=>mCount(10),()=>wMaze(8,5)],[()=>hMatch(false),()=>mShapes('원'),()=>wDots('나무','별')],[()=>hFirst(['ㄱ','ㄷ']),()=>mNum(1,5),()=>wDiff('flip')],[()=>hBody('귀'),()=>mHeavy(true),()=>wPattern()]],
  7:[[()=>hTrace(['ㅋ','ㅌ']),()=>mAdd(5),()=>wLines('zz')],[()=>hFirst(['ㅌ','ㅋ']),()=>mMany(true,2),()=>wMaze(8,6)],[()=>hTrace(['ㅗ','ㅜ'],'vow'),()=>mTower(true),()=>wDots('하트','연')],[()=>hMatch(true),()=>mNum(6,10),()=>wDiff('hue')],[()=>hFirst(['ㄹ','ㄴ']),()=>mLong(true),()=>wLines('spiral')]],
  8:[[()=>hTrace(['ㅍ','ㅎ']),()=>mAdd(6),()=>wLines('a')],[()=>hFirst(['ㅂ','ㅁ']),()=>mSize(false),()=>wMaze(9,6)],[()=>hTrace(['ㅡ','ㅣ'],'vow'),()=>mCount(10),()=>wDots('나무','물고기')],[()=>hBody('손'),()=>mShapes('세모'),()=>wDiff('drop')],[()=>hFirst(['ㅇ','ㅅ']),()=>mAdd(7),()=>wPattern()]],
- 9:[[()=>hTrace(['ㅑ','ㅕ'],'vow'),()=>mAdd(8),()=>wLines('w')],[()=>hFirst(['ㅈ','ㅅ']),()=>mHeavy(false),()=>wMaze(9,6)],[()=>hTrace(['ㅛ','ㅠ'],'vow'),()=>mNum(1,5),()=>wDots('배','별')],[()=>hMatch(true),()=>mShapes('네모'),()=>wDiff('flip')],[()=>hBody('발'),()=>mAdd(10),()=>wPattern()]]};
+ 9:[[()=>hTrace(['ㅑ','ㅕ'],'vow'),()=>mAdd(8),()=>wLines('w')],[()=>hFirst(['ㅈ','ㅅ']),()=>mHeavy(false),()=>wMaze(9,6)],[()=>hTrace(['ㅛ','ㅠ'],'vow'),()=>mNum(1,5),()=>wDots('배','별')],[()=>hMatch(true),()=>mShapes('네모'),()=>wDiff('flip')],[()=>hBody('발'),()=>mAdd(10),()=>wPattern()]],
+ 10:[[()=>hSame('가',['나','거','기','다','고']),()=>mSub(5),()=>wOdd()],[()=>hWord(),()=>mMiss(10),()=>wShade()],[()=>hFirst(['ㅇ','ㅎ']),()=>mBig(10),()=>wMaze(9,6)],[()=>hTrace(['ㄱ','ㅅ']),()=>mClock(),()=>wDiff('hue')],[()=>hWord(),()=>mAdd(10),()=>wPattern()]],
+ 11:[[()=>hSame('나',['다','너','라','노','니']),()=>mSub(6),()=>wShade()],[()=>hTrace(['ㅏ','ㅗ'],'vow'),()=>mBig(10,false),()=>wLines('l')],[()=>hWord(),()=>mClock(),()=>wOdd()],[()=>hFirst(['ㄱ','ㅅ']),()=>mMiss(10),()=>wDots('하트','나무')],[()=>hMatch(true),()=>mSub(7),()=>wMaze(10,6)]],
+ 12:[[()=>hWord(),()=>mMiss(20),()=>wOdd()],[()=>hSame('바',['마','버','파','보','비']),()=>mAdd(10),()=>wDiff('flip')],[()=>hTrace(['ㅎ','ㅁ']),()=>mSub(8),()=>wPattern()],[()=>hFirst(['ㄷ','ㅂ']),()=>mClock(),()=>wShade()],[()=>hWord(),()=>mBig(20),()=>wMaze(10,7)]],
+ 13:[[()=>hSame('소',['조','수','초','서','고']),()=>mSub(9),()=>wOdd()],[()=>hWord(),()=>mClock(),()=>wDots('별','물고기')],[()=>hTrace(['ㅓ','ㅜ'],'vow'),()=>mMiss(20),()=>wShade()],[()=>hFirst(['ㅈ','ㅊ']),()=>mBig(20,false),()=>wDiff('drop')],[()=>hWord(),()=>mSub(10),()=>wMaze(11,7)]]};
 function build(weeks){const out=[];let no=1;for(const wk of weeks){seed=wk*1000+7;out.push(cover(wk,no++,PLAN[wk]));PLAN[wk].forEach((day,di)=>{['한글','수리','지혜'].forEach((s,si)=>{seed=wk*1000+di*10+si+1;const fn=day[si];const r=s==='한글'&&fn.toString().includes("'vow'")?hTrace(['ㅏ','ㅓ'],'vow'):fn();out.push(page(no++,wk,di+1,s,r[0],r[1],r[2]))})})}return out}
 
 function one(wk,di,si){seed=wk*1000+di*10+si+1;const fn=PLAN[wk][di][si];const r=fn();
@@ -2728,7 +2758,7 @@ function one(wk,di,si){seed=wk*1000+di*10+si+1;const fn=PLAN[wk][di][si];const r
 const WSUB0=['한글','수리','지혜'];
 return {one}}
 /* ===== 학습지 놀이: 종이 학습지처럼 화면에서 펜으로 풀기 ===== */
-const WSK='kkoma-ws-v1',WSUB=['한글','수리','지혜'],WSC=['#ff6b4a','#1e9be6','#2fae4a'],WSWK=[2,3,4,5,6,7,8,9];
+const WSK='kkoma-ws-v1',WSUB=['한글','수리','지혜'],WSC=['#ff6b4a','#1e9be6','#2fae4a'],WSWK=[2,3,4,5,6,7,8,9,10,11,12,13];
 let WSD={};try{WSD=JSON.parse(localStorage.getItem(WSK))||{}}catch(e){}WSD.done=WSD.done||{};WSD.ink=WSD.ink||{};WSD.ord=WSD.ord||[];
 let wsTry=0,WSG=null,wsCur=null,wsInk=[],wsPen='#e8262b',wsEr=false,wsPid=null,wsMeta={};
 const WSPENS=['#e8262b','#1e7be6','#2fbf4a','#ff7a1a','#8e5cf0','#2a1f3d'];
@@ -2760,7 +2790,7 @@ function wsCheck(A){if(!A)return null;const st=wsLive(),res=[];
  else if(A.k==='trace'){const P=wsPts(st),cs=16,H=wsHash(P,cs),allS=[];
   A.g.forEach(g=>{const cov=g.t.map(t=>{const S=wsSamp(t.d,t.tf);allS.push(S);let c=0;for(let i=0;i<S.length;i+=2)if(wsNear(H,cs,S[i],S[i+1],A.tol))c++;let v=c/Math.max(1,S.length/2);
    // 글자는 획마다 그었는지도 봐요
-   if(t.st&&t.st.length>1&&v>=A.th){let ms=0;t.st.forEach((d,n)=>{const Q=wsSamp(d,t.tf),O=[].concat(...t.st.map((e,m)=>m===n?[]:wsSamp(e,t.tf)));let D=0,q=null;for(let i=0;i<Q.length;i+=2){let m=1e9,f=0;for(let j=0;j<O.length;j+=2){const z=Math.hypot(O[j]-Q[i],O[j+1]-Q[i+1]);if(z<m){m=z;f=j}}if(m>D){D=m;q=[Q[i],Q[i+1],O[f],O[f+1]]}}if(!q||D<14)return;const ux=(q[0]-q[2])/D,uy=(q[1]-q[3])/D;let hit=false;for(let i=0;i<P.length&&!hit;i+=2){const dx=P[i]-q[2],dy=P[i+1]-q[3],a=dx*ux+dy*uy;hit=a>=Math.min(D*.3,24)&&a<=D+70&&Math.abs(dy*ux-dx*uy)<=80}if(!hit)ms++});if(ms>Math.floor(t.st.length/3))v=Math.min(v,A.th*.8)}
+   if(t.st&&t.st.length>1&&v>=A.th){let ms=0;t.st.forEach((d,n)=>{const Q=wsSamp(d,t.tf),O=[].concat(...t.st.map((e,m)=>m===n?[]:wsSamp(e,t.tf)));let D=0,q=null;for(let i=0;i<Q.length;i+=2){let m=1e9,f=0;for(let j=0;j<O.length;j+=2){const z=Math.hypot(O[j]-Q[i],O[j+1]-Q[i+1]);if(z<m){m=z;f=j}}if(m>D){D=m;q=[Q[i],Q[i+1],O[f],O[f+1]]}}if(!q||D<14)return;const ux=(q[0]-q[2])/D,uy=(q[1]-q[3])/D;let hit=false;for(let i=0;i<P.length&&!hit;i+=2){const dx=P[i]-q[2],dy=P[i+1]-q[3],a=dx*ux+dy*uy;hit=a>=Math.min(D*.3,24)&&a<=D+Math.min(70,D*.7)&&Math.abs(dy*ux-dx*uy)<=Math.min(80,Math.max(40,D))}if(!hit)ms++});if(ms>Math.floor(t.st.length/3))v=Math.min(v,A.th*.8)}
    return {c:v,S}});
    const v=g.need==='any'?Math.max(...cov.map(x=>x.c)):Math.min(...cov.map(x=>x.c)),SS=[].concat(...cov.map(x=>x.S)),bb=wsBB(SS);
    res.push({ok:v>=A.th,empty:v<.15,box:[bb[0]-24,bb[1]-24,bb[2]+48,bb[3]+48],rev:cov.map(x=>`<path d="M${x.S.join(' ')}" fill="none" stroke="#22b35a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>`).join('')})});
@@ -2786,6 +2816,7 @@ function wsList(first){wsNxK='';wsStore();wsCur=null;const w=WSD.wk||2,nx=wsNext
  for(let d=0;d<5;d++){h+=`<span class="wsday">${d+1}일</span>`;for(let s=0;s<3;s++){const p=wsPage(w,d,s),ok=dn[wsKey(w,d,s)],now=nx&&nx[0]===d&&nx[1]===s;
   h+=`<button class="wsc${ok?' ok':''}${now?' now':''}" style="--c:${WSC[s]}" data-wd="${d}" data-ws="${s}" aria-label="${d+1}일 ${WSUB[s]} ${p.title}${ok?' (다 했어요)':''}"><span>${p.title}</span>${ok===1?'<i class="wsstk">★</i>':ok?'<i class="wsstk h">✓</i>':now?'<i class="wsgo">오늘!</i>':''}</button>`}}
  h+='</div></div>';$('ws').classList.remove('side');$('ws').innerHTML=h;
+ {const t=$('ws').querySelector('.wstabs'),b=t&&t.querySelector('[aria-pressed=true]');if(b)t.scrollLeft=b.offsetLeft-t.offsetLeft-(t.clientWidth-b.offsetWidth)/2}
  if(first)speak(nx?`학습지를 해 볼까요? ${w}주차 ${nx[0]+1}일 차례예요`:`${w}주차를 다 했어요! 다른 주차를 골라요`)}
 function wsLay(){const e=$('ws');if(!e||e.hidden||!e.querySelector('.wsmid')){e&&e.classList.remove('side');return}const W=e.clientWidth-20,H=e.clientHeight-18,r=1188/676;
  const st=Math.min(W,r*(H-150)),sd=Math.min(W-136,r*H);e.classList.toggle('side',H>=330&&sd>st*1.02)}
