@@ -907,11 +907,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?d19b7c9f0bc8');add('photo.js?24050adf4df4')},0)))})()</script><script>window.KKVIX="c6fcf7cda9c9";window.KKVX="19cd9f8d4ce8";window.KKVO="ae"</script><script src="voice.js?cd6f1a5a15e0"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?d19b7c9f0bc8');add('photo.js?24050adf4df4')},0)))})()</script><script>window.KKVIX="042dfefb908a";window.KKVX="58b302098547";window.KKVO="ae"</script><script src="voice.js?cd6f1a5a15e0"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='c6fcf7cda9c9')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='042dfefb908a')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -3020,6 +3020,28 @@ function wOdd(){let b='';const rh=FH/3,gs=[],K=shuf(['과일','동물','탈것',
  return ['다른 하나 찾기','셋은 같은 종류예요. 종류가 다른 하나에 ○표 하세요.',b,PICK(gs)]}
 function wShade(){let b='';const rh=FH/3,gs=[],P=shuf(D.pics.filter(p=>p.c<=9&&FLIPOK.includes(p.n)));for(let r=0;r<3;r++){const y=FY+r*rh,p=P[r*3],L=shuf([p,P[r*3+1],P[r*3+2]]),op=[];gs.push({o:op,need:'all'});b+=frame(FX,y,FW,rh)+pic(p.n,FX+160,y+rh/2,rh*.84)+`<path d="M${FX+300} ${f(y+24)}V${f(y+rh-24)}" stroke="#e0d8ee" stroke-width="3"/>`;L.forEach((q,i)=>{const w=(FW-320)/3,x=FX+310+w*i+w/2;b+=pic(q.n,x,y+rh/2,rh*.78,{sil:true});op.push(O(x,y+rh/2,w,rh,q===p))})}
  return ['누구의 그림자일까','그림과 똑같은 그림자에 ○표 하세요.',b,PICK(gs)]}
+/* ---------- 14주차부터 새 문제 ---------- */
+const inBox=(x,y,t,q)=>`<rect x="${f(x-54)}" y="${f(y-54)}" width="108" height="108" rx="24" fill="${q?'#fff':'#fff3ea'}" stroke="${q?ACC2:'#e0d8ee'}" stroke-width="5"${q?' stroke-dasharray="12 9"':''}/>`+T(x,y+22,q?'?':t,62,q?`fill="${ACC2}"`:'');
+function hGap(){let b='';const rh=FH/3,gs=[],A=D.pics.filter(p=>p.c<=9&&p.n.length>=2&&p.n.length<=3&&!p.n.includes(' ')),N=new Set(D.pics.map(p=>p.n)),Y=[...new Set(A.flatMap(p=>[...p.n]))];shuf(A).slice(0,3).forEach((p,r)=>{const y=FY+r*rh,cy=y+rh/2,g=ri(p.n.length),c=p.n[g],no=shuf(Y.filter(v=>!p.n.includes(v)&&!N.has(p.n.slice(0,g)+v+p.n.slice(g+1)))).slice(0,2);b+=frame(FX,y,FW,rh)+pic(p.n,FX+125,cy,rh*.82);[...p.n].forEach((v,i)=>b+=inBox(FX+300+i*122+(3-p.n.length)*61,cy,v,i===g));b+=optRow(gs,shuf([c,...no]),c,FX+655,(FW-675)/3,cy,rh*.9,58)});
+ return ['빈칸 글자 찾기','그림의 이름이 되도록 빈칸에 들어갈 글자에 ○표 하세요.',b,PICK(gs)]}
+function hBeat(){let b='';const rh=FH/3,gs=[],L=shuf([1,2,3,4,2,3]).slice(0,3);const used=[];L.forEach((n,r)=>{const y=FY+r*rh,cy=y+rh/2,p=pick(D.pics.filter(q=>q.c<=9&&q.n.length===n&&!q.n.includes(' ')&&!used.includes(q.n)));used.push(p.n);b+=frame(FX,y,FW,rh)+pic(p.n,FX+140,cy,rh*.82)+T(FX+390,cy+20,p.n,p.n.length>3?48:58)+optRow(gs,[1,2,3,4],n,FX+560,(FW-580)/4,cy,rh*.9)});
+ return ['글자 수 세기','손뼉을 치며 이름을 말해요. 글자가 몇 개인지 ○표 하세요.',b,PICK(gs)]}
+function mTens(){let b='';const rh=FH/3,gs=[];shuf([1,2,3,4,5,6,7,8,9]).slice(0,3).forEach((k,r)=>{const y=FY+r*rh,cy=y+rh/2,n=10+k,c=KC[(k+r)%8],P=(x,yy)=>`<circle cx="${f(x)}" cy="${f(yy)}" r="25" fill="${c}" stroke="${INK}" stroke-width="4"/>`;b+=frame(FX,y,FW,rh)+`<rect x="${FX+24}" y="${f(cy-68)}" width="330" height="136" rx="22" fill="#fff8e6" stroke="${ACC}" stroke-width="5"/>`;for(let i=0;i<10;i++)b+=P(FX+61+(i%5)*64,cy-32+(i/5|0)*64);for(let i=0;i<k;i++)b+=P(FX+401+(i%5)*62,cy-32+(i/5|0)*64);
+  const no=shuf([n-1,n+1,k===1?n+2:10+(10-k===k?k+2:10-k)].filter((v,i,a)=>v!==n&&v<=20&&a.indexOf(v)===i)).slice(0,2);b+=optRow(gs,[n,...no].sort((x,z)=>x-z),n,FX+715,(FW-725)/3,cy,rh*.9)});
+ return ['십 몇 세기','상자 안은 열 개예요. 모두 몇 개인지 ○표 하세요.',b,PICK(gs)]}
+function mBond(mx){let b='';const rh=FH/3,gs=[],used=new Set();for(let r=0;r<3;r++){const y=FY+r*rh,cy=y+rh/2;let n,a;do{n=4+ri(mx-3);a=1+ri(n-1)}while(used.has(n+'-'+a));used.add(n+'-'+a);const R=(x,yy,t,q)=>`<circle cx="${x}" cy="${f(yy)}" r="42" fill="${q?'#fff':'#eaf5ff'}" stroke="${q?ACC2:'#1e9be6'}" stroke-width="5"${q?' stroke-dasharray="12 9"':''}/>`+T(x,yy+18,q?'?':t,50,q?`fill="${ACC2}"`:''),L=ri(2);
+  b+=frame(FX,y,FW,rh)+`<path d="M${FX+520} ${f(cy-46)}L${FX+440} ${f(cy+46)}M${FX+520} ${f(cy-46)}L${FX+600} ${f(cy+46)}" stroke="#9a8fb0" stroke-width="6"/>`+R(FX+520,cy-48,n)+R(FX+440,cy+48,a,L===1)+R(FX+600,cy+48,a,L===0);
+  grid(n,FX+20,y+14,350,rh-28).forEach(([x,yy,s],i)=>b+=`<circle cx="${f(x)}" cy="${f(yy)}" r="${f(Math.min(28,s*.4))}" fill="${i<a?'#ffc21a':'#8e5cf0'}" stroke="${INK}" stroke-width="4"/>`);b+=optRow(gs,near3(n-a,10),n-a,FX+690,(FW-710)/3,cy,rh*.9)}
+ return ['가르기','노란 구슬과 보라 구슬로 갈랐어요. 빈 동그라미에 들어갈 수에 ○표 하세요.',b,PICK(gs)]}
+function mSkip(k){let b='';const rh=FH/3,gs=[],st=shuf(k===2?[2,4,6,8,10]:[5,10,15]).slice(0,3);st.forEach((a,r)=>{const y=FY+r*rh,cy=y+rh/2,g=1+ri(3);b+=frame(FX,y,FW,rh);for(let i=0;i<5;i++)b+=inBox(FX+85+i*128,cy,a+i*k,i===g);const v=a+g*k;b+=optRow(gs,[v,v+1,v-1].sort((x,z)=>x-z),v,FX+735,(FW-755)/3,cy,rh*.9)});
+ return ['뛰어 세기',`${k===2?'둘':'다섯'}씩 뛰어 세어 보고 빈칸에 들어갈 수에 ○표 하세요.`,b,PICK(gs)]}
+function wHalf(){const ps=shuf(D.pics.filter(p=>p.c<=9&&['나비','꽃게','로봇','눈사람','수박','케이크','컵케이크','해바라기','꽃','나무','버섯','우산','딸기','사과','펭귄','공주','왕자'].includes(p.n))).slice(0,3).map(p=>p.n),R=shuf(ps),ys=[0,1,2].map(i=>FY+102+i*198);let b=frame(FX,FY,FW,FH);
+ const hf=(n,x,y,r)=>`<svg x="${f(r?x:x-95)}" y="${f(y-95)}" width="95" height="190" viewBox="${r?95:0} 0 95 190" overflow="hidden">${pic(n,95,95,188)}</svg><path d="M${x} ${f(y-92)}V${f(y+92)}" stroke="${ACC2}" stroke-width="4" stroke-dasharray="8 8"/>`;
+ ps.forEach((n,i)=>{b+=hf(n,FX+200,ys[i],0)+dot(FX+290,ys[i],12,'#4d4660')});R.forEach((n,i)=>{b+=hf(n,FX+FW-200,ys[i],1)+dot(FX+FW-290,ys[i],12,'#4d4660')});
+ return ['반쪽 찾기','하나의 그림이 되도록 반쪽끼리 선으로 이어 보세요.',b,{k:'link',xs:[FX+90,FX+FW-90],ys,pair:ps.map(n=>R.indexOf(n))}]}
+function wGrid(m){let b='';const rh=FH/3,gs=[];for(let r=0;r<3;r++){const y=FY+r*rh,cy=y+rh/2,c=pick(KC),n=m*m,k=m===2?2:3+ri(2),A=shuf([...Array(n).keys()]).slice(0,k),key=a=>[...a].sort((x,z)=>x-z).join(),S=[A];let g=0;while(S.length<3&&g++<200){const B=[...A],free=[...Array(n).keys()].filter(i=>!A.includes(i));B[ri(k)]=pick(free);if(!S.some(q=>key(q)===key(B)))S.push(B)}
+  const dr=(a,x)=>{const s=144/m;let o='';for(let i=0;i<n;i++)o+=`<rect x="${f(x-72+(i%m)*s)}" y="${f(cy-72+(i/m|0)*s)}" width="${f(s)}" height="${f(s)}" fill="${a.includes(i)?c:'#fff'}" stroke="${INK}" stroke-width="4"/>`;return o},op=[];gs.push({o:op,need:'all'});b+=frame(FX,y,FW,rh)+dr(A,FX+160)+`<path d="M${FX+300} ${f(y+24)}V${f(y+rh-24)}" stroke="#e0d8ee" stroke-width="3"/>`;const w=(FW-320)/3;shuf(S).forEach((a,i)=>{const x=FX+310+w*i+w/2;b+=dr(a,x);op.push(O(x,cy,w,rh,a===A))})}
+ return ['같은 칸 찾기','왼쪽과 똑같이 색칠된 것에 ○표 하세요.',b,PICK(gs)]}
 /* ---------- 표지 ---------- */
 function cover(wk,no,plan){let b=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#fff6e0"/>`;
  for(let i=0;i<26;i++)b+=`<circle cx="${ri(W)}" cy="${ri(H)}" r="${6+ri(14)}" fill="${pick(KC)}" opacity=".18"/>`;
@@ -3042,7 +3064,10 @@ const PLAN={2:[[()=>hBody('눈'),()=>mSize(true),()=>wLines('v')],[()=>hFirst(['
  10:[[()=>hSame('가',['나','거','기','다','고']),()=>mSub(5),()=>wOdd()],[()=>hWord(),()=>mMiss(10),()=>wShade()],[()=>hFirst(['ㅇ','ㅎ']),()=>mBig(10),()=>wMaze(9,6)],[()=>hTrace(['ㄱ','ㅅ']),()=>mClock(),()=>wDiff('hue')],[()=>hWord(),()=>mAdd(10),()=>wPattern()]],
  11:[[()=>hSame('나',['다','너','라','노','니']),()=>mSub(6),()=>wShade()],[()=>hTrace(['ㅏ','ㅗ'],'vow'),()=>mBig(10,false),()=>wLines('l')],[()=>hWord(),()=>mClock(),()=>wOdd()],[()=>hFirst(['ㄱ','ㅅ']),()=>mMiss(10),()=>wDots('하트','나무')],[()=>hMatch(true),()=>mSub(7),()=>wMaze(10,6)]],
  12:[[()=>hWord(),()=>mMiss(20),()=>wOdd()],[()=>hSame('바',['마','버','파','보','비']),()=>mAdd(10),()=>wDiff('flip')],[()=>hTrace(['ㅎ','ㅁ']),()=>mSub(8),()=>wPattern()],[()=>hFirst(['ㄷ','ㅂ']),()=>mClock(),()=>wShade()],[()=>hWord(),()=>mBig(20),()=>wMaze(10,7)]],
- 13:[[()=>hSame('소',['조','수','초','서','고']),()=>mSub(9),()=>wOdd()],[()=>hWord(),()=>mClock(),()=>wDots('별','물고기')],[()=>hTrace(['ㅓ','ㅜ'],'vow'),()=>mMiss(20),()=>wShade()],[()=>hFirst(['ㅈ','ㅊ']),()=>mBig(20,false),()=>wDiff('drop')],[()=>hWord(),()=>mSub(10),()=>wMaze(11,7)]]};
+ 13:[[()=>hSame('소',['조','수','초','서','고']),()=>mSub(9),()=>wOdd()],[()=>hWord(),()=>mClock(),()=>wDots('별','물고기')],[()=>hTrace(['ㅓ','ㅜ'],'vow'),()=>mMiss(20),()=>wShade()],[()=>hFirst(['ㅈ','ㅊ']),()=>mBig(20,false),()=>wDiff('drop')],[()=>hWord(),()=>mSub(10),()=>wMaze(11,7)]],
+ 14:[[()=>hGap(),()=>mBond(6),()=>wHalf()],[()=>hBeat(),()=>mTens(),()=>wGrid(2)],[()=>hTrace(['ㄴ','ㄹ']),()=>mSkip(2),()=>wOdd()],[()=>hSame('무',['부','모','누','우','므']),()=>mClock(),()=>wDots('집','배')],[()=>hGap(),()=>mAdd(10),()=>wMaze(11,7)]],
+ 15:[[()=>hBeat(),()=>mTens(),()=>wShade()],[()=>hGap(),()=>mSub(9),()=>wGrid(3)],[()=>hFirst(['ㅁ','ㄴ']),()=>mBond(8),()=>wHalf()],[()=>hTrace(['ㅂ','ㅍ']),()=>mSkip(2),()=>wPattern()],[()=>hWord(),()=>mBig(20),()=>wMaze(12,7)]],
+ 16:[[()=>hGap(),()=>mBond(10),()=>wGrid(3)],[()=>hSame('고',['코','구','교','그','노']),()=>mTens(),()=>wOdd()],[()=>hBeat(),()=>mSkip(5),()=>wHalf()],[()=>hTrace(['ㅈ','ㅊ']),()=>mSub(10),()=>wDots('나무','하트')],[()=>hGap(),()=>mMiss(20),()=>wMaze(12,8)]]};
 function build(weeks){const out=[];let no=1;for(const wk of weeks){seed=wk*1000+7;out.push(cover(wk,no++,PLAN[wk]));PLAN[wk].forEach((day,di)=>{['한글','수리','지혜'].forEach((s,si)=>{seed=wk*1000+di*10+si+1;const fn=day[si];const r=s==='한글'&&fn.toString().includes("'vow'")?hTrace(['ㅏ','ㅓ'],'vow'):fn();out.push(page(no++,wk,di+1,s,r[0],r[1],r[2]))})})}return out}
 
 function one(wk,di,si){seed=wk*1000+di*10+si+1;const fn=PLAN[wk][di][si];const r=fn();
@@ -3050,7 +3075,7 @@ function one(wk,di,si){seed=wk*1000+di*10+si+1;const fn=PLAN[wk][di][si];const r
 const WSUB0=['한글','수리','지혜'];
 return {one}}
 /* ===== 학습지 놀이: 종이 학습지처럼 화면에서 펜으로 풀기 ===== */
-const WSK='kkoma-ws-v1',WSUB=['한글','수리','지혜'],WSC=['#ff6b4a','#1e9be6','#2fae4a'],WSWK=[2,3,4,5,6,7,8,9,10,11,12,13];
+const WSK='kkoma-ws-v1',WSUB=['한글','수리','지혜'],WSC=['#ff6b4a','#1e9be6','#2fae4a'],WSWK=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
 let WSD={};try{WSD=JSON.parse(localStorage.getItem(WSK))||{}}catch(e){}WSD.done=WSD.done||{};WSD.ink=WSD.ink||{};WSD.ord=WSD.ord||[];
 let wsTry=0,WSG=null,wsCur=null,wsInk=[],wsPen='#e8262b',wsEr=false,wsPid=null,wsMeta={};
 const WSPENS=['#e8262b','#1e7be6','#2fbf4a','#ff7a1a','#8e5cf0','#2a1f3d'];
