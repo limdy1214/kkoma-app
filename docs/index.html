@@ -720,11 +720,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?8ec54617e57d').then(()=>add('account.js?8ec54617e57d'));await add('art.js?b59a0e56e2fb');add('photo.js?b59a0e56e2fb')},0)))})()</script><script>window.KKVIX="8ec54617e57d";window.KKVO="ae"</script><script src="voice.js?8ec54617e57d"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?4995469de31e').then(()=>add('account.js?4995469de31e'));await add('art.js?b59a0e56e2fb');add('photo.js?b59a0e56e2fb')},0)))})()</script><script>window.KKVIX="4995469de31e";window.KKVO="ae"</script><script src="voice.js?4995469de31e"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='8ec54617e57d')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='4995469de31e')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -929,7 +929,12 @@ const RAW=[
 [9,'풍선',['#e8262b','#ffc21a','#1e7be6','#ff5fa2','#2fbf4a']],
 [9,'연',['#e8262b','#ffc21a','#1e7be6','#2fbf4a','#ff5fa2']],
 ];
-const TPL=RAW.map(([c,n,rec])=>({c,n,rec,o:PICS[n].o,s:PICS[n].s.map(([l,d])=>[lab(l),d])}));
+/* 얼굴이 비어 있거나 눈이 짧은 줄뿐이던 그림에 동그란 눈을 넣어요. [x,y]는 눈 자리, r은 바꿔 넣을 순서 이름 */
+const ovl=(x,y,a=11,b=15)=>`M${x-a},${y}c0,${-b*.5523} ${a*.4477},${-b} ${a},${-b}c${a*.5523},0 ${a},${b*.4477} ${a},${b}c0,${b*.5523} ${-a*.4477},${b} ${-a},${b}c${-a*.5523},0 ${-a},${-b*.4477} ${-a},${-b}z`,E1='눈',E2='눈 두 개',ey2=(a,b,y,...r)=>ovl(a,y,...r)+ovl(b,y,...r);
+const EYF={코끼리:[[E1,ovl(127,258)]],고래:[[E1,ovl(292,267)]],펭귄:[[E2,ey2(272,328,166)]],새:[[E1,ovl(201,184)]],개미:[[E1,ovl(144,229)]],꿀벌:[[E1,ovl(126,316)]],눈사람:[['눈과 당근 코',ey2(272,328,180)+'M284,212l86,15l-86,15c-10,-3 -10,-27 0,-30z']],문어:[[E2,ey2(262,344,240,14,19)],['웃는 입','M278,300c8,22 42,22 50,0'],['옆 동그라미 두 개',ovl(141.5,259.5,28.5,28.5)+ovl(458.5,259.5,28.5,28.5)]],물고기:[[E1,ovl(178,300,13,17)]],공룡:[[E1,ovl(112,102,9,12)]],거북이:[[E1,ovl(97,404,9,12)]],꽃게:[[E2,ey2(262,338,325,13,17)],['웃는 입','M272,385c8,24 48,24 56,0']],병아리:[[E2,ey2(245,355,186,12,16)]],상어:[[E1,ovl(196,212,11,14)],['아가미','M325.5,193v50M291.5,193v50']],
+ 공주:[[E2,ey2(262,338,270,8,11)]],왕자:[[E2,ey2(262,338,270,8,11)]],요리사:[[E2,ey2(262,338,206,8,11)]],우주인:[[E2,ey2(262,338,212,8,11)]],광대:[['눈동자',ey2(212,388,232,22,26)],['커다란 눈',ey2(205,395,225,54,58)],['빨간 코',ovl(300,288,37,36)]]};
+const eyS=(n,s)=>{const L=EYF[n];if(!L)return s;const k=new Set(L.map(x=>x[0]));return [...L,...s.filter(x=>!k.has(x[0]))]};
+const TPL=RAW.map(([c,n,rec])=>({c,n,rec,o:PICS[n].o,s:eyS(n,PICS[n].s).map(([l,d])=>[lab(l),d])}));
 
 /* 작은 부위부터, 큰 부위는 나중에 */
 {const ms=document.getElementById('meas');
@@ -1892,7 +1897,7 @@ function render(){
  const G='<g fill="none" stroke-linecap="round" stroke-linejoin="round">';
  let done=[],cur=null,h=G,u=''; // u: 아이 그림 밑에 비쳐 보이는 안내(곱하기 섞기)
  if(it.kind==='pic'){
-  if(S.mode==='color'){done=it.steps;if(!LN||LN.er)u+=`<path d="${done.join('')}" stroke="#b9b0cc" stroke-width="4"/>`}
+  if(S.mode==='color'){done=it.steps;if(!LN||LN.er)u+=`<path d="${done.join('')}" stroke="#8d82a8" stroke-width="5"/>`}
   else{done=it.steps.slice(0,S.step);cur=it.steps[S.step]||null;if(done.length)u+=`<path d="${done.join('')}" stroke="#b9b0cc" stroke-width="4"/>`}
  }else if(it.kind==='letter'){
   done=it.steps.slice(0,S.step);cur=it.steps[S.step]||null;
@@ -2323,7 +2328,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  const x=GAL[gvN()],im=new Image();im.onload=()=>{snap();paper();ctx.drawImage(im,0,0,W,W)};im.src=x.u;S.open='';if(!['draw','color'].includes(S.mode))S.mode='draw';render();sheet()},true);
 {let x0=null;const s=$('sheet');s.addEventListener('pointerdown',e=>{x0=e.target.closest('.gvb img')?e.clientX:null});s.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40&&GAL.length>1){gvStop();gvGo(d<0?1:-1)}});s.addEventListener('pointercancel',()=>{x0=null})}
 function compose(sz){const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');x.drawImage(cv,0,0,sz,sz);if(LN)x.drawImage(LN,0,0,sz,sz);
- const it=item();if(it.kind==='pic'&&(!LN||LN.er)){const dn=S.mode==='color'?it.steps:it.steps.slice(0,S.step);x.save();x.scale(sz/600,sz/600);x.strokeStyle='#b9b0cc';x.lineWidth=4;x.lineCap=x.lineJoin='round';dn.forEach(d=>x.stroke(new Path2D(d)));x.restore()}return c}
+ const it=item();if(it.kind==='pic'&&(!LN||LN.er)){const dn=S.mode==='color'?it.steps:it.steps.slice(0,S.step);x.save();x.scale(sz/600,sz/600);x.strokeStyle=S.mode==='color'?'#8d82a8':'#b9b0cc';x.lineWidth=S.mode==='color'?5:4;x.lineCap=x.lineJoin='round';dn.forEach(d=>x.stroke(new Path2D(d)));x.restore()}return c}
 let DLNS=null;try{if(window.claude&&claude.use)claude.use('downloads').then(n=>{DLNS=n}).catch(()=>{})}catch(e){}
 function dlPic(){const d=new Date(),p=n=>String(n).padStart(2,'0'),name=`kkoma-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.png`;
  compose(1200).toBlob(bl=>{if(DLNS&&bl){DLNS.save({filename:name,data:bl}).then(()=>toast('그림을 저장했어요',1)).catch(e=>{const c=e&&e.code;if(c==='declined')return;
