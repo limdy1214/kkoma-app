@@ -759,11 +759,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?bb51810adede').then(()=>add('account.js?bb51810adede'));await add('art.js?1268c9206edb');add('photo.js?1268c9206edb')},0)))})()</script><script>window.KKVIX="bb51810adede";window.KKVO="ae"</script><script src="voice.js?bb51810adede"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?80d0ffa6c063').then(()=>add('account.js?80d0ffa6c063'));await add('art.js?1268c9206edb');add('photo.js?1268c9206edb')},0)))})()</script><script>window.KKVIX="80d0ffa6c063";window.KKVO="ae"</script><script src="voice.js?80d0ffa6c063"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='bb51810adede')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='80d0ffa6c063')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -806,6 +806,12 @@ let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hid
 <div class="rest" id="rest" hidden role="alertdialog" aria-label="쉬는 시간"><div>
 <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 14A38 38 0 1 0 86 66A30 30 0 1 1 62 14Z" fill="#ffd84d"/><path d="M30 52q6 5 12 0M52 60q6 5 12 0" stroke="#2a1f3d" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
 오늘은 여기까지!<br>눈을 쉬어요<br><button id="more"><i></i>어른이 꾹 누르면 5분 더</button></div></div>
+<script>/* 안전망: 켜다가 오류가 나면 마지막 화면만 잊고 한 번 저절로 다시 열어요. 또 안 되면 다시 열기 단추를 보여 줘요 */
+(()=>{const K='kkB',P='kkoma-state-v1';let bad=0;window.KKOK=0;const st=()=>{try{const o=JSON.parse(localStorage.getItem(P)||'{}');o.mode='draw';o.ti=0;localStorage.setItem(P,JSON.stringify(o))}catch(e){try{localStorage.removeItem(P)}catch(x){}}};
+const show=()=>{if(window.KKOK||document.getElementById('kkbt'))return;const d=document.createElement('div');d.id='kkbt';d.style.cssText='position:fixed;inset:0;z-index:99999;background:#ffd84d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;font:28px/1.4 Jua,sans-serif;color:#2a1f3d;text-align:center;padding:20px';d.innerHTML='<div style="font-size:72px">🐥</div><div>꼬미가 잠깐 넘어졌어요!</div>';const b=document.createElement('button');b.textContent='다시 열기';b.style.cssText='font:32px Jua,sans-serif;padding:18px 44px;border-radius:26px;border:4px solid #0d5227;background:#167a3c;color:#fff';b.onclick=()=>{st();location.reload()};d.append(b);document.body.append(d)};
+const fail=()=>{if(window.KKOK||bad)return;bad=1;let t=1;try{t=+sessionStorage.getItem(K)||0;if(!t){sessionStorage.setItem(K,'1');t=+sessionStorage.getItem(K)===1?0:1}}catch(e){}if(!t){st();return location.reload()}document.body?show():addEventListener('DOMContentLoaded',show)};
+addEventListener('error',e=>{if(e.message&&!/ResizeObserver/.test(e.message))fail()});addEventListener('load',()=>setTimeout(()=>{if(!window.KKOK)fail()},1500));
+window.kkUp=()=>{window.KKOK=1;try{sessionStorage.removeItem(K)}catch(e){}}})()</script>
 <script src="pics.js?1268c9206edb"></script>
 <script>
 {
@@ -4136,6 +4142,7 @@ if(window.KKACCT)KKACCT.redraw=()=>{if(S.open&&!document.activeElement?.matches(
   const srv=!(sn.metadata&&sn.metadata.fromCache);if(sn.exists){const d=sn.data();if(srv&&d&&d.v){syRemote=d.v;syReady=true}syMerge(d&&d.v);}else if(srv)syReady=true;if(sn.exists){const d=sn.data();if(d&&d.v&&srv&&!syBusy)syLast=JSON.stringify(d.v)}syPush()},()=>{syRef=null;SYON=false});
  setInterval(syPush,5000);addEventListener('visibilitychange',()=>{if(document.hidden)syPush()})}catch(e){}})();
 
+kkUp();
 }
 </script>
 </body>
