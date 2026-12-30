@@ -17,7 +17,9 @@ const IX={},PK={};let AC=null,gn=null,lv=1,run=0,on=null,src=null,tail=Promise.r
 const url=(v,f)=>'voice/'+v+'/'+f;
 /* 받은 소리는 폰에 저장해 두고 다음엔 거기서 꺼내요 */
 async function get(u){let c=null;try{c=await caches.open('kkoma-voice');const m=await c.match(u);if(m)return m}catch(e){}const r=await fetch(u);if(!r.ok)throw 0;if(c)try{await c.put(u,r.clone())}catch(e){}return r}
-const idx=v=>IX[v]||(IX[v]={p:get(url(v,'index.json?'+(window.KKVIX||''))).then(r=>r.json()).then(j=>IX[v].j=j).catch(()=>{setTimeout(()=>{delete IX[v]},15000);return null})});
+/* 새 목록을 못 받으면(새 버전이 깔린 뒤 인터넷 없이 처음 열 때) 저장해 둔 예전 목록이라도 써요. 폰 기계음으로 바뀌지 않게 */
+const VX='?'+(window.KKVX||''),oldIx=async v=>{const c=await caches.open('kkoma-voice'),r=(await c.keys()).filter(r=>r.url.includes('/voice/'+v+'/index.json')).pop(),m=r&&await c.match(r);if(!m)throw 0;return m};
+const idx=v=>IX[v]||(IX[v]={p:get(url(v,'index.json'+VX)).catch(()=>oldIx(v)).then(r=>r.json()).then(j=>IX[v].j=j).catch(()=>{setTimeout(()=>{delete IX[v]},15000);return null})});
 /* 요즘 쓴 묶음 열두 개만 메모리에 두고, 나머지는 폰 저장 공간에서 꺼내요 */
 const pack=(v,f)=>{const u=url(v,f),p=PK[u]||get(u).then(r=>r.arrayBuffer()).catch(()=>{delete PK[u];return null});delete PK[u];PK[u]=p;const K=Object.keys(PK);if(K.length>12)delete PK[K[0]];return p};
 const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
@@ -37,7 +39,7 @@ async function go(t,me){const v=cur;try{AC=AC||new(window.AudioContext||window.w
 let WN=[0,0],wOn=false,wMe=0;const wCell=()=>{const n=navigator.connection;return !!(n&&(n.saveData||n.type==='cellular'))};
 const wTxt=()=>cur==='phone'||!WN[1]?'':WN[0]>=WN[1]?'✅ 목소리를 모두 받아 둬서 인터넷이 없어도 나와요.':wOn?`목소리를 받는 중이에요 · ${Math.floor(WN[0]/WN[1]*100)}%`:`목소리 ${Math.floor(WN[0]/WN[1]*100)}%를 받아 뒀어요. 다 받으면 인터넷이 없어도 나와요.`;
 const wShow=()=>{const e=document.getElementById('kkvw');if(e){e.querySelector('p').textContent=wTxt();e.querySelector('button').hidden=wOn||!WN[1]||WN[0]>=WN[1]||cur==='phone'}};
-async function warm(all){const v=cur,me=++wMe;wOn=false;WN=[0,0];if(v==='phone')return wShow();const j=await idx(v).p;if(!j||me!==wMe)return;await pack(v,j.packs[0]);let c;try{c=await caches.open('kkoma-voice');for(const r of await c.keys()){const x=new URL(r.url),m=/voice\/(\w)\/([^/]+)$/.exec(x.pathname);if(m&&(m[2].endsWith('.bin')?m[1]===v&&!j.packs.includes(m[2]):x.search!=='?'+(window.KKVIX||'')))c.delete(r)}}catch(e){return}
+async function warm(all){const v=cur,me=++wMe;wOn=false;WN=[0,0];if(v==='phone')return wShow();const j=await idx(v).p;if(!j||me!==wMe)return;await pack(v,j.packs[0]);let c;try{c=await caches.open('kkoma-voice');const K=await c.keys(),nw=K.some(r=>r.url.endsWith('/voice/'+v+'/index.json'+VX));for(const r of K){const x=new URL(r.url),m=/voice\/(\w)\/([^/]+)$/.exec(x.pathname);if(m&&m[1]===v&&nw&&(m[2].endsWith('.bin')?!j.packs.includes(m[2]):x.search!==VX))c.delete(r)}}catch(e){return}
  const have=new Set((await c.keys()).map(r=>r.url.split('/').pop())),L=j.packs.filter(f=>!have.has(f));if(me!==wMe)return;WN=[j.packs.length-L.length,j.packs.length];if(!L.length||!all&&wCell())return wShow();wOn=true;wShow();
  for(const f of L){if(me!==wMe)return;try{await get(url(v,f));if(me===wMe)WN[0]++}catch(e){if(!navigator.onLine)break}if(me===wMe)wShow()}if(me===wMe){wOn=false;wShow()}}
 const A=window.KKVOICE={plan,key,sents,stop,cur:()=>cur,list:V,
