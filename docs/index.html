@@ -805,11 +805,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?473701271335').then(()=>add('account.js?473701271335'));await add('art.js?56ff9b58ef7f');add('photo.js?56ff9b58ef7f')},0)))})()</script><script>window.KKVIX="473701271335";window.KKVO="ae"</script><script src="voice.js?473701271335"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?21a8469c6ecb').then(()=>add('account.js?21a8469c6ecb'));await add('art.js?4193873d812a');add('photo.js?4193873d812a')},0)))})()</script><script>window.KKVIX="21a8469c6ecb";window.KKVO="ae"</script><script src="voice.js?21a8469c6ecb"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='473701271335')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='21a8469c6ecb')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -859,7 +859,7 @@ const show=()=>{if(window.KKOK||document.getElementById('kkbt'))return;const d=d
 const fail=()=>{if(window.KKOK||bad)return;bad=1;let t=1;try{t=+sessionStorage.getItem(K)||0;if(!t){sessionStorage.setItem(K,'1');t=+sessionStorage.getItem(K)===1?0:1}}catch(e){}if(!t){st();return location.reload()}document.body?show():addEventListener('DOMContentLoaded',show)};
 addEventListener('error',e=>{if(e.message&&!/ResizeObserver/.test(e.message))fail()});addEventListener('load',()=>setTimeout(()=>{if(!window.KKOK)fail()},1500));
 window.kkUp=()=>{window.KKOK=1;try{sessionStorage.removeItem(K)}catch(e){}}})()</script>
-<script src="pics.js?56ff9b58ef7f"></script>
+<script src="pics.js?4193873d812a"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1540,7 +1540,27 @@ const STORIES=[
   ['forest',[['박',140,280,150],['박',300,240,170],['박',460,280,150]],'새싹이 쑥쑥 자라서 커다란 박이 주렁주렁 열렸어요. 박은 모두 몇 개일까요?',{k:'num',a:3,c:[2,3,4]}],
   ['forest',[['박',300,260,230],['👨‍🌾',120,280,150],['💎',330,120,90],['💎',430,170,80],['💎',480,290,90]],'슬근슬근 톱질하세! 펑! 박에서 보석이 와르르 쏟아졌어요. 보석은 무슨 색일까요?',{k:'col',a:'파란색',c:['파란색','빨간색','노란색']}],
   ['forest',[['놀부',420,260,190],['👨‍🌾',180,260,190],['💎',300,330,90]],'욕심쟁이 놀부 형이 배가 고프대요. 착한 흥부는 어떻게 했을까요?',{k:'txt',a:'나눠 줘요',c:['나눠 줘요','숨겨요','놀려요']}],
-  ['forest',[['👨‍🌾',130,280,150],['놀부',290,280,150],['K',440,300,120],['새',360,120,100]],'고맙다, 흥부야! 놀부도 이제 착해지기로 했어요. 모두 사이좋게 오래오래 살았어요. 끝!']]}];
+  ['forest',[['👨‍🌾',130,280,150],['놀부',290,280,150],['K',440,300,120],['새',360,120,100]],'고맙다, 흥부야! 놀부도 이제 착해지기로 했어요. 모두 사이좋게 오래오래 살았어요. 끝!']]},
+ {t:'아기 돼지 삼 형제',ic:'돼지',p:[
+  ['forest',[['돼지',130,290,160],['돼지',300,290,160],['돼지',470,290,160]],'아기 돼지 형제가 집을 지으러 숲에 왔어요. 아기 돼지는 모두 몇 마리일까요?',{k:'num',a:3,c:[2,3,4]}],
+  ['forest',[['초가집',390,240,240],['돼지',160,290,160],['🌾',90,150,80]],'첫째는 가벼운 짚으로 뚝딱뚝딱 집을 지었어요. 아이, 쉽다!'],
+  ['forest',[['통나무집',390,240,230],['돼지',160,290,160],['🪵',90,150,90]],'둘째는 나무로 집을 지었어요. 얼른 짓고 놀아야지!'],
+  ['forest',[['벽돌집',400,230,250],['돼지',200,290,160],['벽돌',70,310,90],['벽돌',90,170,80]],'셋째는 땀을 뻘뻘 흘리며 단단한 벽돌로 집을 지었어요. 어느 집이 가장 튼튼할까요?',{k:'txt',a:'벽돌집',c:['벽돌집','짚으로 만든 집','나무로 만든 집']}],
+  ['draw','우리 집','튼튼한 집을 하나 더 그려 줘요. 선을 따라 그려요.'],
+  ['forest',[['늑대',130,270,200],['🌬️',290,190,130],['🌾',430,110,90],['🌾',530,200,80],['🌾',440,240,80],['돼지',480,330,120]],'배고픈 늑대가 나타났어요! 후우 후우! 짚으로 만든 집이 휙 날아갔어요. 첫째는 어떻게 했을까요?',{k:'txt',a:'얼른 도망가요',c:['얼른 도망가요','낮잠을 자요','춤을 춰요']}],
+  ['forest',[['벽돌집',430,230,250],['늑대',130,280,190],['🌬️',270,170,110]],'늑대가 벽돌집에도 후우 후우! 그런데 벽돌집은 꿈쩍도 하지 않았어요. 늑대는 힘이 다 빠져 버렸지요.'],
+  ['room',[['돼지',120,290,140],['돼지',270,290,140],['돼지',420,290,140],['K',510,310,90]],'벽돌집 안에서 형제들이 꼭 안았어요. 셋째는 어떤 마음일까요?',{k:'txt',a:'뿌듯해요',c:['뿌듯해요','화나요','졸려요']}],
+  ['forest',[['늑대',110,290,150],['돼지',250,290,130],['돼지',370,290,130],['돼지',490,290,130],['🍚',180,140,80]],'미안해, 배가 고파서 그랬어. 늑대가 사과하자 돼지들은 따뜻한 밥을 나눠 줬어요. 모두 친구가 되었어요. 끝!']]},
+ {t:'개미와 베짱이',ic:'베짱이',p:[
+  ['sky',[['해님',480,110,130],['개미',170,300,140],['베짱이',400,290,170]],'뜨거운 여름날이에요. 개미는 열심히 일하고 베짱이는 신나게 노래해요.'],
+  ['forest',[['개미',120,290,120],['개미',250,290,120],['개미',380,290,120],['개미',510,290,120],['🍚',185,170,70],['🍚',445,170,70]],'영차, 영차! 개미들이 먹을 것을 날라요. 개미는 모두 몇 마리일까요?',{k:'num',a:4,c:[3,4,5]}],
+  ['forest',[['베짱이',300,250,230],['🎵',140,150,80],['🎵',460,150,80]],'개미야, 같이 놀자! 띵가띵가 노래하자! 개미는 겨울이 오기 전에 먹을 것을 모아야 한대요.'],
+  ['draw','사과','개미네 집에 사과를 넣어 줘요. 선을 따라 그려요.'],
+  ['snow',[['베짱이',300,280,190]],'으스스, 흰 눈이 펑펑 내려요. 어떤 계절이 왔을까요?',{k:'txt',a:'겨울',c:['겨울','여름','봄']}],
+  ['snow',[['베짱이',180,280,190],['초가집',430,230,220]],'베짱이는 춥고 배가 고파요. 먹을 것을 하나도 모으지 못했거든요. 똑똑똑, 개미네 집 문을 두드렸어요.'],
+  ['room',[['개미',160,280,160],['베짱이',420,280,190]],'문을 연 개미는 어떻게 했을까요?',{k:'txt',a:'들어오라고 해요',c:['들어오라고 해요','문을 닫아요','놀려요']}],
+  ['room',[['개미',120,290,130],['베짱이',300,280,180],['🍚',440,320,90],['🎵',300,130,80]],'어서 와! 따뜻한 밥을 먹은 베짱이는 고마워서 예쁜 노래를 불러 줬어요. 개미들도 짝짝짝 손뼉을 쳤지요.'],
+  ['forest',[['베짱이',150,280,170],['개미',310,290,130],['개미',430,290,130],['K',530,300,100],['꽃',60,330,80]],'다시 봄이 왔어요. 이제 베짱이도 개미와 함께 일하고, 일을 마치면 다 같이 노래해요. 끝!']]}];
 STORIES.forEach(st=>{st.ix={};st.p.forEach((p,i)=>{if(p[4]&&p[4].id)st.ix[p[4].id]=i});st.en=st.p.filter(p=>p[4]&&p[4].e).map(p=>p[4].e)});
 const spEnd=(st,i)=>i>=st.p.length-1||!!(st.p[i][4]&&st.p[i][4].e),spGo=()=>{const p=stPg();return S.mode==='story'&&!!p[3]&&p[3].k==='go'};
 const stPg=()=>{const st=STORIES[S.sto]||STORIES[0];return st.p[Math.min(S.spg,st.p.length-1)]},stDraw=()=>S.mode==='story'&&stPg()[0]==='draw';
@@ -2195,7 +2215,7 @@ $('stage').addEventListener('click',e=>{if(e.target.closest('button')||item().ki
  if(cntTap(e)||stTap(e))return;
  speak(lastSp)});
 /* 이야기 그림을 톡 누르면 폴짝 뛰고 소리를 내요 (세어 보는 그림은 위의 cntTap이 먼저 세요) */
-const STS={고양이:'야옹 야옹!',강아지:'멍멍 멍멍!',돼지:'꿀꿀 꿀꿀!',사자:'어흥!',생쥐:'찍찍 찍찍!',병아리:'삐약 삐약!',부엉이:'부엉 부엉!',꿀벌:'붕붕 붕붕!',코끼리:'뿌우우!',새:'짹짹 짹짹!',자동차:'빵빵!',기차:'칙칙폭폭!',헬리콥터:'두두두두!',공룡:'크아앙!',로봇:'삐리삐리!','🎁':'선물!','🥚':'톡톡!','🌬️':'후우 후우!','🕵️':'아저씨!','🙋‍♂️':'아저씨!','🧥':'외투!','👨‍🌾':'안녕하세요!','🧙‍♂️':'허허허!',놀부:'에헴!','💎':'반짝반짝!','*':'반짝반짝!',NET:'그물!',RB:'무지개!'},STHI=['안녕!','우와!','좋아요!','신난다!'];
+const STS={고양이:'야옹 야옹!',강아지:'멍멍 멍멍!',돼지:'꿀꿀 꿀꿀!',사자:'어흥!',생쥐:'찍찍 찍찍!',병아리:'삐약 삐약!',부엉이:'부엉 부엉!',꿀벌:'붕붕 붕붕!',코끼리:'뿌우우!',새:'짹짹 짹짹!',자동차:'빵빵!',기차:'칙칙폭폭!',헬리콥터:'두두두두!',공룡:'크아앙!',로봇:'삐리삐리!','🎁':'선물!','🥚':'톡톡!','🌬️':'후우 후우!','🕵️':'아저씨!','🙋‍♂️':'아저씨!','🧥':'외투!','👨‍🌾':'안녕하세요!','🧙‍♂️':'허허허!',놀부:'에헴!',늑대:'아우우!',베짱이:'띵가띵가!',개미:'영차 영차!',벽돌집:'튼튼해요!',초가집:'똑똑똑!',통나무집:'똑똑똑!','🍚':'냠냠!','🌾':'바스락!','🪵':'통나무!','🎵':'랄랄라!','💎':'반짝반짝!','*':'반짝반짝!',NET:'그물!',RB:'무지개!'},STHI=['안녕!','우와!','좋아요!','신난다!'];
 function stTap(e){const q=S.gq;if(S.mode!=='story'||!q||!q.st||q.dr||S.busy)return false;const r=$('stage').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*600,y=(e.clientY-r.top)/r.height*600,L=stPg()[1];
  let b=-1,bd=1e9;L.forEach((a,i)=>{const d=Math.hypot(a[1]-x,a[2]-y)/a[3];if(d<.62&&d<bd){bd=d;b=i}});if(b<0)return false;
  const a=L[b],g=$('ov').querySelectorAll('.pgin>.pin')[b],on=window.KKVOICE?KKVOICE.busy&&KKVOICE.busy():window.speechSynthesis&&speechSynthesis.speaking;sfx('pop');
