@@ -1083,10 +1083,27 @@ const RAW=[
 [9,'산',['#2fbf4a','#8b5a2b','#ffffff','#ffc21a','#6ccff6']],
 [9,'풍선',['#e8262b','#ffc21a','#1e7be6','#ff5fa2','#2fbf4a']],
 [9,'연',['#e8262b','#ffc21a','#1e7be6','#2fbf4a','#ff5fa2']],
+/* 나중에 더한 그림: 저장된 번호가 밀리지 않게 늘 맨 끝에 붙여요 */
+[0,'호랑이',['#ff7a1a','#ffc21a','#1d1d1f','#ffb3cf','#ffffff']],
+[0,'여우',['#ff7a1a','#ffffff','#8b5a2b','#1d1d1f','#ffc21a']],
+[0,'개구리',['#2fbf4a','#9be15d','#ffffff','#1d1d1f','#ff5fa2']],
+[0,'젖소',['#ffb3cf','#8b5a2b','#1d1d1f','#ffffff','#ffc21a']],
+[0,'원숭이',['#8b5a2b','#ffcfa8','#e8262b','#1d1d1f','#ffc21a']],
+[0,'코알라',['#b0b7c3','#5c6370','#ffb3cf','#1d1d1f','#6ccff6']],
+[0,'티라노',['#2fbf4a','#9be15d','#ffc21a','#1e7be6','#ff7a1a']],
+[1,'돌고래'],
+[2,'오리',['#2fbf4a','#ffc21a','#8b5a2b','#ffffff','#6ccff6']],
+[2,'닭',['#e8262b','#ffc21a','#ffffff','#ff7a1a','#8b5a2b']],
+[5,'소방차',['#e8262b','#ffffff','#6ccff6','#ffc21a','#5c6370']],
+[5,'경찰차',['#1e7be6','#ffffff','#6ccff6','#ffc21a','#5c6370']],
+[5,'트랙터',['#2fbf4a','#ffc21a','#5c6370','#6ccff6','#ff7a1a']],
+[0,'유니콘',['#ff5fa2','#c9a7ff','#6ccff6','#ffc21a','#ffffff']],
+[7,'식빵',['#d9a066','#ffe2b0','#8b5a2b','#ffc21a','#ff5fa2']],
+[8,'복숭아',['#ff8fb0','#ffb3cf','#2fbf4a','#ffc21a','#ff7a1a']],
 ];
 /* 얼굴이 비어 있거나 눈이 짧은 줄뿐이던 그림에 동그란 눈을 넣어요. [x,y]는 눈 자리, r은 바꿔 넣을 순서 이름 */
 const ovl=(x,y,a=11,b=15)=>`M${x-a},${y}c0,${-b*.5523} ${a*.4477},${-b} ${a},${-b}c${a*.5523},0 ${a},${b*.4477} ${a},${b}c0,${b*.5523} ${-a*.4477},${b} ${-a},${b}c${-a*.5523},0 ${-a},${-b*.4477} ${-a},${-b}z`,E1='눈',E2='눈 두 개',ey2=(a,b,y,...r)=>ovl(a,y,...r)+ovl(b,y,...r);
-const EYF={코끼리:[[E1,ovl(127,258)]],고래:[[E1,ovl(292,267)]],펭귄:[[E2,ey2(272,328,166)]],새:[[E1,ovl(201,184)]],개미:[[E1,ovl(144,229)]],꿀벌:[[E1,ovl(126,316)]],눈사람:[['눈과 당근 코',ey2(272,328,180)+'M284,212l86,15l-86,15c-10,-3 -10,-27 0,-30z']],문어:[[E2,ey2(262,344,240,14,19)],['웃는 입','M278,300c8,22 42,22 50,0'],['옆 동그라미 두 개',ovl(141.5,259.5,28.5,28.5)+ovl(458.5,259.5,28.5,28.5)]],물고기:[[E1,ovl(178,300,13,17)]],공룡:[[E1,ovl(112,102,9,12)]],거북이:[[E1,ovl(97,404,9,12)]],꽃게:[[E2,ey2(262,338,325,13,17)],['웃는 입','M272,385c8,24 48,24 56,0']],병아리:[[E2,ey2(245,355,186,12,16)]],상어:[[E1,ovl(196,212,11,14)],['아가미','M325.5,193v50M291.5,193v50']],
+const EYF={젖소:[['콧구멍',ey2(250,350,382,13,16)]],오리:[[E1,ovl(209,144)]],티라노:[[E1,ovl(185,135,10,13)]],돌고래:[[E1,ovl(214,152,10,13)]],소방차:[['반짝 경광등','M168,143v-14c0,-9 7,-15 16,-15h1c9,0 16,6 16,15v14z']],경찰차:[['반짝 경광등','M294,218v-20c0,-9 7,-15 16,-15h9c9,0 16,6 16,15v20z']],코끼리:[[E1,ovl(127,258)]],고래:[[E1,ovl(292,267)]],펭귄:[[E2,ey2(272,328,166)]],새:[[E1,ovl(201,184)]],개미:[[E1,ovl(144,229)]],꿀벌:[[E1,ovl(126,316)]],눈사람:[['눈과 당근 코',ey2(272,328,180)+'M284,212l86,15l-86,15c-10,-3 -10,-27 0,-30z']],문어:[[E2,ey2(262,344,240,14,19)],['웃는 입','M278,300c8,22 42,22 50,0'],['옆 동그라미 두 개',ovl(141.5,259.5,28.5,28.5)+ovl(458.5,259.5,28.5,28.5)]],물고기:[[E1,ovl(178,300,13,17)]],공룡:[[E1,ovl(112,102,9,12)]],거북이:[[E1,ovl(97,404,9,12)]],꽃게:[[E2,ey2(262,338,325,13,17)],['웃는 입','M272,385c8,24 48,24 56,0']],병아리:[[E2,ey2(245,355,186,12,16)]],상어:[[E1,ovl(196,212,11,14)],['아가미','M325.5,193v50M291.5,193v50']],
  공주:[[E2,ey2(262,338,270,8,11)]],왕자:[[E2,ey2(262,338,270,8,11)]],요리사:[[E2,ey2(262,338,206,8,11)]],우주인:[[E2,ey2(262,338,212,8,11)]],광대:[['눈동자',ey2(212,388,232,22,26)],['커다란 눈',ey2(205,395,225,54,58)],['빨간 코',ovl(300,288,37,36)]]};
 const eyS=(n,s)=>{const L=EYF[n];if(!L)return s;const k=new Set(L.map(x=>x[0]));return [...L,...s.filter(x=>!k.has(x[0]))]};
 const TPL=RAW.map(([c,n,rec])=>({c,n,rec,o:PICS[n].o,s:eyS(n,PICS[n].s).map(([l,d])=>[lab(l),d])}));
@@ -1206,13 +1223,15 @@ const ABC=[ // 대, 소, 이름, 낱말, 읽기, 뜻, 대문자 획, 소문자 �
 ['Y','y','와이','Yo-yo','요요','요요',['M16 8L50 50','M84 8L50 50V92'],['M24 30L50 80','M78 30L42 108']],
 ['Z','z','지','Zebra','지브라','얼룩말',['M18 8H82L18 92H82'],['M24 30H76L24 92H76']]];
 const jo=(w,a,b)=>{const ch=w.charCodeAt(w.length-1);return w+((ch>=0xAC00&&ch<=0xD7A3&&(ch-0xAC00)%28)?a:b)};
-/* ---------- 점 잇기: 그림의 가장 큰 테두리를 점으로 ---------- */
+/* ---------- 점 잇기: 그림의 바깥 테두리에서 꺾이는 곳을 점으로 (맨 위부터) ---------- */
 const DOTC={};
 function dotData(ti){if(DOTC[ti])return DOTC[ti];const t=TPL[ti],ms=document.getElementById('meas');let best='',bl=0;
- for(const sp of t.s[t.s.length-1][1].split(/(?=M)/)){if(!sp.trim())continue;ms.innerHTML=`<path d="${sp}"/>`;const L=ms.firstChild.getTotalLength();if(L>bl){bl=L;best=sp}}
- ms.innerHTML=`<path d="${best}"/>`;const e=ms.firstChild,a=e.getPointAtLength(0),z=e.getPointAtLength(bl),closed=/z\s*$/i.test(best.trim())||Math.hypot(a.x-z.x,a.y-z.y)<6;
- const N=Math.max(8,Math.min(16,Math.round(bl/85))),pts=[];for(let i=0;i<N;i++){const q=e.getPointAtLength(bl*i/(closed?N:N-1));pts.push({x:+f(q.x),y:+f(q.y)})}
- const steps=[];for(let i=0;i<N-1;i++)steps.push(`M${pts[i].x} ${pts[i].y}L${pts[i+1].x} ${pts[i+1].y}`);if(closed)steps.push(`M${pts[N-1].x} ${pts[N-1].y}L${pts[0].x} ${pts[0].y}`);
+ for(const sp of t.o.split(/(?=M)/)){if(!sp.trim())continue;ms.innerHTML=`<path d="${sp}"/>`;const L=ms.firstChild.getTotalLength();if(L>bl){bl=L;best=sp}}
+ ms.innerHTML=`<path d="${best}"/>`;const e=ms.firstChild,R=[];
+ for(let i=0;i<160;i++){const q=e.getPointAtLength(bl*i/160);R.push({x:q.x,y:q.y})}
+ let P=R.slice();const tri=i=>{const a=P[(i+P.length-1)%P.length],b=P[i],c=P[(i+1)%P.length];return Math.abs((b.x-a.x)*(c.y-a.y)-(c.x-a.x)*(b.y-a.y))/2};
+ while(P.length>6){let k=-1,m=1e9;for(let i=0;i<P.length;i++){const v=tri(i);if(v<m){m=v;k=i}}if(P.length<=20&&(m>700||P.length<=8)){k=-1;m=1e9;for(let i=0;i<P.length;i++)for(let j=0;j<P.length;j++)if(i!==j&&Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y)<56){const v=tri(i);if(v<m){m=v;k=i}}if(k<0)break}P.splice(k,1)}
+ const s0=P.reduce((b,p,i)=>p.y<P[b].y?i:b,0);P=[...P.slice(s0),...P.slice(0,s0)];const pts=P.map(p=>({x:+f(p.x),y:+f(p.y)})),N=pts.length,steps=pts.map((p,i)=>`M${p.x} ${p.y}L${pts[(i+1)%N].x} ${pts[(i+1)%N].y}`);
  const cx=pts.reduce((s,p)=>s+p.x,0)/N,cy=pts.reduce((s,p)=>s+p.y,0)/N;return DOTC[ti]={pts,steps,cx,cy}}
 /* ---------- 셈 놀이: 더하기·빼기 ---------- */
 function grid(n,x0,y0,w,h){const cols=n<=5?n:n<=10?5:10,rows=Math.ceil(n/cols),cw=w/cols,rh=h/rows,s=Math.min(cw,rh)*.82,o=[];
@@ -1689,7 +1708,7 @@ function listenQ(q){let pool,say;
  q.a=ans.v;q.c=shuf([ans,...o]).map(p=>({v:p.v,h:p.v,t:1}));q.tag='듣고 찾기';q.bar='잘 듣고 골라요 · 노란 버튼은 다시 듣기';
  q.say=`${ans.s}! ${jo(ans.s,'을','를')} 찾아요`;q.svg=qtext('잘 듣고 찾아요',140,60)+EAR;q.ok=`딩동댕! ${ans.s}`}
 /* 그림자가 거의 같은 것끼리는 한 문제에 같이 내지 않아요 */
-const SHG=[['사과','달님','막대사탕','풍선','도넛','피자','수박','달걀프라이','레몬','케이크','컵케이크','조개','무당벌레','열기구','햄버거'],['남자아이','여자아이','아기','광대','햄버거','아이스크림'],['공주','왕자','요리사'],['우주인','로봇','눈사람'],['자동차','트럭','버스'],['꽃','네잎클로버','해님'],['이글루','텐트','거북이'],['고래','상어','물고기']];
+const SHG=[['호랑이','곰돌이','코알라','원숭이','판다','개구리','생쥐','사자','돼지'],['여우','고양이','젖소'],['소방차','경찰차','자동차','트럭','버스','트랙터'],['닭','새','병아리','오리'],['돌고래','고래','상어'],['공룡','티라노'],['복숭아','사과','딸기','당근'],['식빵','케이크','햄버거'],['사과','달님','막대사탕','풍선','도넛','피자','수박','달걀프라이','레몬','케이크','컵케이크','조개','무당벌레','열기구','햄버거'],['남자아이','여자아이','아기','광대','햄버거','아이스크림'],['공주','왕자','요리사'],['우주인','로봇','눈사람'],['자동차','트럭','버스'],['꽃','네잎클로버','해님'],['이글루','텐트','거북이'],['고래','상어','물고기']];
 function newGQ0(){const T=S.tsub,q={id:++GID,m:gqKey()};if(S.mode==='music'){musQ(q);S.gq=q;return}if(S.mode==='story'){storyQ(q);S.gq=q;return}
  if(S.mode==='number'&&S.nsub==='clock'){const hs=shuf([1,2,3,4,5,6,7,8,9,10,11,12]).slice(0,3),a=hs[0];if(S.gq&&S.gq.a===String(a))hs.reverse();const A=hs[0];
   q.a=String(A);q.c=shuf(hs).map(h=>({v:String(h),h:clock(h)}));q.tag='시계';q.bar=`${A}시를 찾아요 · 짧은 빨간 바늘을 봐요`;q.say=`${HR[A]} 시를 찾아요. 짧은 바늘을 봐요`;
@@ -1749,7 +1768,7 @@ function newGQ0(){const T=S.tsub,q={id:++GID,m:gqKey()};if(S.mode==='music'){mus
  else if(T==='word'){const ids=shuf(TPL.map((_,i)=>i)).slice(0,3),a=ids[0],nm=TPL[a].n;
   q.a=String(a);q.c=shuf(ids).map(i=>({v:String(i),h:imSvg(TPL[i].n)}));
   q.tag='낱말';q.bar='잘 듣고 그림을 찾아요';q.say=`${nm}! ${jo(nm,'을','를')} 찾아요`;q.svg=qtext('잘 듣고 찾아요',140,60)+EAR;q.ok=`딩동댕! ${nm}`}
- else if(T==='sound'){const SND=[['고양이','야옹 야옹'],['강아지','멍멍 멍멍'],['돼지','꿀꿀 꿀꿀'],['사자','어흥!'],['생쥐','찍찍 찍찍'],['병아리','삐약 삐약'],['부엉이','부엉 부엉'],['꿀벌','붕붕 붕붕'],['코끼리','뿌우우'],['새','짹짹 짹짹'],['자동차','빵빵!'],['기차','칙칙폭폭'],['헬리콥터','두두두두'],['개구리','개굴 개굴']].filter(x=>TPL.some(t=>t.n===x[0]));
+ else if(T==='sound'){const SND=[['고양이','야옹 야옹'],['강아지','멍멍 멍멍'],['돼지','꿀꿀 꿀꿀'],['사자','어흥!'],['생쥐','찍찍 찍찍'],['병아리','삐약 삐약'],['부엉이','부엉 부엉'],['꿀벌','붕붕 붕붕'],['코끼리','뿌우우'],['새','짹짹 짹짹'],['자동차','빵빵!'],['기차','칙칙폭폭'],['헬리콥터','두두두두'],['개구리','개굴 개굴'],['오리','꽥꽥 꽥꽥'],['닭','꼬끼오!'],['젖소','음매 음매'],['원숭이','우끼끼']].filter(x=>TPL.some(t=>t.n===x[0]));
   let p=shuf(SND);if(S.gq&&S.gq.a===p[0][0])p.push(p.shift());const ti=x=>TPL.findIndex(t=>t.n===x[0]),e=p[0];
   q.a=e[0];q.c=shuf(p.slice(0,3)).map(x=>({v:x[0],h:imSvg(TPL[ti(x)].n)}));
   q.tag='소리';q.bar='잘 듣고 누구 소리인지 찾아요';q.say=`${e[1]}! 누구 소리일까요?`;q.svg=qtext(`“${e[1]}”`,200,80)+qtext('누구 소리일까?',300,52);q.ok=`딩동댕! ${jo(e[0],'은','는')} ${e[1]}`}
@@ -2133,8 +2152,8 @@ function item(){
    extra:`<text x="300" y="560" text-anchor="middle" font-size="46" font-family="Jua" fill="#c9bedb" stroke="none"><tspan fill="#ff8a80">${e[3][0]}</tspan>${e[3].slice(1)} · ${e[5]}</text>`}}
  if(S.nsub==='dots'){const D=dotData(S.dti),t=TPL[S.dti],fin=S.step>=D.steps.length;let top='';
   D.pts.forEach((p,i)=>{const dx=p.x-D.cx,dy=p.y-D.cy,l=Math.hypot(dx,dy)||1,on=i<=S.step;
-   top+=`<circle cx="${p.x}" cy="${p.y}" r="7" fill="${on?'#22b35a':'#2a1f3d'}" stroke="none"/><text x="${f(p.x+dx/l*24)}" y="${f(p.y+dy/l*24+8)}" text-anchor="middle" font-size="24" font-family="Jua" fill="${i===S.step?'#ff5a4e':'#2a1f3d'}" stroke="#fff" stroke-width="5" paint-order="stroke">${i+1}</text>`});
-  return{kind:'letter',dots:1,steps:D.steps,head:fin?`<b>짜잔!</b>${t.n}`:'1부터 차례로 점을 이어요',sp:'일부터 차례로 점을 이어 보세요. 무엇이 나올까요?',key:'d:'+t.n,
+   top+=`<circle cx="${p.x}" cy="${p.y}" r="9" fill="${on?'#22b35a':'#2a1f3d'}" stroke="none"/><text x="${f(p.x+dx/l*24)}" y="${f(p.y+dy/l*24+8)}" text-anchor="middle" font-size="${i===S.step+1?36:28}" font-family="Jua" fill="${i===S.step+1?'#ff5a4e':'#2a1f3d'}" stroke="#fff" stroke-width="5" paint-order="stroke">${i+1}</text>`});
+  return{kind:'letter',dots:1,steps:D.steps,head:fin?`<b>짜잔!</b>${t.n}`:'손을 떼지 않고 1부터 차례로 이어요',sp:'일부터 차례로 점을 이어 보세요. 손을 떼지 않고 쭉 가도 돼요. 무엇이 나올까요?',key:'d:'+t.n,
    extra:fin?`<path d="${t.s.map(x=>x[1]).join('')}" stroke="#2a1f3d" stroke-width="5"/>`:'',top:fin?'':top}}
  if(S.nsub==='trace')return{kind:'letter',sp:`${sino(S.num)}, ${nat(S.num)}`,key:'n:'+S.num,steps:numSteps(S.num),head:`${S.num} <small>${sino(S.num)} · ${nat(S.num)}</small>`,extra:objs(S.num,20,385,560,200)};
  return{kind:'quiz',steps:[]}}
@@ -2233,8 +2252,9 @@ $('next').onclick=()=>{if(performance.now()<nxAt)return;if(nxF){sfx('pop');retur
 $('prev').onclick=()=>{if(S.mode==='color'){doUndo();return}if(S.step>0){S.step--;render()}else if(S.mode!=='draw')nextItem(-1)};
 
 /* 숫자 맞추기 */
-let DOK=null;// 점 잇기에 알맞은 그림(테두리가 넓은 모양)만
-const newDot=()=>{if(!DOK){DOK=TPL.map((_,i)=>i).filter(i=>{const P=dotData(i).pts,xs=P.map(p=>p.x),ys=P.map(p=>p.y);return Math.min(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))>=170})}
+let DOK=null;// 점으로 이으면 무슨 그림인지 알기 어려운 것은 빼요
+const DNO=['꽃게','해파리','잠자리','개미','눈송이','새싹 화분','연','체리','우산','자전거','옥수수','무당벌레','비행기','헬리콥터','아이스크림','당근','텐트'];
+const newDot=()=>{DOK=DOK||TPL.map((_,i)=>i).filter(i=>!DNO.includes(TPL[i].n));
  let t;do t=DOK[Math.floor(Math.random()*DOK.length)];while(t===S.dti&&DOK.length>1);return t};
 function newQuiz(){const [a,b]=RANGES[S.nr];let n;do n=a+Math.floor(Math.random()*(b-a+1));while(S.q&&n===S.q.n&&b>a);
  const set=new Set([n]);while(set.size<3){const v=n+(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*3));if(v>=1&&v<=100)set.add(v)}
@@ -2497,13 +2517,20 @@ function sAdv(p){const c=last,m={x:(c.x+p.x)/2,y:(c.y+p.y)/2},L=Math.hypot(c.x-l
  for(let i=1;i<=n;i++){const t=i/n,u=1-t,z={x:u*u*a.x+2*u*t*c.x+t*t*m.x,y:u*u*a.y+2*u*t*c.y+t*t*m.y};seg(q,z);q=z}lm=m;last=p}
 function sEnd(){if(last&&lm&&Math.hypot(last.x-lm.x,last.y-lm.y)>.5)seg(lm,last);lm=null}
 let pid=null,mvd=0,px0=0,py0=0,cand=null;
+/* 점 잇기: 손을 떼지 않고 지나가기만 해도 다음 점으로 이어져요. dtP=바로 앞 손가락 자리(지금 점을 짚고 시작했을 때만) */
+let dtP=null;const dtOn=()=>S.mode==='number'&&S.nsub==='dots'&&!gqOn();
+function dtBeg(p){dtP=null;if(!dtOn()||S.tool==='eraser')return;const a=dotData(S.dti).pts[S.step];if(a&&Math.hypot(p.x/2-a.x,p.y/2-a.y)<44)dtP=p}
+function dtMove(p){if(!dtP)return;const P=dotData(S.dti).pts,N=P.length,a=dtP;dtP=p;let k=0;
+ while(k++<4){const t=P[(S.step+1)%N],dx=p.x-a.x,dy=p.y-a.y,u=Math.max(0,Math.min(1,((t.x*2-a.x)*dx+(t.y*2-a.y)*dy)/(dx*dx+dy*dy||1)));if(Math.hypot(a.x+u*dx-t.x*2,a.y+u*dy-t.y*2)>52)return;
+  if(S.step+1>=N){dtP=null;groups=[];if(last&&lm)sAdv({x:t.x*2,y:t.y*2});stop();if(!S.busy)advance();return}
+  S.step++;sfx('pop');render();speak(sino(S.step+1))}}
 function begin(e,p){pid=e.pointerId;mvd=0;px0=e.clientX;py0=e.clientY;cand=null;const er=S.tool==='eraser';snap();
  if(S.tool==='fill'){flood(p);sfx('blub');return}
  if(S.tool==='sticker'){putStk(p);sfx('stamp');return}
  g=ctx;clip=null;ERL=null;
  if(S.mode==='color'&&!er){const m=region(p);if(m){clip={m,base:undo[undo.length-1]};scx.clearRect(0,0,W,W);g=scx}}
  if(er&&S.mode==='color'&&LN&&SM){LN=cpy(LN);LN.er=1;ERL=LN.getContext('2d')}
- neo=[];on=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}dist=0;nextStamp=0;wprev=null;last=er?p:assist(p);lm=last;if(last){seg(last,last);comp()}}
+ neo=[];on=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}dist=0;nextStamp=0;wprev=null;last=er?p:assist(p);lm=last;if(last){seg(last,last);comp()}dtBeg(p)}
 /* 손바닥이 먼저 닿아 있으면 나중에 움직이는 손가락을 따라가고, 화면이 바뀌는 중에 댄 손가락은 끝나자마자 이어서 그려요 */
 cv.addEventListener('pointerdown',e=>{e.preventDefault();if(on||S.busy||performance.now()<S.zt){if(e.pointerId!==pid||!on)cand={id:e.pointerId,x:e.clientX,y:e.clientY,p:pos(e)};return}begin(e,pos(e))});
 cv.addEventListener('pointermove',e=>{
@@ -2512,7 +2539,7 @@ cv.addEventListener('pointermove',e=>{
  if(!on||e.pointerId!==pid)return;mvd=Math.max(mvd,Math.hypot(e.clientX-px0,e.clientY-py0));const er=S.tool==='eraser';for(const ev of(e.getCoalescedEvents?e.getCoalescedEvents():[e])){const p=er?pos(ev):assist(pos(ev));
   if(!p){if(last){neB=1;sEnd();if(neo.length)neo[neo.length-1].br=true}last=null;continue}
   neB=1;if(!last){last=lm=p;dist=0;nextStamp=0;wprev=null;seg(p,p);continue}
-  if(Math.hypot(p.x-last.x,p.y-last.y)<1.5)continue;sAdv(p)}neB=0;if(neD)neDraw();comp()});
+  if(Math.hypot(p.x-last.x,p.y-last.y)<1.5)continue;sAdv(p)}neB=0;if(neD)neDraw();comp();if(dtP)dtMove(pos(e))});
 const stop=e=>{if(e&&cand&&e.pointerId===cand.id)cand=null;if(!on||(e&&e.pointerId!==pid))return;if(last&&lm&&!S.busy){sEnd();comp()}last=lm=null;on=false;g=ctx;clip=null;if(ERL){ERL=null;render();return}if(S.tool==='eraser')return;
  // 떨어진 조각(눈 두 개 등)마다 90% 이상 따라 그려야 다음으로
  if(groups.length&&(S.mode==='draw'||item().kind==='letter')&&groups.every(g=>{let k=0;for(const v of g.c)k+=v;return k/g.c.length>=(S.help?.8:.9)})){S.busy=true;later(()=>{S.busy=false;advance()},200)}};
@@ -2849,7 +2876,7 @@ const WSK='kkoma-ws-v1',WSUB=['한글','수리','지혜'],WSC=['#ff6b4a','#1e9be
 let WSD={};try{WSD=JSON.parse(localStorage.getItem(WSK))||{}}catch(e){}WSD.done=WSD.done||{};WSD.ink=WSD.ink||{};WSD.ord=WSD.ord||[];
 let wsTry=0,WSG=null,wsCur=null,wsInk=[],wsPen='#e8262b',wsEr=false,wsPid=null,wsMeta={};
 const WSPENS=['#e8262b','#1e7be6','#2fbf4a','#ff7a1a','#8e5cf0','#2a1f3d'];
-function wsGen(){if(!WSG)WSG=wsMake({pics:TPL.map(t=>({n:t.n,c:t.c,line:t.s.map(x=>x[1]).join(''),parts:t.s.map(x=>x[1]),fill:useTo(t.n),o:t.o,gray:(PHO[t.n]&&!PHOT.includes(t.n)?PHOG:PGRAY).includes(t.n),sym:(PHO[t.n]&&!PHOT.includes(t.n)?PHOS:PSYM).includes(t.n)})),
+function wsGen(){if(!WSG)WSG=wsMake({/* 처음 백 장만: 그림을 더해도 이미 푼 학습지가 바뀌지 않아요 */pics:TPL.slice(0,100).map(t=>({n:t.n,c:t.c,line:t.s.map(x=>x[1]).join(''),parts:t.s.map(x=>x[1]),fill:useTo(t.n),o:t.o,gray:(PHO[t.n]&&!PHOT.includes(t.n)?PHOG:PGRAY).includes(t.n),sym:(PHO[t.n]&&!PHOT.includes(t.n)?PHOS:PSYM).includes(t.n)})),
  con:CON.map(c=>({ch:c[0],nm:c[1],st:boxed(c[4],[150,80,300,340])})),
  vow:VOW.map(v=>({ch:v[0],nm:v[1],w:!v[4],st:boxed(v[5],v[4]?[200,60,200,380]:[80,180,440,240])})),
  num:[1,2,3,4,5,6,7,8,9,10].map(n=>({n,st:numSteps(n)})),pet:$('pet').querySelector('svg').innerHTML});return WSG}

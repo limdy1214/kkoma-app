@@ -16,7 +16,7 @@ const run=(set,n)=>{Object.assign(S,set);const o={};for(let i=0;i<n;i++){S.gq=nu
 for(const nr of [0,1,2,3])for(const ns of ['clock','next','cmp','listen'])run({mode:'number',nsub:ns,nr},2500);
 S.mode='number';S.nsub='calc';for(const clv of ['pic','num'])for(const cop of ['add','sub']){S.clv=clv;S.cop=cop;for(let i=0;i<4000;i++){newAQ();const q=S.aq;add(calcSay(q));add('딩동댕! '+q.a+' '+(q.op==='+'?'더하기':'빼기')+' '+q.b+jo(sino(q.b),'은','는').slice(-1)+' '+q.ans)}}
 S.clv='learn';for(const cop of ['add','sub']){S.cop=cop;for(let i=0;i<4000;i++){newAQ();add(calcSay(S.aq))}}
-for(let i=1;i<=100;i++)add('딩동댕! '+i+' · '+nat(i));add('일부터 차례로 점을 이어 보세요. 무엇이 나올까요?');add('모두 몇 개일까요?');
+for(let i=1;i<=100;i++)add('딩동댕! '+i+' · '+nat(i));add('일부터 차례로 점을 이어 보세요. 손을 떼지 않고 쭉 가도 돼요. 무엇이 나올까요?');for(let i=2;i<=20;i++)add(sino(i));add('모두 몇 개일까요?');
 g='hangul';for(const hs of ['con','vow','syl','word','name'])try{run({mode:'hangul',hsub:'listen',hset:hs},2000)}catch(e){}
 for(const hset of ['con','vow','syl','word'])try{S.mode='hangul';S.hsub='trace';S.hset=hset;const L=hList().length;for(let i=0;i<L;i++){S.hi=i;for(const hv of [0,1,2,3,4,5,6,7,8,9]){S.hv=hv;S.step=0;const it=item();add(it.sp)}}}catch(e){console.log('hangul '+hset+' '+e)}
 [...CON,...VOW].forEach(c=>add(c[1]));
