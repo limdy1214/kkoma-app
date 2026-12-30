@@ -38,6 +38,9 @@ addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(asy
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
 let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='VER')location.reload()}catch(e){}})}</script>
 '''.replace('PVER',pv).replace('VER',ver).replace('VOS',vos)
+# 움직임 이름이 겹치면 뒤엣것이 앞엣것을 덮어써서 조용히 망가져요 → 여기서 멈춰요
+import collections as _c
+_d=[k for k,v in _c.Counter(re.findall(r'@keyframes ([\w-]+)',h)).items() if v>1];assert not _d,('keyframes 이름 겹침',_d)
 assert h.count('</head>')==1
 W=lambda n,t:open(os.path.join(out,n),'w',encoding='utf-8').write(t)
 W('index.html',h.replace('</head>',head+'</head>'));W('version.txt',ver);W('firebase-config.js',cfg);W('voice.js',voice);W('pics.js',p1+'\n'+p2);W('art.js',art);W('photo.js',photo);
