@@ -7,7 +7,7 @@ h=h.slice(0,e0)+`
 window.H=async ([lits,lits4])=>{const G={};let g='core';const add=t=>{if(t)(G[g]=G[g]||new Set).add(String(t))};
 speak=t=>add(t);sfx=()=>{};party=()=>{};
 for(let i=1;i<=100;i++){add(sino(i));add(nat(i))}['영','뭘까','까지'].forEach(add);
-['안녕! 나는 꼬미야. 오늘은 무엇을 하고 놀까요?','딩동댕!','맞았어요!','잘했어요!','최고야!','신난다!','다시 세어 볼까요?'].forEach(add);
+['안녕! 나는 꼬미야. 오늘은 무엇을 하고 놀까요?','하던 놀이!','딩동댕!','맞았어요!','잘했어요!','최고야!','신난다!','다시 세어 볼까요?'].forEach(add);
 lits.forEach(add);PRAISE.forEach(add);MODES.forEach(m=>add(m[1]));
 g='num';for(const k in NMM){for(const L of [0,1,2]){NM.lv[k]=L;for(let i=0;i<3000;i++){const q=nmMake(k);add(q.say);if(k==='add')add(sino(q.x)+' 더하기 '+jo(sino(q.y),'은','는')+' '+sino(q.a)+'!');else if(k==='sub')add(sino(q.x)+' 빼기 '+jo(sino(q.y),'은','는')+' '+sino(q.a)+'!')}}}
 for(let i=1;i<=20;i++){add('모두 '+nmK(i)+'!');add(nmK(i)+' 담았어요!');add(nmK(i)+' 더 담아요');add(nmK(i)+' 빼 볼까요?');add('냠! '+nat(i));add(sino(i)+'! '+sino(i)+' 풍선을 찾아요')}

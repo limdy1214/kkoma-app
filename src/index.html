@@ -52,6 +52,7 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 .bub::after{content:'';position:absolute;left:50%;bottom:-9px;translate:-50% 0;border:8px solid transparent;border-top-color:var(--line);border-bottom:0}
 @container (aspect-ratio > 1.3){.pet{display:flex;right:6px;bottom:4%;width:min(150px,calc((100cqw - 100cqh)/2 - 12px))}}
 @container (aspect-ratio < .78){.pet{display:flex;flex-direction:row-reverse;right:6px;bottom:2px;height:min(130px,calc((100cqh - 100cqw)/2 - 6px));width:auto}.pet svg{height:100%;width:auto}.bub::after{display:none}}
+.cov .pet .eye{animation-play-state:paused!important}
 .pet .eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 .pet.hop svg{animation:hop .9s}
@@ -78,8 +79,7 @@ button:focus-visible{outline:4px solid var(--acc);outline-offset:2px}
 .layer canvas{touch-action:none;cursor:crosshair}
 .layer svg{pointer-events:none}
 #ovb{mix-blend-mode:multiply}
-.march{stroke-dasharray:3 17;animation:march .9s linear infinite}
-@keyframes march{to{stroke-dashoffset:-20}}
+.march{stroke-dasharray:3 17;}/* 점선 움직임은 follow()가 맡아요 */
 .quiz .layer canvas{visibility:hidden}
 .choices{position:absolute;left:0;right:0;bottom:5%;display:none;justify-content:center;gap:4%}
 .quiz .choices{display:flex}.choices,.choices button,.mem,.mc{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#next,#prev,#again,#pet,.wsbar button{touch-action:none}.quiz #cv,.quiz .layer{touch-action:none}button,.nmq,.layer{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.nmq button,.wdo{touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -325,7 +325,7 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 .mc.ok{background:#e4f8ea;border-color:var(--go)}
 @keyframes flip{from{transform:scaleX(.05)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.mc.up{animation:none}}
-@media(prefers-reduced-motion:reduce){.cnt{animation:none;opacity:1}.cf{display:none}.boing{animation:none}.march,.toast.show,.choices button.no{animation:none}.layer{transition:none}}
+@media(prefers-reduced-motion:reduce){.cnt{animation:none;opacity:1}.cf{display:none}.boing{animation:none}.toast.show,.choices button.no{animation:none}.layer{transition:none}}
 
 .ws[hidden]{display:none}
 .ws{position:fixed;inset:0;z-index:20;background:#fff3d6;display:flex;flex-direction:column;padding:8px 10px 10px;gap:8px}
@@ -702,6 +702,13 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 @media (orientation:landscape) and (max-height:520px){.orb{width:58vh}.prv{width:40vh}.prm .muted{display:none}.swr{max-height:36vh}}
 @media (orientation:landscape) and (max-height:520px){.nwp~.dtm .dtb{height:calc(100vh - 128px);width:auto;max-width:60vw}.ltk button{width:46px;height:46px}.ltk{gap:7px}.diw header{font-size:18px}.diw header svg{width:34px}}
 .diw header b{white-space:nowrap}.dyo{justify-content:center}
+/* 그림 크게 보기, 새 놀이 표시 */
+.gvp{margin:0 0 12px}.gvb{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:8px}.gvb img{width:min(100%,44vh);height:auto;justify-self:center;border:4px solid var(--line);border-radius:22px;background:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none;animation:gvr .35s}.gvb img.l{animation-name:gvl}@keyframes gvr{from{transform:translateX(60px);opacity:0}}@keyframes gvl{from{transform:translateX(-60px);opacity:0}}.gvb button{width:56px;height:84px;border:3px solid var(--line);border-radius:18px;background:#fff;font-size:24px;color:var(--ink);cursor:pointer}.gvb button:disabled{opacity:.25}.gvc{text-align:center;margin:8px 0;font-size:18px;color:var(--soft)}.gvr{grid-template-columns:repeat(3,minmax(0,1fr))}.gvr .wide{padding-left:6px;padding-right:6px;word-break:keep-all}
+@media (max-width:560px){.gvb{grid-template-columns:44px minmax(0,1fr) 44px;gap:5px}.gvb button{width:44px}.gvr .wide{font-size:17px}}
+@media (orientation:landscape) and (max-height:520px){.gvb img{width:min(100%,46vh)}.gvc{margin:2px 0}}
+.pltb:has([data-pq=me]){grid-template-columns:repeat(7,minmax(0,1fr))}@media (max-width:560px){.pltb:has([data-pq=me]){grid-template-columns:repeat(3,minmax(0,1fr))}.pltb [data-pq=me]{grid-column:1/-1}}
+.nmt{position:relative}.nwb{position:absolute;left:-4px;top:-10px;background:#e8262b;color:#fff;font:15px/1 'Jua',sans-serif;font-style:normal;padding:5px 9px;border-radius:12px;border:2px solid #2a1f3d}.pltb button{position:relative}.nwd{position:absolute;right:6px;top:6px;width:13px;height:13px;border-radius:50%;background:#e8262b;border:2px solid #fff}
+@media (prefers-reduced-motion:reduce){.gvb img{animation:none}}
 </style>
 </head>
 <body>
@@ -784,11 +791,14 @@ const CATS=[
  {n:'과일과 채소',rec:['#e8262b','#ffc21a','#2fbf4a','#ff7a1a','#8e5cf0']},
  {n:'하늘과 자연',rec:['#6ccff6','#ffc21a','#8e5cf0','#1e7be6','#ff7a1a']}];
 /* ---------- 그림 창고 ---------- */
-const imU=k=>{const p=PHO[k]||PHO[PEM[k]];return 'data:image/webp;base64,'+(p||PIMG[PIMG[k]?k:PEM[k]])},imSrc=k=>'data:image/webp;base64,'+PIMG[PIMG[k]?k:PEM[k]];
+/* 앱에서는 그림 자료가 첫 화면 뒤에 와요. 그 전에는 값이 1이고, 오면 KKIM이 빈 그림을 채워요 */
+const imD=v=>v&&v!==1?'data:image/webp;base64,'+v:'',imU=k=>imD(PHO[k]||PHO[PEM[k]]||PIMG[PIMG[k]?k:PEM[k]]),imSrc=k=>imD(PIMG[PIMG[k]?k:PEM[k]]);
+let imOk;const imRdy=Object.values(PIMG)[0]===1?new Promise(r=>imOk=r):Promise.resolve();
+window.KKIM=(w,o)=>{Object.assign(w?PHO:PIMG,o);for(const id in IMN){const u=id[0]==='p'?imU(id.slice(1)):imSrc(id.slice(1)),i=document.querySelector('#'+IMN[id]+' image');if(u&&i&&!i.hasAttribute('href'))i.setAttribute('href',u)}if(!w&&imOk)imOk()};
 /* 처음 쓰는 그림만 그때그때 창고에 넣어요 */
 const IMN={};
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="imst"><defs><filter id="imk"><feColorMatrix values="0 0 0 0 .36 0 0 0 0 .31 0 0 0 0 .44 0 0 0 1 0"/></filter><radialGradient id="kkb" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffee9a"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#f3a51c"/></radialGradient><linearGradient id="kkw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ee9a17"/></linearGradient></defs>'+'</svg>');
-const imAdd=(id,u)=>{if(!IMN[id]){IMN[id]='im'+(Object.keys(IMN).length);const S='http://www.w3.org/2000/svg',y=document.createElementNS(S,'symbol'),i=document.createElementNS(S,'image');y.id=IMN[id];y.setAttribute('viewBox','0 0 600 600');i.setAttribute('href',u);for(const [k,v] of [['x',30],['y',30],['width',540],['height',540]])i.setAttribute(k,v);y.append(i);document.getElementById('imst').append(y)}return IMN[id]};
+const imAdd=(id,u)=>{if(!IMN[id]){IMN[id]='im'+(Object.keys(IMN).length);const S='http://www.w3.org/2000/svg',y=document.createElementNS(S,'symbol'),i=document.createElementNS(S,'image');y.id=IMN[id];y.setAttribute('viewBox','0 0 600 600');if(u)i.setAttribute('href',u);for(const [k,v] of [['x',30],['y',30],['width',540],['height',540]])i.setAttribute(k,v);y.append(i);document.getElementById('imst').append(y)}return IMN[id]};
 const imId=k=>imAdd('p'+(PEM[k]&&!PIMG[k]?PEM[k]:k),imU(k)),useIm=k=>`<use href="#${imId(k)}" width="600" height="600"/>`,useArt=k=>`<use href="#${imAdd('a'+k,imSrc(k))}" width="600" height="600"/>`,imSvg=k=>`<svg viewBox="0 0 600 600" aria-hidden="true">${useIm(k)}</svg>`,useTo=k=>PHOT.includes(k)?useArt(k):useIm(k),artSvg=k=>`<svg viewBox="0 0 600 600" aria-hidden="true">${useArt(k)}</svg>`;
 /* 이모지 자리에 같은 그림체의 그림을 넣어요 */
 const EM=e=>PIMG[e]||PEM[e]||PHO[e]?`<svg class="emi" viewBox="36 36 528 528" aria-hidden="true">${useIm(e)}</svg>`:e;
@@ -1087,7 +1097,7 @@ const SIZES=[10,22,40];
 /* 스티커: [이름, [[모양, 채움색, 선색, 선굵기]...]] (-60~60 칸) */
 const STK=[['별'],['하트'],['꽃'],['해'],['웃음'],['왕관'],['구름'],['무지개'],['무당벌레'],['음표'],['강아지'],['고양이'],['공룡'],['로켓'],['케이크'],['아이스크림'],['자동차'],['물고기'],['나비'],['트로피']];
 const STKN=[0,0,0,0,0,0,0,0,0,0,5,10,15,20,30,40,50,65,80,100]; // 스티커를 받는 별 개수
-const STKE=['⭐','❤️','🌸','☀️','😊','👑','구름','무지개','무당벌레','🎵','강아지','고양이','공룡','로켓','케이크','아이스크림','자동차','물고기','나비','🏆'],STKI=STKE.map(k=>{const i=new Image();i.src=imSrc(k);return i});
+const STKE=['⭐','❤️','🌸','☀️','😊','👑','구름','무지개','무당벌레','🎵','강아지','고양이','공룡','로켓','케이크','아이스크림','자동차','물고기','나비','🏆'],STKI=STKE.map(k=>{const i=new Image(),u=imSrc(k);if(u)i.src=u;else imRdy.then(()=>{i.src=imSrc(k)});return i});
 const stkSvg=k=>artSvg(STKE[k]);
 const PATS=[['solid','단색'],['stripe','줄무늬'],['dots','물방울'],['check','체크'],['glitter','반짝이']];
 const MODES=[['story','꼬미 이야기'],['pl','꼬미 놀이터'],['draw','따라 그리기'],['color','색칠하기'],['hangul','한글 놀이'],['number','숫자 놀이'],['abc','영어 놀이'],['think','생각 놀이'],['music','노래 놀이'],['ws','학습지'],['wd','낱말 만들기'],['sh','가게 놀이'],['sy','따라 말하기'],['lv','그림 세상'],['rm','꼬미 방'],['du','둘이 하기'],['bd','자기 전']];
@@ -1782,8 +1792,10 @@ function render(){
  rail();zoom();}
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function follow(now){if(curEl&&curLen&&!reduce&&$('dot')){const p=curEl.getPointAtLength((now%2800)/2800*curLen),d=$('dot');d.setAttribute('cx',p.x);d.setAttribute('cy',p.y)}requestAnimationFrame(follow)}
-requestAnimationFrame(follow);
+const flHid=()=>{const v=!!(S.open||document.querySelector('.ws:not([hidden]),#rest:not([hidden])'));document.documentElement.classList.toggle('cov',v);return v||document.hidden};
+/* 안내선의 점과 점선: 1초에 스무 번만 그려요. 다른 화면에 가려지면 쉬어요 */
+function follow(){const hid=flHid();if(!hid&&curEl&&curLen&&!reduce&&$('dot')){const now=performance.now(),p=curEl.getPointAtLength((now%2800)/2800*curLen),d=$('dot');d.setAttribute('cx',p.x);d.setAttribute('cy',p.y);const c=$('cur');if(c)c.style.strokeDashoffset=-(now%900)/45}setTimeout(follow,hid?250:50)}
+follow();
 
 /* 부분 확대 */
 function zoom(){const L=$('layer'),Sz=$('stage').clientWidth;let z=1,tx=0,ty=0;
@@ -1957,7 +1969,7 @@ function sheet(){const sh=$('sheet'),k=S.open;sh.hidden=$('scrim').hidden=!k;if(
  if(k==='gift'){const nx=STKN.find(v=>v>STARS),pv=[...STKN].reverse().find(v=>v<=STARS)||0;misFix();
   h=`<h2>꼬미의 보물상자${close}</h2><p class="gift">내가 모은 별 <b>★ ${STARS}</b></p><h3>나의 기록</h3><div class="rec2">${[['p:','그림'],['h:','한글'],['n:','숫자'],['a:','영어'],['s:','모양'],['d:','점 잇기']].map(([p,n])=>`<div><b>${Object.keys(DONE).filter(k=>k.startsWith(p)).length}</b>${n}</div>`).join('')}</div><h3>오늘의 도전 <small>(하나 해낼 때마다 별 2개 더!)</small></h3><ul class="mis">${MSN.map(([k,n,t])=>{const c=Math.min(n,MIS.c[k]||0);return `<li class="${MIS.done[k]?'ok':''}"><span>${MIS.done[k]?'✔':'○'}</span>${t}<em>${c}/${n}</em></li>`}).join('')}</ul>`+(nx?`<p class="muted">다음 선물까지 별 ${nx-STARS}개!</p><div class="bar2"><i style="width:${Math.round((STARS-pv)/(nx-pv)*100)}%"></i></div>`:'<p class="muted">스티커를 모두 모았어요! 대단해요!</p>')+`<button class="wide" data-m="rm">꼬미 방 꾸미기${rmTk()&&rmLeft()?` · 고를 선물 ${rmTk()}개`:''}</button>`+
   `<h3>내 스티커 <small>(그림 완성·정답마다 별을 받아요)</small></h3><div class="stk">${STK.map((t,i)=>STKN[i]>STARS?`<button class="lock" data-need="${STKN[i]}" disabled aria-label="${t[0]} (별 ${STKN[i]}개)">${stkSvg(i)}</button>`:`<button data-stk="${i}" data-usestk="1" aria-label="${t[0]} 쓰기">${stkSvg(i)}</button>`).join('')}</div>`}
- if(k==='gal')h=galHtml();
+ if(k==='gal')h=galHtml();if(k==='gv')h=gvHtml();
  sh.innerHTML=h}
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;let shut=false;const pre=stOf();
  if('x' in d)shut=true;
@@ -1998,7 +2010,7 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
  if(d.s){S.size=+d.s;shut=true}
  if(d.c){if(d.c==='rainbow'){S.rainbow=true;speak('무지개')}else{S.rainbow=false;S.color=d.c;const cn=COLORS.find(x=>x[0]===d.c);if(cn)speak(cn[1])}if(S.tool==='eraser')S.tool='pen';shut=true}
  if('save' in d){saveG();return}
- if(d.g){const im=new Image();im.onload=()=>{snap();paper();ctx.drawImage(im,0,0,W,W)};const gx=GAL.find(x=>x.id===d.g);if(gx)im.src=gx.u;shut=true}
+ if(d.g){gvI=d.g;gvDir=1;S.open='gv';sheet();return}
  if(shut)S.open='';render();sheet()};
 // 무지개: 0.1초마다 색이 바뀜
 setInterval(()=>{S.hue=(S.hue+30)%360;if(S.rainbow){const n=$('nowc');if(n)n.style.background=nowColor()}},100);
@@ -2142,7 +2154,16 @@ async function pcGot(L,last){let c=false;for(const d of L){if(!/^[\w-]{1,40}$/.t
 (async()=>{if(!window.KKACCT||!KKACCT.pics)return;try{const n=await KKACCT.pics();await galRdy;if(!galDb||!n)return;pcN=n;let s=0;try{const v=JSON.parse(localStorage.getItem(PSK));if(v&&v.u===n.uid)s=+v.s||0}catch(e){}
  let q=Promise.resolve();n.watch(s,(L,last,srv)=>{q=q.then(async()=>{if(TST||syDead)return;await pcGot(L,last);if(srv&&pcSt<1){pcSt=1;pcPush()}})},e=>{pcSt=-1;if(S.open==='gal')sheet()})}catch(e){}})();
 const galNote=()=>galErr?'이 기기에 저장돼요.':pcSt>0?'☁️ 구글 계정에도 저장돼서 다른 기기에서도 보여요.':pcSt<0?'지금은 이 기기에만 저장돼요. (어른: Firebase 규칙을 새로 바꾸면 다른 기기와 이어져요)':'이 기기에 저장돼요.';
-function galHtml(){return `<h2>내 그림첩${close}</h2><div class="row2"><button class="wide" data-save>지금 그림 담기</button><button class="wide alt" data-dl>기기에 내려받기</button></div>`+(GAL.length?`<div class="gal">${GAL.map((x,i)=>`<div><button class="g" data-g="${x.id}" aria-label="그림 ${i+1} 불러오기"><img alt="" loading="lazy" decoding="async" src="${x.u}"></button><button class="del${delArm===x.id?' arm':''}" data-gk="${x.id}" aria-label="그림 ${i+1} 지우기">${delArm===x.id?'지워!':'✕'}</button></div>`).join('')}</div>`:'<p class="muted">완성한 그림을 여기에 모아요.</p>')+`<p class="muted">그림 ${GAL.length}장 / ${GMAX}장 · ${galNote()}</p>`}
+const galTile=(x,i)=>`<div><button class="g" data-g="${x.id}" aria-label="그림 ${i+1} 크게 보기"><img alt="" loading="lazy" decoding="async" src="${x.u}"></button><button class="del${delArm===x.id?' arm':''}" data-gk="${x.id}" aria-label="그림 ${i+1} 지우기">${delArm===x.id?'지워!':'✕'}</button></div>`;
+function galHtml(){const M=[];GAL.forEach((x,i)=>{const d=new Date(x.t),k=`${d.getFullYear()}년 ${d.getMonth()+1}월`,l=M[M.length-1];l&&l[0]===k?l[1].push([x,i]):M.push([k,[[x,i]]])});
+ return `<h2>내 그림첩${close}</h2><div class="row2"><button class="wide" data-save>지금 그림 담기</button><button class="wide alt" data-dl>기기에 내려받기</button></div>`+(GAL.length>1?'<button class="wide alt gvp" data-gv="play">▶ 그림 넘겨 보기</button>':'')+(GAL.length?M.map(([k,L])=>`${M.length>1?`<h3>${k} <small>${L.length}장</small></h3>`:''}<div class="gal">${L.map(([x,i])=>galTile(x,i)).join('')}</div>`).join(''):'<p class="muted">완성한 그림을 여기에 모아요.</p>')+`<p class="muted">그림 ${GAL.length}장 / ${GMAX}장 · ${galNote()}</p>`}
+/* 그림 크게 보기와 넘겨 보기 */
+let gvI='',gvT=0,gvDir=1;const gvStop=()=>{clearInterval(gvT);gvT=0},gvN=()=>Math.max(0,GAL.findIndex(x=>x.id===gvI)),gvGo=n=>{if(!GAL.length)return;gvDir=n;gvI=GAL[(gvN()+n+GAL.length)%GAL.length].id;sheet()};
+function gvHtml(){const n=gvN(),x=GAL[n];if(!x)return galHtml();gvI=x.id;const d=new Date(x.t),one=GAL.length<2;return `<h2>${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일${close}</h2><div class="gvb"><button data-gv="p" aria-label="앞 그림"${one?' disabled':''}>◀</button><img class="${gvDir>0?'r':'l'}" alt="내 그림 ${n+1}" src="${x.u}" draggable="false"><button data-gv="n" aria-label="다음 그림"${one?' disabled':''}>▶</button></div><p class="gvc">${n+1} / ${GAL.length}</p><div class="row2 gvr"><button class="wide" data-gv="${gvT?'stop':'play'}"${one?' disabled':''}>${gvT?'■ 멈추기':'▶ 넘겨 보기'}</button><button class="wide alt" data-gv="draw">이어 그리기</button><button class="wide alt" data-gv="all">그림첩으로</button></div>`}
+function gvPlay(){gvStop();S.open='gv';if(!GAL.some(x=>x.id===gvI))gvI=GAL[0].id;gvT=setInterval(()=>{if(S.open!=='gv'||document.hidden)return gvStop();gvGo(1)},3500);sheet()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gv]');if(!b)return;e.stopPropagation();const v=b.dataset.gv;sfx('pop');if(v==='play'){if(S.open==='gal')gvI=GAL[0].id;return gvPlay()}gvStop();if(v==='p')return gvGo(-1);if(v==='n')return gvGo(1);if(v==='stop')return sheet();if(v==='all'){S.open='gal';return sheet()}
+ const x=GAL[gvN()],im=new Image();im.onload=()=>{snap();paper();ctx.drawImage(im,0,0,W,W)};im.src=x.u;S.open='';if(!['draw','color'].includes(S.mode))S.mode='draw';render();sheet()},true);
+{let x0=null;const s=$('sheet');s.addEventListener('pointerdown',e=>{x0=e.target.closest('.gvb img')?e.clientX:null});s.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40&&GAL.length>1){gvStop();gvGo(d<0?1:-1)}});s.addEventListener('pointercancel',()=>{x0=null})}
 function compose(sz){const c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');x.drawImage(cv,0,0,sz,sz);if(LN)x.drawImage(LN,0,0,sz,sz);
  const it=item();if(it.kind==='pic'&&(!LN||LN.er)){const dn=S.mode==='color'?it.steps:it.steps.slice(0,S.step);x.save();x.scale(sz/600,sz/600);x.strokeStyle='#b9b0cc';x.lineWidth=4;x.lineCap=x.lineJoin='round';dn.forEach(d=>x.stroke(new Path2D(d)));x.restore()}return c}
 let DLNS=null;try{if(window.claude&&claude.use)claude.use('downloads').then(n=>{DLNS=n}).catch(()=>{})}catch(e){}
@@ -2708,8 +2729,12 @@ function plClose(){plOff();shush();if(crOn)return crOpen();S.open='mode';sheet()
 function plBar(t,b,say){const g=PL.g&&plG(PL.g),L=g&&g[4]&&PL.q&&!PL.rv?plLv(g[0]):-1;if(PL.rv&&RV)t=`다시 만난 문제 ${RV.i+1}/${RV.list.length}`;return `<div class="wsbar"><button class="wsx" data-pl="${b}" aria-label="${b==='x'?'닫기':'뒤로'}">${b==='x'?'✕':'◀'}</button><b class="wst">${t}</b>${L>=0?`<button class="nml shv" data-pv="${g[0]}" aria-label="단계 바꾸기, 지금 ${g[4][L]}">${g[4].map((_,i)=>`<i class="${i<=L?'on':''}"></i>`).join('')} ${g[4][L]}</button>`:''}<span class="wsst">★ ${STARS}</span>${say?'<button class="wsx" data-pl="say" aria-label="다시 듣기">🔊</button>':''}</div>`}
 const plProg=()=>{const N=plG(PL.g)[5];return N>1&&!PL.rv?`<div class="rvprog">${Array.from({length:N},(_,i)=>`<i class="${i<PL.n?'on':i===PL.n?'now':''}"></i>`).join('')}</div>`:''};
 function plOpen(){clearTimeout(crT);$('pl').hidden=false;plHome();speak('꼬미 놀이터! 무엇을 하고 놀까요?')}
-function plHome(){plStop();PL={g:'',n:0,ok:0,miss:0,lock:false};const TT=PLT.filter(t=>t[3].some(g=>!gHid(g)));if(!TT.length){$('pl').innerHTML=plBar('꼬미 놀이터','x')+'<div class="ovb"><p class="syt">어른 설정에서 놀이를 모두 숨겼어요</p></div>';return}const T=TT.find(t=>t[0]===plTab)||TT[0];$('pl').innerHTML=plBar('꼬미 놀이터','x')+`<div class="nmh ovb"><div class="pltb" role="group">${TT.map(t=>`<button data-pq="${t[0]}" aria-pressed="${t===T}">${t[2]()}${t[1]}</button>`).join('')}</div><div class="nmg plg">${T[3].filter(g=>!gHid(g)).map(plG).map(g=>`<div class="nmtw"><button class="nmt" data-pg="${g[0]}"><i>${g[3]()}</i><b>${g[1]}</b><small>${g[2]}</small></button>${g[4]?`<button class="nml" data-pv="${g[0]}" aria-label="${g[1]} 단계 바꾸기, 지금 ${g[4][plLv(g[0])]}">${g[4].map((_,i)=>`<i class="${i<=plLv(g[0])?'on':''}"></i>`).join('')} ${g[4][plLv(g[0])]}</button>`:''}</div>`).join('')}</div></div>`}
-function plStart(g){plStop();clearTimeout(crT);plTab=PLT.find(t=>t[3].includes(g))[0];GD.pg[g]=ymd(new Date());gdSave();PL={g,n:0,ok:0,miss:0,lock:false,last:[]};plNew(true)}
+/* 새로 나온 놀이는 한 번 해 볼 때까지 '새 놀이' 표시 */
+const NEWG=['bc','nw','mo','hf','dy','xw','di','lt','or','sw','pr'],plNw=g=>NEWG.includes(g)&&!GD.pg[g];
+/* 하던 놀이: 이 기기에서 요즘 한 놀이 여섯 가지 */
+const plRc=()=>(Array.isArray(GD.rc)?GD.rc:[]).filter((g,i,a)=>typeof g==='string'&&PLG.some(p=>p[0]===g)&&!gHid(g)&&a.indexOf(g)===i).slice(0,6),plMe=()=>{const L=plRc();return L.length<3?null:['me','하던 놀이',()=>artSvg('🕰️'),L]};
+function plHome(){plStop();PL={g:'',n:0,ok:0,miss:0,lock:false};const TT=[plMe(),...PLT].filter(t=>t&&t[3].some(g=>!gHid(g)));if(!TT.length){$('pl').innerHTML=plBar('꼬미 놀이터','x')+'<div class="ovb"><p class="syt">어른 설정에서 놀이를 모두 숨겼어요</p></div>';return}const T=TT.find(t=>t[0]===plTab)||TT[0];$('pl').innerHTML=plBar('꼬미 놀이터','x')+`<div class="nmh ovb"><div class="pltb" role="group">${TT.map(t=>`<button data-pq="${t[0]}" aria-pressed="${t===T}">${t[2]()}${t[1]}${t[0]!=='me'&&t[3].some(g=>!gHid(g)&&plNw(g))?'<i class="nwd" aria-label="새 놀이 있음"></i>':''}</button>`).join('')}</div><div class="nmg plg">${T[3].filter(g=>!gHid(g)).map(plG).map(g=>`<div class="nmtw"><button class="nmt" data-pg="${g[0]}">${plNw(g[0])?'<em class="nwb">새 놀이</em>':''}<i>${g[3]()}</i><b>${g[1]}</b><small>${g[2]}</small></button>${g[4]?`<button class="nml" data-pv="${g[0]}" aria-label="${g[1]} 단계 바꾸기, 지금 ${g[4][plLv(g[0])]}">${g[4].map((_,i)=>`<i class="${i<=plLv(g[0])?'on':''}"></i>`).join('')} ${g[4][plLv(g[0])]}</button>`:''}</div>`).join('')}</div></div>`}
+function plStart(g){plStop();clearTimeout(crT);if(plTab!=='me'||!plMe())plTab=PLT.find(t=>t[3].includes(g))[0];GD.pg[g]=ymd(new Date());GD.rc=[g,...plRc().filter(x=>x!==g)].slice(0,8);gdSave();PL={g,n:0,ok:0,miss:0,lock:false,last:[]};plNew(true)}
 function plNew(first){PL.miss=0;PL.lock=false;PL.sd=null;plSeed(first)}
 /* ===== 놀이터에서 틀린 문제도 다시 만나요: 문제를 만든 씨앗을 기억했다가 똑같이 다시 내요 ===== */
 const PLR=['ec','rd','op','sn','rr','dt','pm','hn','en','bc','sm','dv','gr','ms','bk','mo','hf','od','so','cd','tg','mr','lb','an','kr','sf','ht','jb','dy'];
@@ -2855,7 +2880,7 @@ function mkPage(pre=''){const q=PL.q,[bg,g,t]=q.P[q.pg],N=q.P.length,last=q.pg==
 /* ---- 누르기 ---- */
 $('pl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,q=PL.q;if(d.pl==='x')return plClose();if(d.pl==='h'){if(PL.rv)return rvQuit();shush();plHome();return}
  if(d.pv){const G=plG(d.pv),n=G[4].length;NM.lv[d.pv]=(plLv(d.pv)+1)%n;nmSave();sfx('pop');if(PL.g)return plStart(d.pv);plHome();return}
- if(d.pq){plTab=d.pq;sfx('pop');plHome();return speak(PLT.find(t=>t[0]===d.pq)[1]+'!')}
+ if(d.pq){plTab=d.pq;sfx('pop');plHome();return speak((d.pq==='me'?'하던 놀이':PLT.find(t=>t[0]===d.pq)[1])+'!')}
  if(d.pg)return plStart(d.pg);if(d.ml!=null)return mkRead(MKL[+d.ml]);if(!q)return;if(d.pl==='say')return speak(typeof q.say==='function'?(q.it[q.i]?q.say():''):q.say);
  if(d.x!=null&&PLA[PL.g])return PLA[PL.g](d.x,b);if(d.pb!=null)return soPut(+d.pb);if(d.po!=null)return odPick(+d.po,b);if(d.pf)return sfPick(d.pf,b);if(d.pd!=null||d.pw||d.pt||d.pi)return wtPick(d,b);if(d.pk!=null)return mkPick(d.pk);
  if(d.pm==='new')return mkMake();if(d.pm==='next'||d.pm==='prev'){if(performance.now()<(q.at||0))return;q.at=performance.now()+450;q.pg+=d.pm==='next'?1:-1;sfx('pop');return mkPage()}
@@ -3417,7 +3442,7 @@ PLA.lt=(v,b)=>{const q=PL.q,k=v.slice(1);if(performance.now()<(q.at||0))return;c
  if(v[0]==='t'){q.t=LTT[+k];nx('편지가 완성됐어요! 어른에게 보내 달라고 해요!');starAdd(2);logW('pl',q.w+'에게 편지',true,'pl:lt');crHit('pl');sfx('tada');party(true);speak(q.t+' '+q.say)}};
 /* 편지를 그림 파일로 만들어요 */
 const imgOf=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=u});
-async function ltCanvas(){const q=PL.q,c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=1000,H=c.height=1250;x.fillStyle=LTB[q.b];x.fillRect(0,0,W,H);x.fillStyle='#fff';x.strokeStyle='#2a1f3d';x.lineWidth=8;x.beginPath();x.roundRect(40,40,W-80,H-80,50);x.fill();x.stroke();
+async function ltCanvas(){await imRdy;const q=PL.q,c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=1000,H=c.height=1250;x.fillStyle=LTB[q.b];x.fillRect(0,0,W,H);x.fillStyle='#fff';x.strokeStyle='#2a1f3d';x.lineWidth=8;x.beginPath();x.roundRect(40,40,W-80,H-80,50);x.fill();x.stroke();
  const t=(s,y,z,a='center',f='#2a1f3d')=>{x.font=`${z}px Jua, sans-serif`;x.textAlign=a;x.fillStyle=f;x.fillText(s,a==='center'?W/2:a==='left'?100:W-100,y,W-200)};t(q.w+'에게',150,70,'left');const g=q.p[0]==='g'&&GAL.find(z=>z.id===q.p.slice(1));try{x.drawImage(await imgOf(g?g.u:imSrc(q.p[0]==='a'?ltA(q.p.slice(1)):'🖼️')),160,200,680,680)}catch(e){}t(q.t,1010,104,'center','#d9480f');if(S.kname)t(S.kname+' 드림',1140,60,'right');return c}
 let ltF=null;async function ltFile(){try{if(document.fonts)await document.fonts.load('80px Jua');const c=await ltCanvas(),b=await new Promise(r=>c.toBlob(r,'image/png'));return new File([b],'kkoma-letter.png',{type:'image/png'})}catch(e){toast('편지를 만들지 못했어요');return null}}
 const ltSh=()=>{try{return !!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]}))}catch(e){return false}};

@@ -18,7 +18,8 @@ const url=(v,f)=>'voice/'+v+'/'+f;
 /* 받은 소리는 폰에 저장해 두고 다음엔 거기서 꺼내요 */
 async function get(u){let c=null;try{c=await caches.open('kkoma-voice');const m=await c.match(u);if(m)return m}catch(e){}const r=await fetch(u);if(!r.ok)throw 0;if(c)try{await c.put(u,r.clone())}catch(e){}return r}
 const idx=v=>IX[v]||(IX[v]={p:get(url(v,'index.json?'+(window.KKVIX||''))).then(r=>r.json()).then(j=>IX[v].j=j).catch(()=>{setTimeout(()=>{delete IX[v]},15000);return null})});
-const pack=(v,f)=>{const u=url(v,f);return PK[u]||(PK[u]=get(u).then(r=>r.arrayBuffer()).catch(()=>{delete PK[u];return null}))};
+/* 요즘 쓴 묶음 열두 개만 메모리에 두고, 나머지는 폰 저장 공간에서 꺼내요 */
+const pack=(v,f)=>{const u=url(v,f),p=PK[u]||get(u).then(r=>r.arrayBuffer()).catch(()=>{delete PK[u];return null});delete PK[u];PK[u]=p;const K=Object.keys(PK);if(K.length>12)delete PK[K[0]];return p};
 const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 const bufs=new Map();
 async function clip(v,k){const id=v+k;if(bufs.has(id))return bufs.get(id);const j=IX[v]&&IX[v].j,c=j&&j.clips[k];if(!c)return null;const d=await wait(pack(v,j.packs[c[0]]),3000);if(!d)return null;
@@ -32,13 +33,18 @@ async function go(t,me){const v=cur;try{AC=AC||new(window.AudioContext||window.w
  const has=k=>!!(j&&Object.prototype.hasOwnProperty.call(j.clips,k)),P=j?plan(t,has):[{t:norm(t),gap:.1}];
  P.forEach(x=>x.b=x.k?clip(v,x.k):null);
  for(const x of P){const b=x.b?await x.b:null;if(me!==run)return;if(b)await play(b,x.gap);else{A.miss&&A.miss(x.t||x.k);await phone(x.t||x.k)}if(me!==run)return}}
-/* 와이파이 등에서는 나머지 소리 묶음도 미리 받아 둬서 인터넷 없이도 나와요 */
-async function warm(){const v=cur;if(v==='phone')return;const j=await idx(v).p;if(!j)return;await pack(v,j.packs[0]);try{const c=await caches.open('kkoma-voice');for(const r of await c.keys()){const x=new URL(r.url),m=/voice\/(\w)\/([^/]+)$/.exec(x.pathname);if(m&&(m[2].endsWith('.bin')?m[1]===v&&!j.packs.includes(m[2]):x.search!=='?'+(window.KKVIX||'')))c.delete(r)}}catch(e){}const n=navigator.connection;if(n&&(n.saveData||n.type==='cellular'))return;for(const f of j.packs.slice(1)){if(cur!==v)return;const u=url(v,f);if(!PK[u]){await pack(v,f)}}}
+/* 와이파이 등에서는 나머지 소리 묶음도 미리 받아 둬서 인터넷 없이도 나와요. 데이터를 쓰는 중이면 어른이 단추를 눌렀을 때만 받아요 */
+let WN=[0,0],wOn=false,wMe=0;const wCell=()=>{const n=navigator.connection;return !!(n&&(n.saveData||n.type==='cellular'))};
+const wTxt=()=>cur==='phone'||!WN[1]?'':WN[0]>=WN[1]?'✅ 목소리를 모두 받아 둬서 인터넷이 없어도 나와요.':wOn?`목소리를 받는 중이에요 · ${Math.floor(WN[0]/WN[1]*100)}%`:`목소리 ${Math.floor(WN[0]/WN[1]*100)}%를 받아 뒀어요. 다 받으면 인터넷이 없어도 나와요.`;
+const wShow=()=>{const e=document.getElementById('kkvw');if(e){e.querySelector('p').textContent=wTxt();e.querySelector('button').hidden=wOn||!WN[1]||WN[0]>=WN[1]||cur==='phone'}};
+async function warm(all){const v=cur,me=++wMe;wOn=false;WN=[0,0];if(v==='phone')return wShow();const j=await idx(v).p;if(!j||me!==wMe)return;await pack(v,j.packs[0]);let c;try{c=await caches.open('kkoma-voice');for(const r of await c.keys()){const x=new URL(r.url),m=/voice\/(\w)\/([^/]+)$/.exec(x.pathname);if(m&&(m[2].endsWith('.bin')?m[1]===v&&!j.packs.includes(m[2]):x.search!=='?'+(window.KKVIX||'')))c.delete(r)}}catch(e){return}
+ const have=new Set((await c.keys()).map(r=>r.url.split('/').pop())),L=j.packs.filter(f=>!have.has(f));if(me!==wMe)return;WN=[j.packs.length-L.length,j.packs.length];if(!L.length||!all&&wCell())return wShow();wOn=true;wShow();
+ for(const f of L){if(me!==wMe)return;try{await get(url(v,f));if(me===wMe)WN[0]++}catch(e){if(!navigator.onLine)break}if(me===wMe)wShow()}if(me===wMe){wOn=false;wShow()}}
 const A=window.KKVOICE={plan,key,sents,stop,cur:()=>cur,list:V,
  say(t,q){if(!t)return;if(!q){stop();const me=run;tail=go(t,me)}else{const me=run;tail=tail.then(()=>me===run?go(t,me):0)}const w=tail;on=w;w.catch(()=>{}).finally(()=>{if(on===w)on=null})},
  busy:()=>!!on,vol:v=>{lv=v;if(gn)gn.gain.value=v},
  set(v){if(!V.some(x=>x[0]===v))return;cur=v;try{localStorage.setItem(KEY,v)}catch(e){}warm()},
- html:()=>`<h3>꼬미 목소리 <small>(AI로 만든 목소리예요)</small></h3><div class="seg vsel">${V.map(x=>`<button data-vo="${x[0]}" aria-pressed="${x[0]===cur}">${x[1]}</button>`).join('')}</div>`};
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vo]');if(!b)return;e.stopPropagation();A.set(b.dataset.vo);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));A.say('안녕! 나는 꼬미야. 오늘은 무엇을 하고 놀까요?')},true);
-addEventListener('load',()=>setTimeout(warm,1500));
+ html:()=>`<h3>꼬미 목소리 <small>(AI로 만든 목소리예요)</small></h3><div class="seg vsel">${V.map(x=>`<button data-vo="${x[0]}" aria-pressed="${x[0]===cur}">${x[1]}</button>`).join('')}</div><div id="kkvw"><p class="muted">${wTxt()}</p><button class="wide" data-vall${wOn||!WN[1]||WN[0]>=WN[1]||cur==='phone'?' hidden':''}>목소리 모두 받아 두기 (약 32MB)</button></div>`};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-vall]')){e.stopPropagation();warm(1);return}const b=e.target.closest&&e.target.closest('[data-vo]');if(!b)return;e.stopPropagation();A.set(b.dataset.vo);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));A.say('안녕! 나는 꼬미야. 오늘은 무엇을 하고 놀까요?')},true);
+addEventListener('load',()=>setTimeout(()=>{warm();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}},2500));
 })();
