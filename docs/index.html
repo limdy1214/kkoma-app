@@ -759,11 +759,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?a6b1283db451').then(()=>add('account.js?a6b1283db451'));await add('art.js?1268c9206edb');add('photo.js?1268c9206edb')},0)))})()</script><script>window.KKVIX="a6b1283db451";window.KKVO="ae"</script><script src="voice.js?a6b1283db451"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?bb51810adede').then(()=>add('account.js?bb51810adede'));await add('art.js?1268c9206edb');add('photo.js?1268c9206edb')},0)))})()</script><script>window.KKVIX="bb51810adede";window.KKVO="ae"</script><script src="voice.js?bb51810adede"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='a6b1283db451')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='bb51810adede')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -854,6 +854,8 @@ const IMN={};
 document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true" id="imst"><defs><filter id="imk"><feColorMatrix values="0 0 0 0 .36 0 0 0 0 .31 0 0 0 0 .44 0 0 0 1 0"/></filter><radialGradient id="kkb" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffee9a"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#f3a51c"/></radialGradient><linearGradient id="kkw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ee9a17"/></linearGradient></defs>'+'</svg>');
 const imAdd=(id,u)=>{if(!IMN[id]){IMN[id]='im'+(Object.keys(IMN).length);const S='http://www.w3.org/2000/svg',y=document.createElementNS(S,'symbol'),i=document.createElementNS(S,'image');y.id=IMN[id];y.setAttribute('viewBox','0 0 600 600');if(u)i.setAttribute('href',u);for(const [k,v] of [['x',30],['y',30],['width',540],['height',540]])i.setAttribute(k,v);y.append(i);document.getElementById('imst').append(y)}return IMN[id]};
 const imId=k=>imAdd('p'+(PEM[k]&&!PIMG[k]?PEM[k]:k),imU(k)),useIm=k=>`<use href="#${imId(k)}" width="600" height="600"/>`,useArt=k=>`<use href="#${imAdd('a'+k,imSrc(k))}" width="600" height="600"/>`,imSvg=k=>`<svg viewBox="0 0 600 600" aria-hidden="true">${useIm(k)}</svg>`,useTo=k=>PHOT.includes(k)?useArt(k):useIm(k),artSvg=k=>`<svg viewBox="0 0 600 600" aria-hidden="true">${useArt(k)}</svg>`;
+/* 켜자마자 그리는 이야기 화면도 써서 위쪽에 있어야 해요 */
+function pIm(n,x,y,s,a=''){return `<svg x="${f(x-s/2)}" y="${f(y-s/2)}" width="${s}" height="${s}" viewBox="0 0 600 600" ${a}>${useArt(n)}</svg>`}
 /* 이모지 자리에 같은 그림체의 그림을 넣어요 */
 const EM=e=>PIMG[e]||PEM[e]||PHO[e]?`<svg class="emi" viewBox="36 36 528 528" aria-hidden="true">${useIm(e)}</svg>`:e;
 const RAW=[
@@ -1829,7 +1831,8 @@ setInterval(()=>{let x=null;try{x=idNow()}catch(e){}if(!x)return;if(x.q!==idQ){i
  if(!x.w||!x.bad)return;const L=[...x.w.querySelectorAll('button:not(:disabled):not(.off):not(.idc)')];if(L.length<x.min)return;const b=shuf(L.filter(x.bad))[0];if(!b)return;sfx('pop');if(x.cut)x.cut(b);else{b.disabled=true;b.classList.add('idc')}speak('하나를 빼 줄게요. 천천히 골라 봐요!')},1000);
 /* 오류 기록: 이 기기에만 다섯 개까지. 잠긴 채 멈춘 놀이는 새 문제로 풀어 줘요 */
 const ERK='kkoma-err-v1';let ERR=[];try{const v=JSON.parse(localStorage.getItem(ERK));if(Array.isArray(v))ERR=v.filter(x=>x&&typeof x.m==='string').slice(0,5)}catch(e){}
-function erLog(m,s){m=String(m||'').slice(0,160)+(s?' @'+String(s).slice(0,80):'');if(!m||/ResizeObserver/.test(m)||ERR.some(x=>x.m===m))return;ERR=[{t:Date.now(),m,v:window.KKVIX||'',w:[S.mode,PL.g||''].join('/')},...ERR].slice(0,5);try{localStorage.setItem(ERK,JSON.stringify(ERR))}catch(e){}
+function erAt(){try{return [S.mode,PL.g||''].join('/')}catch(e){return '켜는 중'}}
+function erLog(m,s){m=String(m||'').slice(0,160)+(s?' @'+String(s).slice(0,80):'');if(!m||/ResizeObserver/.test(m)||ERR.some(x=>x.m===m))return;ERR=[{t:Date.now(),m,v:window.KKVIX||'',w:erAt()},...ERR].slice(0,5);try{localStorage.setItem(ERK,JSON.stringify(ERR))}catch(e){}
  const g=PL.g,q=PL.q;if(g)setTimeout(()=>{if(PL.g===g&&PL.q===q&&PL.lock&&!PL.rv)try{PL.lock=false;plNew()}catch(e){}},7000)}
 addEventListener('error',e=>{if(e.message)erLog(e.message,e.lineno?e.lineno+':'+e.colno:'')});addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&r.name!=='AbortError'&&r.name!=='NotAllowedError')erLog('약속 '+(r.message||r))});
 const erHtml=()=>`<h3>앱 상태 <small>(어른용)</small></h3><p class="muted">${window.KKVIX?'버전 '+KKVIX+' · ':''}${ERR.length?`지금까지 문제가 ${ERR.length}번 있었어요. 아래 글을 보내 주면 고칠 수 있어요.`:'지금까지 문제가 없었어요.'}</p>${ERR.length?`<pre class="erp">${ERR.map(x=>{const d=new Date(x.t);return `${d.getMonth()+1}/${d.getDate()} ${x.w} ${x.v}\n${x.m}`}).join('\n').replace(/[&<]/g,c=>c==='&'?'&amp;':'&lt;')}</pre><button class="wide alt" data-erx>기록 지우기</button>`:''}`;
@@ -2954,7 +2957,6 @@ $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  if(d.ln){lvOff();const pre=stOf();S.mode='color';S.ti=TPL.findIndex(t=>t.n===d.ln);S.step=0;fresh(pre);S.open='';render();sheet();rail()}});
 
 /* ===== 꼬미 놀이터: 미로, 이야기 순서, 분류, 안전, 요일과 날씨, 이야기 만들기를 한곳에 모았어요 ===== */
-const pIm=(n,x,y,s,a='')=>`<svg x="${f(x-s/2)}" y="${f(y-s/2)}" width="${s}" height="${s}" viewBox="0 0 600 600" ${a}>${useArt(n)}</svg>`;
 const pKin=()=>$('pet').querySelector('svg').innerHTML,pK=(x,y,s,a='')=>`<svg x="${f(x-s/2)}" y="${f(y-s/2)}" width="${s}" height="${s}" viewBox="0 0 100 100" ${a}>${pKin()}</svg>`;
 const PLG=[['mz','미로 찾기','꼬미를 데려다주기',()=>artSvg('🗺️'),['쉬운 길','보통 길','긴 길'],3],['od','이야기 순서','먼저 일어난 일부터',()=>artSvg('🖼️'),['그림 3장','그림 4장'],3],['so','나눠 담기','알맞은 바구니에',()=>artSvg('🧺'),['바구니 2개','바구니 3개','사는 곳'],2],['sf','안전 놀이','이럴 땐 어떻게 할까?',()=>`<svg viewBox="0 0 100 100" aria-hidden="true">${pLight(50,50,1.5,1)}</svg>`,null,5],['wt','요일과 날씨','꼬미 옷 입히기',()=>artSvg('해님'),null,1],['mk','이야기 만들기','내가 고르는 이야기',()=>artSvg('📚'),null,1]];
 let PL={g:'',n:0,ok:0,miss:0,lock:false},plT=0,plI=0;
