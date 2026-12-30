@@ -619,7 +619,7 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 /* 놀이터 네 칸과 새 놀이들 */
 #pl{user-select:none;-webkit-user-select:none}.pltb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(900px,100%);margin:0 auto;flex:none}.pltb button{border:4px solid var(--line);border-radius:20px;background:#fff;font:clamp(18px,3vw,26px)/1.2 'Jua',sans-serif;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 4px;min-height:60px;word-break:keep-all}.pltb svg{width:clamp(34px,6vmin,52px);height:clamp(34px,6vmin,52px);flex:none}.pltb [aria-pressed=true]{background:#ffd84d;box-shadow:0 5px 0 var(--line)}
 .chc{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:clamp(8px,1.8vw,16px);width:min(calc(var(--k)*230px),100%)}.chc button,.ckt button,.cle button,.fco button,.fcg button,.sgl button,.woc button,.snw button{border:4px solid var(--line);border-radius:22px;background:#fff;font-family:'Jua',sans-serif;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 #0002;touch-action:manipulation}.chc button{padding:10px 6px;min-width:0}.chc svg{width:min(80%,19vh);aspect-ratio:1;display:block;margin:0 auto;pointer-events:none}.chc b{display:block;font-weight:400;font-size:clamp(18px,3.2vmin,28px);line-height:1.25;word-break:keep-all}.chc .off{opacity:.4}.chc .ok{border-color:#167a3c;background:#d7f5e0}.chc .gone,.snw .gone{opacity:.15}.chc.num button{font-size:clamp(40px,9vmin,72px);line-height:1.1}
-.chc .mrh{aspect-ratio:1/2;width:auto;height:clamp(110px,24vh,240px)}.mrt{display:flex;align-items:center;justify-content:center}.mrt .mrh{height:clamp(120px,27vh,280px);display:block}.mrt i{height:clamp(120px,27vh,280px);aspect-ratio:1/2;border:4px dashed #ff7a1a;border-left-width:6px;border-radius:0 28px 28px 0;display:grid;place-items:center;font:clamp(40px,9vmin,80px) 'Jua',sans-serif;color:#d9730a;background:#fff9;box-sizing:border-box}
+.chc .mrh{aspect-ratio:1/2;width:auto;height:clamp(100px,min(24vh,44vw),240px)}.mrt{display:flex;align-items:center;justify-content:center}.mrt .mrh{height:clamp(120px,27vh,280px);display:block}.mrt i{height:clamp(120px,27vh,280px);aspect-ratio:1/2;border:4px dashed #ff7a1a;border-left-width:6px;border-radius:0 28px 28px 0;display:grid;place-items:center;font:clamp(40px,9vmin,80px) 'Jua',sans-serif;color:#d9730a;background:#fff9;box-sizing:border-box}
 .cht{display:flex;justify-content:center;width:100%}.cht:empty{display:none}.syt .big{font-weight:400;font-size:1.7em;color:#e8262b;line-height:1}
 .ecc{display:flex;gap:10px;justify-content:center;width:100%}.ecc span{flex:1;max-width:170px;border:4px dashed #9cc7a8;border-radius:22px;background:#fff9;padding:8px 4px;text-align:center;font-family:'Jua',sans-serif;min-width:0}.ecc .on{border:4px solid var(--line);background:#fff}.ecc .now{border-color:#ff7a1a}.ecc svg{width:min(70%,14vh);aspect-ratio:1;display:block;margin:0 auto}.ecc b{font-weight:400;font-size:clamp(19px,3.6vmin,30px)}.ecc u{text-decoration:none;color:#e8262b}.ecc i{font:clamp(44px,9vmin,80px)/1.6 'Jua',sans-serif;color:#d9730a}
 .rdq{display:flex;align-items:center;gap:14px;background:#fff;border:4px solid var(--line);border-radius:26px;padding:12px 20px;width:min(640px,100%)}.rdq>svg{width:clamp(80px,18vmin,150px);flex:none}.rdq p{margin:.25em 0;font:clamp(21px,4vmin,34px)/1.3 'Jua',sans-serif;word-break:keep-all}
@@ -719,6 +719,30 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 .choices .idc{opacity:.22;pointer-events:none}.erp{font:13px/1.4 monospace;white-space:pre-wrap;word-break:break-all;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px;user-select:text;-webkit-user-select:text}
 .l-snow{animation:lsnow 6s linear infinite}@keyframes lsnow{0%{transform:translate(0,-20px);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(26px,330px);opacity:0}}.choices button.sm{word-break:keep-all;line-height:1.15}
 @media (max-aspect-ratio:13/20){.main:has(.stage.quiz) .bar .say{font-size:clamp(20px,5.7vw,34px);line-height:1.3;word-break:keep-all}.main:has(.stage.quiz) .bar{align-items:flex-start}}
+/* 폴드 펼친 화면·태블릿 세로: 글자와 단추를 크게, 빈 곳을 채워요 */
+@media (min-width:600px) and (min-height:900px) and (max-aspect-ratio:23/25){
+.enm .sfg{width:min(560px,42vh)}
+.ovb{gap:clamp(18px,2.8vh,34px)}
+.syt{font-size:clamp(28px,4.4vmin,42px)}.syt .big{font-size:1.5em}
+.chc{width:min(calc(var(--k)*300px),100%)}.chc button{padding:18px 8px}.chc b{font-size:clamp(26px,4.4vmin,40px)}.chc svg{width:min(84%,24vh)}
+.chc.num button{font-size:clamp(60px,11vmin,100px);padding:20px 4px;white-space:nowrap}.chm:has(.mop,.mon) .chc.num button{font-size:clamp(48px,8.4vmin,76px)}
+.chc.say{width:min(860px,100%)}.chc.say button{padding:28px 10px;font-size:clamp(32px,5.4vmin,50px)}
+.chc.pics svg.w{max-height:32vh}
+.ent{font-size:clamp(50px,9vmin,84px);padding:22px 40px}
+.rrt{padding:32px 30px;font-size:clamp(44px,8.4vmin,76px)}
+.rdq{width:min(820px,100%);padding:24px 30px}.rdq>svg{width:clamp(110px,22vmin,200px)}.rdq p{font-size:clamp(28px,5vmin,46px)}
+.ecc span{max-width:200px;padding:16px 6px}.ecc b{font-size:clamp(26px,4.6vmin,42px)}
+.wtd button{padding:34px 0}.wtd small{font-size:22px}
+.lts{gap:18px}.lts button,.dib{padding:34px 6px;font-size:clamp(30px,5vmin,46px)}
+.prg{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.prg b{font-size:clamp(22px,3.6vmin,32px)}
+.dvp{max-width:min(calc(6*clamp(56px,11vmin,100px) + 24px),100%)}.dvp i{width:clamp(56px,11vmin,100px)}
+.dyt,.dyo{width:min(calc(var(--k)*280px),100%);gap:14px}
+.bkc button{width:clamp(90px,17vmin,150px)}
+.dgc{width:min(800px,100%);padding:24px 30px}.dgc b{font-size:clamp(32px,6vmin,54px)}.dgc p{font-size:clamp(26px,4.4vmin,40px)}
+.enl{width:min(720px,100%);gap:18px}.enl button{padding:20px 26px;font-size:clamp(34px,6vmin,54px)}
+.muted{font-size:20px}
+.jbm{gap:14px}.jbp{width:min(560px,44vh)}.jbm .chc button{padding:10px 8px}
+}
 </style>
 </head>
 <body>
