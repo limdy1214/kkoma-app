@@ -208,7 +208,7 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 .card small{color:var(--soft);font-size:14px}
 .stars{font-size:16px;color:var(--soft);margin-inline-start:auto;margin-inline-end:10px}
 .choices button:has(svg){position:relative;padding:0;aspect-ratio:1}.choices button svg{position:absolute;left:9%;top:9%;width:82%;height:82%}
-.choices button.big{width:44%;aspect-ratio:1}
+.choices button.big{width:44%;aspect-ratio:1}.choices.lg{gap:3%}.choices.lg button:has(svg):not(.big){width:28%}
 .again{position:absolute;left:2.5%;top:2.5%;width:clamp(34px,12%,64px);aspect-ratio:1;border-radius:50%;border:4px solid #2a1f3d;background:#ffd84d;color:#2a1f3d;display:none;place-items:center;z-index:2;padding:clamp(5px,1.6%,9px)}
 .again svg{width:100%;height:100%}
 .quiz .again{display:grid}
@@ -301,13 +301,13 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 .chips.songs button{padding:8px 14px;font-size:17px}.chips.songs button.done::after{content:' ★';color:#ffc21a}
 .pz{position:absolute;inset:4%;display:none;flex-direction:column;align-items:center;justify-content:space-between;gap:3%;z-index:1;touch-action:none}
 .puzon .pz{display:flex}.puzon .again{display:none}
-.pz-board{position:relative;width:50%;aspect-ratio:1;display:grid;border:5px solid #2a1f3d;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 0 #2a1f3d}
-.pz-ghost{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none;filter:grayscale(1)}
+.pz-board{position:relative;width:57%;flex:none;aspect-ratio:1;display:grid;border:5px solid #2a1f3d;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 0 #2a1f3d}
+.pz-ghost{position:absolute;inset:0;width:100%;height:100%;opacity:.3;pointer-events:none;filter:saturate(.6)}
 .pz-slot{position:relative;border:2px dashed #c9bedb}.pz-slot.on{border-color:transparent}
 .pz-slot svg{position:absolute;inset:0;width:100%;height:100%;display:block;animation:pin .35s ease-out}
 .pz-slot.hint{background:#fff3c4;animation:shake .5s 2;outline:5px solid #ffc21a;outline-offset:-5px}
 .pz.done .pz-board{animation:pulse .6s 3;border-color:#22b35a}
-.pz-tray{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:12px;width:100%;flex:1}
+.pz-tray{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:clamp(6px,1.6cqmin,14px);width:100%;flex:1}
 .pz-pc{padding:0;border:3px solid #2a1f3d;border-radius:8px;background:#fff;overflow:hidden;box-shadow:0 4px 0 #2a1f3d;touch-action:none;cursor:grab;position:relative}
 .pz-pc svg{display:block;width:100%;height:100%}
 .pz-pc.sel{outline:5px solid #ff5a4e;outline-offset:2px}.pz-pc.drag{z-index:5;box-shadow:0 12px 20px rgba(0,0,0,.25);transition:none}
@@ -756,11 +756,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?f2882b3a3066').then(()=>add('account.js?f2882b3a3066'));await add('art.js?b59a0e56e2fb');add('photo.js?b59a0e56e2fb')},0)))})()</script><script>window.KKVIX="f2882b3a3066";window.KKVO="ae"</script><script src="voice.js?f2882b3a3066"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?12f00464791d').then(()=>add('account.js?12f00464791d'));await add('art.js?b59a0e56e2fb');add('photo.js?b59a0e56e2fb')},0)))})()</script><script>window.KKVIX="12f00464791d";window.KKVO="ae"</script><script src="voice.js?12f00464791d"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='f2882b3a3066')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='12f00464791d')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -1099,7 +1099,7 @@ function dotData(ti){if(DOTC[ti])return DOTC[ti];const t=TPL[ti],ms=document.get
 function grid(n,x0,y0,w,h){const cols=n<=5?n:n<=10?5:10,rows=Math.ceil(n/cols),cw=w/cols,rh=h/rows,s=Math.min(cw,rh)*.82,o=[];
  for(let i=0;i<n;i++){const r=i/cols|0,c=i%cols,rowN=Math.min(cols,n-r*cols),off=(cols-rowN)*cw/2;o.push({x:x0+off+c*cw+cw/2,y:y0+r*rh+rh/2,s})}return o}
 /* 셈 그림 자리: 칸에 가장 크게 들어가는 줄 수를 골라요 */
-function gridB(n,x,y,w,h){let c=1,s=0;for(let k=1;k<=n;k++){const v=Math.min(w/k,h/Math.ceil(n/k),130);if(v>s+.01){s=v;c=k}}const R=Math.ceil(n/c),o=[];for(let i=0;i<n;i++){const r=i/c|0,m=r===R-1?n-c*(R-1):c;o.push({x:x+w/2+(i%c-(m-1)/2)*s,y:y+h/2+(r-(R-1)/2)*s,s:s*.86})}return o}
+function gridB(n,x,y,w,h,cap=130){let c=1,s=0;for(let k=1;k<=n;k++){const v=Math.min(w/k,h/Math.ceil(n/k),cap);if(v>s+.01){s=v;c=k}}const R=Math.ceil(n/c),o=[];for(let i=0;i<n;i++){const r=i/c|0,m=r===R-1?n-c*(R-1):c;o.push({x:x+w/2+(i%c-(m-1)/2)*s,y:y+h/2+(r-(R-1)/2)*s,s:s*.86})}return o}
 function calcSvg(q,lv){const add=q.op==='+',ans=q.ans,P=PIC[q.p],pics=lv!=='num'||q.hint,learn=lv==='learn',lab=learn||(q.hint&&lv==='pic');
  let o='',k=0,items=[];
  if(add){items=[...gridB(q.a,18,156,252,272),...gridB(q.b,330,156,252,272)];const sm=Math.min(...items.map(p=>p.s));items.forEach(p=>p.s=sm)}
@@ -1206,7 +1206,7 @@ const shp=(i,c,vb='95 60 410 410')=>`<svg viewBox="${vb}" aria-hidden="true"><pa
 const tok=(t,x,y,sz)=>{const k=sz/400;return `<g transform="translate(${f(x-300*k)} ${f(y-265*k)}) scale(${+(k).toFixed(4)})"><path d="${SHAPES[t.s][2]}" fill="${t.c}" stroke="#2a1f3d" stroke-width="${f(5/k)}" stroke-linejoin="round"/></g>`};
 const tokSvg=(t,z=104)=>`<svg viewBox="0 0 120 120" aria-hidden="true">${tok(t,60,60,z)}</svg>`;
 const qtext=(t,y=150,fs=64)=>`<text x="300" y="${y}" text-anchor="middle" font-size="${fs}" font-family="Jua" fill="#2a1f3d">${t}</text>`;
-function picsSvg(n,pi){const it=grid(n,30,30,540,540),sm=Math.min(...it.map(p=>p.s),150);
+function picsSvg(n,pi,N=n){const it=gridB(n,10,10,580,580,gridB(N,10,10,580,580,210)[0].s/.86),sm=it[0].s*.76;
  return `<svg viewBox="0 0 600 600" aria-hidden="true"><g stroke="#2a1f3d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${it.map(p=>`<g transform="translate(${f(p.x)} ${f(p.y)}) scale(${+(sm/85).toFixed(4)})">${PIC[pi]}</g>`).join('')}</g></svg>`}
 /* ---------- 꼬미 이야기: 이야기 속 학습 ---------- */
 const KCOL={'빨간색':'#e8262b','주황색':'#ff7a1a','노란색':'#ffc21a','초록색':'#2fbf4a','파란색':'#1e7be6','보라색':'#8e5cf0','분홍색':'#ff5fa2','까만색':'#2a1f3d'};
@@ -1472,7 +1472,7 @@ function rndStart(){const r=n=>Math.floor(Math.random()*n);
 let GID=0;
 const gqOn=()=>S.mode==='music'||S.mode==='story'&&!stDraw()||S.mode==='think'&&S.tsub!=='shape'||S.mode==='hangul'&&S.hsub==='listen'||S.mode==='number'&&(S.nsub==='listen'||S.nsub==='clock'||S.nsub==='next'||S.nsub==='cmp')||S.mode==='abc'&&(S.asub==='listen'||S.asub==='word'||S.asub==='match');
 const gqKey=()=>[S.mode,S.msub,S.song,S.plv,S.sto,S.spg,S.tsub,S.hsub,S.hset,S.nsub,S.nr,S.asub,S.aset,S.mlv].join('|');
-const EAR=`<g transform="translate(300 330)"><circle r="92" fill="#fff3c4" stroke="#2a1f3d" stroke-width="6"/><path d="M-40 -18h22l28-24v84l-28-24h-22z" fill="#ff5a4e" stroke="#2a1f3d" stroke-width="6" stroke-linejoin="round"/><path d="M28 -22a30 30 0 0 1 0 44M46 -40a56 56 0 0 1 0 80" fill="none" stroke="#2a1f3d" stroke-width="7" stroke-linecap="round"/></g>`;
+const EAR=`<g transform="translate(300 288) scale(.92)"><circle r="92" fill="#fff3c4" stroke="#2a1f3d" stroke-width="6"/><path d="M-40 -18h22l28-24v84l-28-24h-22z" fill="#ff5a4e" stroke="#2a1f3d" stroke-width="6" stroke-linejoin="round"/><path d="M28 -22a30 30 0 0 1 0 44M46 -40a56 56 0 0 1 0 80" fill="none" stroke="#2a1f3d" stroke-width="7" stroke-linecap="round"/></g>`;
 function listenQ(q){let pool,say;
  if(S.mode==='hangul'){if(S.hset==='con')pool=CON.map(c=>({v:c[0],s:c[1]}));else if(S.hset==='vow')pool=VOW.map(v=>({v:v[0],s:v[1]}));
    else if(S.hset==='word')pool=WORDS0.map(w=>({v:w,s:w}));
@@ -1521,7 +1521,7 @@ function newGQ0(){const T=S.tsub,q={id:++GID,m:gqKey()};if(S.mode==='music'){mus
   q.tag='규칙';q.bar='다음에 올 것을 골라요';q.say='무엇이 반복될까? 물음표에 올 것을 골라 보세요';q.ok='딩동댕! 규칙을 찾았어요';
   let g=qtext('다음은 뭘까?',110,54);seq.forEach((v,i)=>{const x=60+i*96,y=270;g+=i<5?tok(toks[v],x,y,84):`<rect x="${x-42}" y="${y-42}" width="84" height="84" rx="16" fill="#fff3c4" stroke="#ff5a4e" stroke-width="5" stroke-dasharray="10 8"/><text x="${x}" y="${y+22}" text-anchor="middle" font-size="60" font-family="Jua" fill="#ff5a4e">?</text>`});q.svg=g}
  else if(T==='more'){let a=1+rnd(9),b;do b=1+rnd(9);while(Math.abs(a-b)<2);const fewer=Math.random()<.35,pa=rnd(5),pb=rnd(5),ans=(fewer?a<b:a>b)?'L':'R';
-  q.a=ans;q.big=1;q.c=[{v:'L',h:picsSvg(a,pa)},{v:'R',h:picsSvg(b,pb)}];q.tag=fewer?'적은 쪽':'많은 쪽';q.bar=fewer?'더 적은 쪽을 골라요':'더 많은 쪽을 골라요';
+  q.a=ans;q.big=1;q.c=[{v:'L',h:picsSvg(a,pa,Math.max(a,b))},{v:'R',h:picsSvg(b,pb,Math.max(a,b))}];q.tag=fewer?'적은 쪽':'많은 쪽';q.bar=fewer?'더 적은 쪽을 골라요':'더 많은 쪽을 골라요';
   q.say=fewer?'어느 쪽이 더 적을까요?':'어느 쪽이 더 많을까요?';q.svg=qtext(fewer?'어느 쪽이 더 적을까?':'어느 쪽이 더 많을까?',120,56);
   q.ok=fewer?`딩동댕! ${nmK(Math.min(a,b))}가 ${nmK(Math.max(a,b))}보다 적어요`:`딩동댕! ${nmK(Math.max(a,b))}가 ${nmK(Math.min(a,b))}보다 많아요`}
  else if(T==='odd'){const b={s:[0,1,2,3,4,7][rnd(6)],c:KC[rnd(7)][0]},byC=Math.random()<.5;let o;
@@ -1639,9 +1639,12 @@ function repWeek(){const day=i=>{const d=new Date();d.setDate(d.getDate()-i);ret
  return h}
 
 /* ---------- 그림 퍼즐 ---------- */
-const puzPic=t=>`<rect width="600" height="600" fill="#fff8e6"/>${useIm(t.n)}`;
+/* 퍼즐 배경: 조각마다 다른 단서(해·구름·꽃·물방울)가 있어 빈 조각이 없어요 */
+const PZB={sky:'<rect width="600" height="600" fill="#c9ecff"/><circle cx="82" cy="82" r="50" fill="#ffd42a"/><g stroke="#ffc21a" stroke-width="10" stroke-linecap="round"><path d="M82 8v14M8 82h14M30 30l10 10M150 82h16M134 30l-10 10M30 134l10-10M82 146v14M134 134l-10-10"/></g><path d="M430 110q-34 0-34-28t32-28q8-34 46-34t48 34q42-2 42 28t-34 28z" fill="#fff"/><path d="M262 66q-18 0-18-15t17-15q4-18 25-18t26 18q22-1 22 15t-18 15z" fill="#fff"/><path d="M0 420Q150 340 320 400T600 370V600H0Z" fill="#b6e69b"/><rect x="532" y="318" width="20" height="80" fill="#a8703d"/><circle cx="542" cy="282" r="46" fill="#4fae52"/><circle cx="522" cy="272" r="9" fill="#e8262b"/><circle cx="556" cy="296" r="9" fill="#e8262b"/><circle cx="548" cy="258" r="9" fill="#e8262b"/><g transform="translate(62 270) rotate(-14)"><path d="M0 0C-34 -34 -44 6 0 6C-34 14 -26 38 0 12Z" fill="#ff8fc2"/><path d="M0 0C34 -34 44 6 0 6C34 14 26 38 0 12Z" fill="#ffb3d6"/><path d="M0 -8V18" stroke="#2a1f3d" stroke-width="6" stroke-linecap="round"/></g><path d="M0 500Q200 440 380 490T600 470V600H0Z" fill="#7cc95a"/>'+[[60,545,'#ff5fa2'],[150,575,'#ffd42a'],[300,572,'#fff'],[455,575,'#ff7a1a'],[545,540,'#8e5cf0'],[36,440,'#fff'],[566,424,'#ffd42a']].map(([x,y,c])=>[0,1,2,3,4].map(i=>`<circle cx="${f(x+13*Math.cos(i*1.257))}" cy="${f(y+13*Math.sin(i*1.257))}" r="9" fill="${c}"/>`).join('')+`<circle cx="${x}" cy="${y}" r="7" fill="${c==='#ffd42a'?'#ff7a1a':'#ffd42a'}"/>`).join(''),
+ sea:'<rect width="600" height="600" fill="#5cc3f2"/><path d="M0 0H600V70Q540 96 480 70T360 70T240 70T120 70T0 70Z" fill="#c9ecff"/><path d="M0 330Q300 270 600 330V600H0Z" fill="#3f9fe0"/><path d="M0 520Q160 470 320 515T600 500V600H0Z" fill="#f3dc9a"/><g fill="none" stroke-linecap="round" stroke-width="20"><path d="M50 560Q20 500 56 450T44 340" stroke="#2fbf4a"/><path d="M98 575Q80 530 104 490" stroke="#1f9e6e"/><path d="M548 560Q580 500 544 450T562 350" stroke="#ff7aa8"/><path d="M500 575Q518 530 494 495" stroke="#ff9f43"/></g><g fill="#ffffff66" stroke="#fff" stroke-width="4"><circle cx="70" cy="180" r="22"/><circle cx="110" cy="130" r="12"/><circle cx="520" cy="170" r="26"/><circle cx="478" cy="122" r="13"/><circle cx="300" cy="112" r="11"/><circle cx="548" cy="262" r="12"/><circle cx="40" cy="262" r="10"/></g><g fill="#ff7a1a"><path d="M300 548l9 19 20 2-15 14 4 20-18-10-18 10 4-20-15-14 20-2z"/></g>'};
+const puzPic=t=>(t.c===1?PZB.sea:PZB.sky)+`<g transform="translate(36 36) scale(.88)">${useTo(t.n)}</g>`;
 function puzRender(){const q=S.gq,m=$('puz');if(!q||!q.pz){m.innerHTML='';return}const z=q.pz,t=TPL[z.ti],cw=600/z.c,rh=600/z.r,pic=puzPic(t);
- const pc=i=>`<svg viewBox="${f(i%z.c*cw)} ${f((i/z.c|0)*rh)} ${f(cw)} ${f(rh)}" preserveAspectRatio="none" aria-hidden="true">${pic}</svg>`,pw=(50/.92/z.c*.72).toFixed(2);
+ const pc=i=>`<svg viewBox="${f(i%z.c*cw)} ${f((i/z.c|0)*rh)} ${f(cw)} ${f(rh)}" preserveAspectRatio="none" aria-hidden="true">${pic}</svg>`,pw=(57/.92/z.c*(z.c===2?.67:z.r===2?.62:.68)).toFixed(2);
  m.innerHTML=`<div class="pz-board" style="grid-template-columns:repeat(${z.c},1fr);grid-template-rows:repeat(${z.r},1fr)"><svg class="pz-ghost" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">${pic}</svg>${Array.from({length:z.c*z.r},(_,i)=>`<div class="pz-slot${z.put[i]?' on':''}" data-ps="${i}">${z.put[i]?pc(i):''}</div>`).join('')}</div><div class="pz-tray">${z.ord.filter(i=>!z.put[i]).map(i=>`<button class="pz-pc${z.sel===i?' sel':''}" data-pp="${i}" style="width:${pw}%;aspect-ratio:${f(cw/rh)}" aria-label="퍼즐 조각">${pc(i)}</button>`).join('')}</div>`}
 function puzPut(i,sl){const z=S.gq.pz,P=$('puz');
  if(i!==sl){sfx('blub');z.miss=(z.miss||0)+1;const b=P.querySelector(`[data-pp="${i}"]`);if(b){b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}
@@ -1974,6 +1977,7 @@ function render(){
  saveSt();rcache=[];bdat=null;
  $('prev').disabled=it.kind==='quiz';
  st.classList.toggle('memon',it.kind==='quiz'&&S.mode==='think'&&S.tsub==='memory');memRender();st.classList.toggle('muson',gqOn()&&S.mode==='music'&&!!S.gq&&!S.gq.ear);musRender();if(S.mode!=='music')mclear();$('puz').classList.remove('done');st.classList.toggle('puzon',it.kind==='quiz'&&S.mode==='think'&&S.tsub==='puzzle');puzRender();
+ $('choices').classList.toggle('lg',gqOn()&&S.mode!=='story'&&S.mode!=='music');
  if(it.kind==='quiz'&&gqOn())$('choices').innerHTML=S.gq.c.map(o=>`<button data-v="${o.v}" class="${S.gq.big?'big':''}${o.t?' txt':''}${o.go?' go':o.sm||S.gq.nar?' sm':''}${S.gq.nar&&!o.go?' nx':''}" aria-label="${o.lb||(o.t?o.v:'보기')}">${o.h}</button>`).join('');
  else if(it.kind==='quiz')$('choices').innerHTML=(S.mode==='number'&&S.nsub==='calc'&&S.clv==='learn'?[]:S.mode==='hangul'?S.hq.c:S.nsub==='calc'?S.aq.c:S.q.c).map(v=>`<button data-v="${v}">${v}</button>`).join('');
  rail();zoom();}
@@ -2724,7 +2728,7 @@ function wdRound(){clearTimeout(wdT);clearTimeout(crT);WDS.n=0;WDS.ok=0;WDS.last
 function wdNew(first,rw){let w=rw;if(!w){const pool=WD_POOL[WDS.lv].filter(n=>!WDS.last.includes(n));w=pool[rnd(pool.length)];WDS.last.push(w);if(WDS.last.length>8)WDS.last.shift()}
  WDS.id={wd:1};WDS.w=w;WDS.done=[];WDS.cur='';WDS.step=0;WDS.miss=0;WDS.clean=true;WDS.lock=false;wdOpts();wdRender();
  speak((first?(WDS.lv==='jong'?'자음과 모음에 받침까지 넣어서 글자를 만들어요! ':WDS.lv==='jamo'?'자음과 모음을 모아서 글자를 만들어요! ':'글자 블록을 차례로 눌러서 낱말을 만들어요! '):'')+'이건 '+jo(w,'이에요','예요')+'. '+wdAsk(),!!rw)}
-function wdAsk(){if(WDS.lv==='blk')return WDS.done.length?'':'첫 글자는 무엇일까요?';const c=WDS.w[WDS.done.length],[l,v]=wdSplit(c);if(WDS.step===2)return `${wdJoin(l,v)}에 어떤 받침을 넣으면 ${jo(c,'이','가')} 될까요?`;if(WDS.step===1&&wdSplit(c)[2])return `${wdName(l)}에 어떤 모음을 더하면 ${jo(wdJoin(l,v),'이','가')} 될까요?`;return WDS.step===0?`${c}! 어떤 자음일까요?`:`${wdName(l)}에 어떤 모음을 더하면 ${c}가 될까요?`}
+function wdAsk(){if(WDS.done.length>=WDS.w.length)return '';if(WDS.lv==='blk')return WDS.done.length?'':'첫 글자는 무엇일까요?';const c=WDS.w[WDS.done.length],[l,v]=wdSplit(c);if(WDS.step===2)return `${wdJoin(l,v)}에 어떤 받침을 넣으면 ${jo(c,'이','가')} 될까요?`;if(WDS.step===1&&wdSplit(c)[2])return `${wdName(l)}에 어떤 모음을 더하면 ${jo(wdJoin(l,v),'이','가')} 될까요?`;return WDS.step===0?`${c}! 어떤 자음일까요?`:`${wdName(l)}에 어떤 모음을 더하면 ${c}가 될까요?`}
 function wdOpts(){const w=WDS.w;
  if(WDS.lv==='blk'){if(!WDS.done.length){const extra=shuf(WD_ALL.join('').split('').filter(c=>isH(c)&&!w.includes(c))).slice(0,w.length>=3?1:2);WDS.opt=shuf([...w].concat(extra)).map((c,i)=>({c,id:i,used:false}))}return}
  const c=w[WDS.done.length],[l,v,t]=wdSplit(c);
