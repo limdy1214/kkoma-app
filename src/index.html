@@ -1604,7 +1604,7 @@ function lvHit(ok,first){if(!ok)return;const k=LVK(),v=LVS[k]||(LVS[k]={l:1,s:0,
 function newGQ(){const sd=Math.random()*4294967296>>>0,pa=S.gq?S.gq.a:null;seeded(sd,newGQ0);const q=S.gq;if(q){q.sd=sd;q.pa=pa}if(q&&!q.st&&!q.big&&!q.cards&&!q.pz&&q.c&&q.c.length>=3&&lvGet()===0){const ans=q.c.find(o=>o.v===q.a);if(ans){q.c=shuf([ans,shuf(q.c.filter(o=>o!==ans))[0]]);q.easy=1}}}
 
 /* ---------- 학습 기록 (어른 리포트) ---------- */
-const LGK='kkoma-log-v1';let LOG=[],lastAct=Date.now();try{LOG=JSON.parse(localStorage.getItem(LGK))||[]}catch(e){}
+const LGK='kkoma-log-v1';let LOG=[],lastAct=Date.now();try{const v=JSON.parse(localStorage.getItem(LGK)),ob=x=>x&&typeof x==='object'&&!Array.isArray(x);if(Array.isArray(v))LOG=v.filter(e=>ob(e)&&typeof e.d==='string').map(e=>({...e,a:ob(e.a)?Object.fromEntries(Object.entries(e.a).filter(([,q])=>Array.isArray(q))):{},w:Array.isArray(e.w)?e.w.filter(x=>typeof x==='string'):[]}))}catch(e){}
 const dayKey=(d=new Date())=>`${d.getMonth()+1}/${d.getDate()}`;
 /* ---------- 오래 남는 기록: 날마다 놀이 종류별 맞힘·틀림과 시간만 짧게 100일 ---------- */
 const OLK='kkoma-old-v1';let OLD={};try{const v=JSON.parse(localStorage.getItem(OLK));if(v&&typeof v==='object'&&!Array.isArray(v))OLD=v}catch(e){}
