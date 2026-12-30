@@ -25,7 +25,7 @@ S.mode='abc';S.asub='trace';for(let i=0;i<26;i++){S.ai=i;add(item().sp)}
 g='think';for(const t of TSUB)if(t[0]!=='shape')for(const m of [6,12])try{run({mode:'think',tsub:t[0],mlv:m},t[0]==='memory'||t[0]==='puzzle'?40:900)}catch(e){console.log('think '+t[0]+e)}
 S.mode='think';S.tsub='shape';for(let i=0;i<SHAPES.length;i++){S.si=i;add(item().sp)}
 STK.forEach(s=>add(s[0]+'! 찾았다'));for(let i=3;i<=40;i++)add('다 찾았어요! '+i+'번 만에');
-g='draw';for(let i=0;i<TPL.length;i++){const n=TPL[i].n;S.mode='draw';S.ti=i;S.step=0;const it=item();(it.labels||[]).forEach(add);[n+', 예쁘게 색칠해요','짜잔! '+jo(n,'이에요','예요'),'퍼즐 완성! '+jo(n,'이에요','예요'),'와! '+n+' 완성! 이제 색칠해요','짜잔! '+jo(n,'이','가')+' 나왔어요','이건 '+jo(n,'이에요','예요')+'. 빈 칸에 들어갈 글자를 찾아 보세요','딩동댕! '+n,'딩동댕! '+n+'의 그림자예요'].forEach(add)}
+g='draw';FRS.forEach(e=>{add(e[1])});['빈 종이예요.','자유 그리기','먼저 그림을 그려 봐요!'].forEach(add);for(let i=0;i<TPL.length;i++){const n=TPL[i].n;S.mode='draw';S.ti=i;S.step=0;const it=item();(it.labels||[]).forEach(add);[n+', 예쁘게 색칠해요','짜잔! '+jo(n,'이에요','예요'),'퍼즐 완성! '+jo(n,'이에요','예요'),'와! '+n+' 완성! 이제 색칠해요','짜잔! '+jo(n,'이','가')+' 나왔어요','이건 '+jo(n,'이에요','예요')+'. 빈 칸에 들어갈 글자를 찾아 보세요','딩동댕! '+n,'딩동댕! '+n+'의 그림자예요'].forEach(add)}
 COLORS.forEach(c=>add(c[1]));
 g='story';STORIES.forEach((st,si)=>{add(st.t);st.p.forEach((p,pi)=>{add(p[2]);S.mode='story';S.sto=si;S.spg=pi;S.gq=null;try{newGQ();add(S.gq.say);add(S.gq.ok)}catch(e){console.log('story'+e)}})});
 for(const k in STS)add(STS[k]);STHI.forEach(add);STORIES.forEach(s=>s.p.forEach(p=>{if(Array.isArray(p[1]))p[1].forEach(a=>{if(a[0]!=='K'&&!STS[a[0]])add(a[0]+'!')})}));
