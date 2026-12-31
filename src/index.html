@@ -752,6 +752,8 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 @media (orientation:landscape){.rp3 svg{width:min(24vh,11vw);height:min(24vh,11vw)}.rpv svg{width:min(24vh,12vw);height:min(24vh,12vw)}}
 /* 작은 글씨 키우기 */
 .dyk .kb svg text{font-size:18px}.dig i{font-size:clamp(15px,2.2vmin,20px)}@media (min-width:600px) and (min-height:600px){.wtk{gap:10px}.wtk div{width:clamp(60px,11vw,104px);padding:8px 0}.wtk small{font-size:24px}.wtk svg,.wtk i{width:52px;height:52px}}
+@media (min-width:700px) and (min-height:900px) and (orientation:portrait){.syp{width:min(600px,86vw);padding:20px}.syp svg,.syp img{height:min(32vh,340px);width:auto;max-width:100%}.syp b{font-size:44px}.syp small svg,.syp small img{height:1em}}
+@media (max-width:480px){.syx .wstabs{gap:5px}.syx .wstabs button{padding:6px 11px;font-size:20px}}
 /* 사계절 고르기 */
 .chc.ssc{grid-template-columns:repeat(4,minmax(0,1fr))!important;width:min(880px,100%)}#pl .ssc .kb{min-height:0;padding:clamp(6px,1.2vmin,12px)}#pl .ssc .kb svg{border-radius:14px;width:100%;height:auto;aspect-ratio:56/33;max-height:none}#pl .ssc .kb b{font-size:clamp(20px,3.4vmin,30px)}.tcq{background:#fff;border:4px solid var(--line);border-radius:28px;padding:clamp(8px,1.6vmin,18px);display:inline-block}.tcq svg{display:block;height:clamp(96px,26vh,260px);width:auto}@media (max-width:600px){.chc.ssc{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 /* 빙글빙글 그림 */
@@ -3411,9 +3413,11 @@ $('sh').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
    $('sh').innerHTML=nmBar('가게 놀이','x').replace('data-n="x"','data-sh="x"')+`<div class="nmend"><div class="shend">${EM('🧺')}</div><b>장보기를 다 했어요!</b><p>3번 중 ${ok}번을 한 번에 해냈어요${up?`<br><strong>다음 단계가 열렸어요 · ${SHL[L+1]}</strong>`:dn?`<br><strong>조금 쉬운 단계로 바꿨어요 · ${SHL[L-1]}</strong>`:''}</p><div class="nmc"><button class="nmok" data-sh="again">한 번 더!</button></div></div>`;sfx('tada');party(true);speak('장보기를 다 했어요! '+(up?'다음 단계가 열렸어요!':'참 잘했어요!'));crBack('sh',4200)},2600)}});
 
 /* ===== 따라 말하기: 꼬미 말을 듣고 따라 말하면 내 목소리를 바로 들려줘요. 녹음은 이 화면에서만 쓰고 어디에도 저장하지 않아요 ===== */
-const SYW={w:['사과','바나나','토끼','고양이','강아지','나비','자동차','비행기','기차','로켓','수박','딸기','우산','풍선','해바라기','무지개','거북이','코끼리','펭귄','아이스크림'].map(n=>[n,n]),
- g:[['안녕하세요!','해님'],['고맙습니다!','꽃'],['미안해요!','토끼'],['잘 먹겠습니다!','햄버거'],['다녀오겠습니다!','학교'],['안녕히 주무세요!','달님'],['사랑해요!','곰돌이'],['괜찮아요!','강아지'],['도와주세요!','우주인'],['생일 축하해요!','케이크']],
- s:[['토끼가 깡충깡충 뛰어요!','토끼'],['기차가 칙칙폭폭 달려요!','기차'],['별이 반짝반짝 빛나요!','별님'],['비가 주룩주룩 내려요!','우산'],['꿀벌이 윙윙 날아요!','꿀벌'],['나비가 팔랑팔랑 날아요!','나비'],['자동차가 부릉부릉 달려요!','자동차'],['고래가 물을 뿜어요!','고래'],['거북이가 엉금엉금 기어가요!','거북이'],['나는 꼬미가 좋아요!','K']]};
+const SYW={w:['사과','바나나','토끼','고양이','강아지','나비','자동차','비행기','기차','로켓','수박','딸기','우산','풍선','해바라기','무지개','거북이','코끼리','펭귄','아이스크림','포도','당근','케이크','피자','버섯','오리','사자','호랑이','원숭이','돌고래','헬리콥터','소방차','자전거','눈사람','옥수수','파인애플','도넛','문어','개구리','여우','무당벌레','달팽이','공룡','트랙터'].map(n=>[n,n]),
+ g:[['안녕하세요!','해님'],['고맙습니다!','꽃'],['미안해요!','토끼'],['잘 먹겠습니다!','햄버거'],['다녀오겠습니다!','학교'],['안녕히 주무세요!','달님'],['사랑해요!','곰돌이'],['괜찮아요!','강아지'],['도와주세요!','우주인'],['생일 축하해요!','케이크'],['다녀왔습니다!','우리 집'],['잘 먹었습니다!','주스'],['만나서 반가워요!','나비'],['같이 놀자!','풍선'],['먼저 하세요!','기차'],['정말 잘했어요!','별님'],['조심하세요!','자전거'],['안녕히 가세요!','버스'],['내가 도와줄게요!','소방차'],['한 번 더 해 볼래요!','로봇']],
+ s:[['토끼가 깡충깡충 뛰어요!','토끼'],['기차가 칙칙폭폭 달려요!','기차'],['별이 반짝반짝 빛나요!','별님'],['비가 주룩주룩 내려요!','우산'],['꿀벌이 윙윙 날아요!','꿀벌'],['나비가 팔랑팔랑 날아요!','나비'],['자동차가 부릉부릉 달려요!','자동차'],['고래가 물을 뿜어요!','고래'],['거북이가 엉금엉금 기어가요!','거북이'],['나는 꼬미가 좋아요!','K'],['개구리가 폴짝폴짝 뛰어요!','개구리'],['오리가 뒤뚱뒤뚱 걸어요!','오리'],['눈이 펑펑 내려요!','눈사람'],['바람이 쌩쌩 불어요!','연'],['강아지가 멍멍 짖어요!','강아지'],['달팽이가 느릿느릿 가요!','달팽이'],['비행기가 슝 날아가요!','비행기'],['아기가 방긋방긋 웃어요!','아기'],['사과가 데굴데굴 굴러가요!','사과'],['코끼리가 쿵쿵 걸어가요!','코끼리']],
+ /* 예부터 내려오는 말놀이와 소리가 되풀이되는 말 */
+ p:[['내가 그린 기린 그림!','🦒'],['가지 가지 보라 가지!','가지'],['꿀꿀 꿀꿀 꿀돼지!','돼지'],['나풀나풀 노란 나비!','나비'],['데굴데굴 알밤 하나!','🌰'],['칙칙폭폭 칙칙폭폭!','기차'],['포동포동 아기 판다!','판다'],['오리는 꽥꽥, 병아리는 삐악삐악!','병아리'],['빨간 사과, 빨간 딸기!','딸기'],['둥글둥글 둥근 수박!','수박'],['깡충깡충 산토끼!','토끼'],['고슴도치 도치도치!','🦔']]};
 let SY=null,syT=0,syM=null;const syAC=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}return AC};
 /* 말이 끝난 다음에 이어서 */
 function sayThen(t,fn){speak(t);const T=Date.now();let k=setInterval(()=>{const on=window.KKVOICE?KKVOICE.busy&&KKVOICE.busy():window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending);if(Date.now()-T>350&&!on||Date.now()-T>9000){clearInterval(k);fn()}},80);return k}
@@ -3426,7 +3430,7 @@ function syNew(first){SY.buf=null;SY.st='';SY.got=false;syRender();const w=SY.L[
 const syPic=n=>n==='K'?`<svg viewBox="0 0 100 100" aria-hidden="true">${$('pet').querySelector('svg').innerHTML}</svg>`:imSvg(n);
 function syRender(){const [w,p]=SY.L[SY.n],r=SY.st;
  $('sy').innerHTML=`<div class="wsbar"><button class="wsx" data-sy="x" aria-label="닫기">✕</button><b class="wst">따라 말하기</b><span class="wsst">★ ${STARS}</span></div>
- <div class="wstabs">${[['w','낱말'],['g','인사말'],['s','문장']].map(([k,n])=>`<button data-sk="${k}" aria-pressed="${SY.k===k}">${n}</button>`).join('')}</div>
+ <div class="wstabs">${[['w','낱말'],['g','인사말'],['s','문장'],['p','말놀이']].map(([k,n])=>`<button data-sk="${k}" aria-pressed="${SY.k===k}">${n}</button>`).join('')}</div>
  <div class="rvprog">${[0,1,2,3,4].map(i=>`<i class="${i<SY.n?'on':i===SY.n?'now':''}"></i>`).join('')}</div>
  <div class="ovb sym"><button class="syp" data-sy="say" aria-label="꼬미 말 다시 듣기">${syPic(p)}<b>${w}</b><small>🔊 꼬미 말 듣기</small></button>
  <div class="syr"><button class="symic${r==='rec'?' on':''}" data-sy="mic" aria-label="${r==='rec'?'다 말했어요':'눌러서 말하기'}"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="23" y="7" width="18" height="30" rx="9" fill="#fff"/><path d="M14 28a18 18 0 0 0 36 0M32 46v10M22 56h20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></button>
