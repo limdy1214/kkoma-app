@@ -1040,11 +1040,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?1c4c2b929165');add('photo.js?f03cc0268946')},0)))})()</script><script>window.KKVIX="60378d910a3a";window.KKVX="fad0eabc961d";window.KKVO="ae"</script><script src="voice.js?7a9ee5a08174"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?1c4c2b929165');add('photo.js?f03cc0268946')},0)))})()</script><script>window.KKVIX="f16bd3d8fba4";window.KKVX="92470eedb9eb";window.KKVO="ae"</script><script src="voice.js?7a9ee5a08174"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='60378d910a3a')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='f16bd3d8fba4')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -4898,7 +4898,7 @@ PLA.xw=v=>{const q=PL.q,E=k=>$('pl').querySelector(`[data-x="${k}"]`);if(PL.lock
  if(q.s==='red')return bad('빨간불이에요! 멈춰서 기다려요!');if(q.s==='blink')return bad('불이 깜빡여요! 다음 초록불을 기다려요!');if(q.L&&!q.lk)return bad('잠깐! 양쪽을 먼저 살펴봐요!');
  q.s='go';PL.lock=true;xwDraw();sfx('pop');speak('손을 번쩍 들고 건너요!');plT=setTimeout(()=>{if(PL.q===q)plWin('안전하게 건넜어요! 진짜 길에서는 어른 손을 꼭 잡아요!','길 건너기',4200)},3000)};
 /* ===== 그림 편지 ===== */
-const LTT=['사랑해요!','고마워요!','보고 싶어요!','생일 축하해요!','미안해요!','같이 놀아요!','힘내세요!','아프지 마세요!'],LTB=['#ffe3ec','#fff3c4','#dff3ff','#e2f8dd','#efe4ff'],LTA=['꽃','하트','케이크','무지개','별님','토끼','곰돌이','강아지','고양이','풍선','🎁','해바라기'],ltA=n=>n==='하트'?'❤️':n;
+const LTT=['사랑해요!','고마워요!','보고 싶어요!','생일 축하해요!','미안해요!','같이 놀아요!','힘내세요!','아프지 마세요!','정말 최고예요!','만나서 반가워요!','축하해요!','잘 자요!'],LTB=['#ffe3ec','#fff3c4','#dff3ff','#e2f8dd','#efe4ff'],LTA=['꽃','하트','케이크','무지개','별님','토끼','곰돌이','강아지','고양이','풍선','🎁','해바라기'],ltA=n=>n==='하트'?'❤️':n;
 const ltW=()=>[...new Set([...famL(),'엄마','아빠','할머니','할아버지','선생님','친구'])].slice(0,9);
 /* 그림첩에서 고르기. 편지와 일기가 같이 써요 */
 const pkHtml=(L,k)=>`<div class="pkg">${GAL.slice(0,11).map(x=>`<button data-x="g${x.id}" aria-label="내 그림"><img alt="" src="${x.u}"></button>`).join('')}${L.map(n=>`<button data-x="a${n}" aria-label="${n}">${artSvg(ltA(n))}</button>`).join('')}</div>${GAL.length?'':'<p class="muted">그림을 그려서 그림첩에 담으면 여기에서 고를 수 있어요.</p>'}`,pkSay=()=>GAL.length?'내가 그린 그림도 고를 수 있어요!':'',pkPic=p=>{if(!p)return '';if(p[0]==='a')return artSvg(ltA(p.slice(1)));const g=GAL.find(x=>x.id===p.slice(1));return g?`<img alt="" src="${g.u}">`:artSvg('🖼️')};
@@ -4922,7 +4922,7 @@ function fileDown(f){if(DLNS){DLNS.save({filename:f.name,data:f}).then(()=>toast
 {let H=null;const P=$('pl');P.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-hold]');if(!b)return;ltF=null;ltFile().then(f=>{ltF=f});b.classList.add('on');H={b,t:performance.now()}});P.addEventListener('contextmenu',e=>{if(e.target.closest('[data-hold]'))e.preventDefault()});
  addEventListener('pointerup',()=>{const h=H;H=null;if(!h)return;h.b.classList.remove('on');if(performance.now()-h.t<1000)return speak('어른이 꾹 눌러 주세요!');if(!ltF)return toast('잠깐 뒤에 다시 눌러 주세요');navigator.share({files:[ltF]}).then(()=>toast('보냈어요!',1)).catch(e=>{if(e&&e.name!=='AbortError')toast('지금은 보낼 수 없어요')})});addEventListener('pointercancel',()=>{if(H)H.b.classList.remove('on');H=null})}
 /* ===== 그림일기 ===== */
-const DIM=[['기뻐요','😊'],['신나요','🎉'],['재미있어요','😄'],['속상해요','😢'],['화났어요','😠'],['졸려요','😴']],DIT=['그림을 그렸어요.','친구랑 놀았어요.','맛있는 걸 먹었어요.','책을 읽었어요.','밖에서 뛰어놀았어요.','가족이랑 놀았어요.','유치원에 갔어요.','새로운 걸 배웠어요.'],DIA=['해님','꽃','⚽','📚','🍚','학교','우리 집','케이크','강아지','자동차','나무','⭐'];
+const DIM=[['기뻐요','😊'],['신나요','🎉'],['재미있어요','😄'],['속상해요','😢'],['화났어요','😠'],['졸려요','😴']],DIT=['그림을 그렸어요.','친구랑 놀았어요.','맛있는 걸 먹었어요.','책을 읽었어요.','밖에서 뛰어놀았어요.','가족이랑 놀았어요.','유치원에 갔어요.','새로운 걸 배웠어요.','할머니 댁에 갔어요.','노래를 불렀어요.','블록을 쌓았어요.','심부름을 했어요.'],DIA=['해님','꽃','⚽','📚','🍚','학교','우리 집','케이크','강아지','자동차','나무','⭐'];
 const diF=i=>{const M=['M-18 8Q0 26 18 8','M-20 4H20Q16 28 0 28Q-16 28 -20 4Z','M-20 6Q0 34 20 6Z','M-16 20Q0 4 16 20','M-14 18H14','M-6 16a6 7 0 1 0 12 0a6 7 0 1 0 -12 0'][i],E=['<circle cx="-16" cy="-10" r="5"/><circle cx="16" cy="-10" r="5"/>','<path d="M-24 -8q8 -12 16 0M8 -8q8 -12 16 0" fill="none" stroke-width="5"/>','<path d="M-22 -14l12 6l-12 6M22 -14l-12 6l12 6" fill="none" stroke-width="5"/>','<circle cx="-16" cy="-8" r="5"/><circle cx="16" cy="-8" r="5"/><path d="M-20 2q-6 12 0 14q6 -2 0 -14" fill="#54b4ff" stroke="none"/>','<circle cx="-16" cy="-4" r="5"/><circle cx="16" cy="-4" r="5"/><path d="M-26 -20l16 8M26 -20l-16 8" stroke-width="5"/>','<path d="M-24 -8q8 8 16 0M8 -8q8 8 16 0" fill="none" stroke-width="5"/>'][i];return `<svg viewBox="-60 -60 120 120" aria-hidden="true"><circle r="50" fill="${['#ffd84d','#ffb84d','#ffe27a','#a9d5ff','#ff9b85','#cfc4f5'][i]}" stroke="#2a1f3d" stroke-width="4"/><g stroke="#2a1f3d" stroke-linecap="round" stroke-linejoin="round">${E}<path d="${M}" fill="${i===1||i===2||i===5?'#a8322a':'none'}" stroke-width="5"/></g></svg>`};
 const diDay=k=>{const d=new Date(k+'T00:00');return `${d.getMonth()+1}월 ${d.getDate()}일 ${WTD[d.getDay()]}`},diGet=k=>{const e=GD.di&&GD.di[k];return e&&!e.x?e:null};
 PLN.di=()=>{const t=new Date();PL.q={st:'cal',y:t.getFullYear(),mo:t.getMonth(),k:'',e:null,say:diGet(ymd(t))?'내 그림일기예요!':'오늘 일기를 써 볼까요?'};diDraw();speak(PL.q.say)};
@@ -5906,7 +5906,13 @@ const BDS=[
  ['곰돌이의 겨울잠','곰돌이',['숲에 찬 바람이 살랑 불어왔어요.','곰돌이는 마른 잎을 모아 푹신한 침대를 만들었어요.','동굴 안은 따뜻하고 조용해요.','곰돌이는 배를 쓰다듬으며 천천히 숨을 쉬어요.','발끝이 따뜻해지고, 손끝도 따뜻해져요.','밖에서는 눈이 소리 없이 내려와요.','곰돌이는 달콤한 꿀 꿈을 꾸기 시작했어요.','봄이 올 때까지 푹 자요. 우리도 푹 자요.']],
  ['눈 오는 밤','눈송이',['하얀 눈이 사뿐사뿐 내려와요.','지붕 위에도, 나무 위에도 살포시 앉아요.','온 마을이 하얀 이불을 덮었어요.','자동차도 조용, 발소리도 조용해요.','창문 안에는 노란 불빛이 따뜻해요.','꼬미는 이불을 목까지 끌어 올렸어요.','눈송이 하나, 눈송이 둘, 눈이 스르르 감겨요.','아침이 오면 하얀 세상이 기다릴 거예요.']],
  ['꽃잎 배','꽃',['꽃잎 하나가 시냇물에 톡 떨어졌어요.','꽃잎은 작은 배가 되어 흘러가요.','졸졸졸, 시냇물이 노래를 불러 줘요.','개구리가 작은 목소리로 인사해요. 잘 가.','물결이 꽃잎 배를 살랑살랑 흔들어요.','하늘에는 별이 하나둘 켜져요.','꽃잎 배는 달빛 아래에서 천천히 멈췄어요.','여기가 바로 꿈나라예요. 잘 자요.']],
- ['고마운 하루','해님',['해님이 산 너머로 천천히 내려가요.','오늘 하루를 가만히 떠올려 봐요.','맛있게 먹은 밥아, 고마워.','신나게 달려 준 두 다리야, 고마워.','많은 것을 보여 준 두 눈아, 고마워.','꼭 안아 준 우리 가족, 정말 고마워요.','이제 온몸에 힘을 빼고 편안히 누워요.','내일도 좋은 하루가 될 거예요. 잘 자요.']]];
+ ['고마운 하루','해님',['해님이 산 너머로 천천히 내려가요.','오늘 하루를 가만히 떠올려 봐요.','맛있게 먹은 밥아, 고마워.','신나게 달려 준 두 다리야, 고마워.','많은 것을 보여 준 두 눈아, 고마워.','꼭 안아 준 우리 가족, 정말 고마워요.','이제 온몸에 힘을 빼고 편안히 누워요.','내일도 좋은 하루가 될 거예요. 잘 자요.']],
+ ['비 오는 밤','우산',['톡, 톡, 톡, 비가 창문을 두드려요.','빗방울이 지붕 위에서 작은 노래를 불러요.','꽃들은 시원하게 물을 마셔요.','달팽이는 집 속으로 쏙 들어갔어요.','우리 집 안은 따뜻하고 뽀송뽀송해요.','빗소리에 맞춰 천천히 숨을 쉬어요.','톡, 톡, 톡, 빗소리가 점점 작아져요.','비도 잠이 들었어요. 우리도 잘 자요.']],
+ ['아기 양의 산책','🐑',['아기 양이 조용한 언덕을 천천히 걸어요.','보들보들한 풀이 발을 간질여요.','하나, 둘, 친구 양들도 따라와요.','언덕 위에서 하늘을 올려다봐요.','구름도 양을 닮아 몽실몽실해요.','아기 양이 엄마 품에 쏙 파고들었어요.','엄마 털은 이불보다 더 포근해요.','아기 양은 아주 깊은 잠이 들었어요.']],
+ ['꿈나라 열기구','열기구',['커다란 열기구가 살며시 떠올라요.','오늘 있었던 걱정은 땅에 내려놓아요.','몸이 점점 가벼워져요.','발아래로 불 켜진 마을이 작게 보여요.','시원한 바람이 볼을 살짝 스쳐 가요.','구름을 지나니 별이 아주 가까워요.','열기구가 별 사이를 둥실둥실 떠가요.','오늘 밤 꿈나라까지 편안하게 데려다줄 거예요.']],
+ ['작은 등대','등대',['바닷가 언덕에 작은 등대가 있어요.','밤이 되면 등대가 불을 켜요.','반짝, 천천히 한 바퀴를 돌아요.','멀리 있던 배들이 불빛을 보고 돌아와요.','잘 다녀왔니. 등대가 조용히 인사해요.','파도 소리가 쏴아, 쏴아, 들려와요.','모두 집에 돌아와 편안히 누웠어요.','등대가 밤새 지켜 줄 테니 걱정 말고 자요.']],
+ ['장난감들의 밤','🧸',['방에 불이 꺼지고 조용해졌어요.','자동차는 상자 안에 나란히 섰어요.','블록들도 서로 기대어 쉬어요.','인형이 작은 소리로 말했어요.','오늘 나랑 놀아 줘서 정말 즐거웠어.','곰 인형이 하품을 하고 눈을 감아요.','내일은 또 무엇을 하고 놀까요?','장난감 친구들도 모두 잘 자요.']],
+ ['달팽이의 집','달팽이',['달팽이가 느릿느릿 집으로 가요.','서두르지 않아도 괜찮아요.','길가의 꽃에게 천천히 인사해요.','나뭇잎 위에서 잠깐 쉬어 가요.','달팽이는 집을 등에 지고 다녀서 늘 든든해요.','머리를 쏙, 꼬리도 쏙 집어넣었어요.','집 안은 동그랗고 아늑해요.','빙글빙글 달팽이 집에서 새근새근 잠이 들었어요.']]];
 let BD=null,bdN=3,bdLk=null,bdM=null;
 /* 브람스 자장가 (저작권이 끝난 곡): 음 이름과 길이(1 = 반 박자) */
 const BDL='E1E1|G3E1E2|G4E1G1|c2B3A1|A2G2D1E1|F3D1D1E1|F4D1F1|B1A1G2B2|c4C1C1|c4A1F1|G4E1C1|F2G2A2|G4C1C1|c4A1F1|G4E1C1|F2E2D2|C4',BDK={C:60,D:62,E:64,F:65,G:67,A:69,B:71,c:72};
