@@ -38,17 +38,19 @@ async function go(t,me){const v=cur;try{AC=AC||new(window.AudioContext||window.w
  P.forEach(x=>x.b=x.k?clip(v,x.k):null);
  for(const x of P){const b=x.b?await x.b:null;if(me!==run)return;say1(x.k||key(x.t));if(b)await play(b,x.gap);else{A.miss&&A.miss(x.t||x.k);await phone(x.t||x.k)}if(me!==run)return}say1('')}
 /* 와이파이 등에서는 나머지 소리 묶음도 미리 받아 둬서 인터넷 없이도 나와요. 데이터를 쓰는 중이면 어른이 단추를 눌렀을 때만 받아요 */
-let WN=[0,0],wOn=false,wMe=0;const wCell=()=>{const n=navigator.connection;return !!(n&&(n.saveData||n.type==='cellular'))};
+let WN=[0,0],WB={},wOn=false,wMe=0;const wCell=()=>{const n=navigator.connection;return !!(n&&(n.saveData||n.type==='cellular'))};
 const wTxt=()=>cur==='phone'||!WN[1]?'':WN[0]>=WN[1]?'✅ 목소리를 모두 받아 둬서 인터넷이 없어도 나와요.':wOn?`목소리를 받는 중이에요 · ${Math.floor(WN[0]/WN[1]*100)}%`:`목소리 ${Math.floor(WN[0]/WN[1]*100)}%를 받아 뒀어요. 다 받으면 인터넷이 없어도 나와요.`;
-const wShow=()=>{const e=document.getElementById('kkvw');if(e){e.querySelector('p').textContent=wTxt();e.querySelector('button').hidden=wOn||!WN[1]||WN[0]>=WN[1]||cur==='phone'}};
+/* 아직 안 받은 목소리의 실제 크기 */
+const wMB=()=>{const n=Object.values(WB).reduce((a,b)=>a+b,0)/1e6;return n>=1?` (약 ${Math.round(n)}MB)`:''},wLb=()=>'목소리 모두 받아 두기'+wMB();
+const wShow=()=>{const e=document.getElementById('kkvw');if(e){e.querySelector('p').textContent=wTxt();const b=e.querySelector('button');b.textContent=wLb();b.hidden=wOn||!WN[1]||WN[0]>=WN[1]||cur==='phone'}};
 async function warm(all){const v=cur,me=++wMe;wOn=false;WN=[0,0];if(v==='phone')return wShow();const j=await idx(v).p;if(!j||me!==wMe)return;await pack(v,j.packs[0]);let c;try{c=await caches.open('kkoma-voice');const K=await c.keys(),nw=K.some(r=>r.url.endsWith('/voice/'+v+'/index.json'+VX));for(const r of K){const x=new URL(r.url),m=/voice\/(\w)\/([^/]+)$/.exec(x.pathname);if(m&&m[1]===v&&nw&&(m[2].endsWith('.bin')?!j.packs.includes(m[2]):x.search!==VX))c.delete(r)}}catch(e){return}
- const have=new Set((await c.keys()).map(r=>r.url.split('/').pop())),L=j.packs.filter(f=>!have.has(f));if(me!==wMe)return;WN=[j.packs.length-L.length,j.packs.length];if(!L.length||!all&&wCell())return wShow();wOn=true;wShow();
- for(const f of L){if(me!==wMe)return;try{await get(url(v,f));if(me===wMe)WN[0]++}catch(e){if(!navigator.onLine)break}if(me===wMe)wShow()}if(me===wMe){wOn=false;wShow()}}
+ const have=new Set((await c.keys()).map(r=>r.url.split('/').pop())),L=j.packs.filter(f=>!have.has(f));if(me!==wMe)return;WN=[j.packs.length-L.length,j.packs.length];WB={};for(const k in j.clips){const c=j.clips[k],f=j.packs[c[0]];WB[f]=(WB[f]||0)+c[2]}have.forEach(f=>{delete WB[f]});if(!L.length||!all&&wCell())return wShow();wOn=true;wShow();
+ for(const f of L){if(me!==wMe)return;try{await get(url(v,f));if(me===wMe){WN[0]++;delete WB[f]}}catch(e){if(!navigator.onLine)break}if(me===wMe)wShow()}if(me===wMe){wOn=false;wShow()}}
 const A=window.KKVOICE={plan,key,sents,stop,cur:()=>cur,list:V,
  say(t,q){if(!t)return;if(!q){stop();const me=run;tail=go(t,me)}else{const me=run;tail=tail.then(()=>me===run?go(t,me):0)}const w=tail;on=w;w.catch(()=>{}).finally(()=>{if(on===w)on=null})},
  busy:()=>!!on,vol:v=>{lv=v;if(gn)gn.gain.value=v},
  set(v){if(!V.some(x=>x[0]===v))return;cur=v;try{localStorage.setItem(KEY,v)}catch(e){}warm()},
- html:()=>`<h3>꼬미 목소리 <small>(AI로 만든 목소리예요)</small></h3><div class="seg vsel">${V.map(x=>`<button data-vo="${x[0]}" aria-pressed="${x[0]===cur}">${x[1]}</button>`).join('')}</div><div id="kkvw"><p class="muted">${wTxt()}</p><button class="wide" data-vall${wOn||!WN[1]||WN[0]>=WN[1]||cur==='phone'?' hidden':''}>목소리 모두 받아 두기 (약 32MB)</button></div>`};
+ html:()=>`<h3>꼬미 목소리 <small>(AI로 만든 목소리예요)</small></h3><div class="seg vsel">${V.map(x=>`<button data-vo="${x[0]}" aria-pressed="${x[0]===cur}">${x[1]}</button>`).join('')}</div><div id="kkvw"><p class="muted">${wTxt()}</p><button class="wide" data-vall${wOn||!WN[1]||WN[0]>=WN[1]||cur==='phone'?' hidden':''}>${wLb()}</button></div>`};
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-vall]')){e.stopPropagation();warm(1);return}const b=e.target.closest&&e.target.closest('[data-vo]');if(!b)return;e.stopPropagation();A.set(b.dataset.vo);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));A.say('안녕! 나는 꼬미야. 오늘은 무엇을 하고 놀까요?')},true);
 addEventListener('load',()=>setTimeout(()=>{warm();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}},2500));
 })();

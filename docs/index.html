@@ -1053,11 +1053,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?b7ba7565bbfb');add('photo.js?f03cc0268946')},0)))})()</script><script>window.KKVIX="1a6e4c412440";window.KKVX="62f3863efe9b";window.KKVO="ae"</script><script src="voice.js?7a9ee5a08174"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?b7ba7565bbfb');add('photo.js?f03cc0268946')},0)))})()</script><script>window.KKVIX="feb65316d6af";window.KKVX="747d57c04c6c";window.KKVO="ae"</script><script src="voice.js?e9c335d591ce"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='1a6e4c412440')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='feb65316d6af')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -5870,11 +5870,12 @@ PLG.push(['gg','쓱쓱 긁어 보기','긁으면 나타나요',()=>`<svg viewBox
 /* ---- 영어 낱말 놀이: 갈래마다 듣고 고르기, 그림 보고 말 찾기, 몇 개일까 ---- */
 const EWC=[['색깔',[['Red','빨간색','#e8262b'],['Orange','주황색','#ff7a1a'],['Yellow','노란색','#ffd42a'],['Green','초록색','#2fbf4a'],['Blue','파란색','#1e7be6'],['Purple','보라색','#8e5cf0'],['Pink','분홍색','#ff8fc2'],['Black','까만색','#2a1f3d']]],
  ['숫자',['One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'].map((w,i)=>[w,['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열'][i+1],i+1])],
- ['동물',[['Cat','고양이','고양이'],['Dog','개','🐕'],['Bird','새','새'],['Fish','물고기','물고기'],['Rabbit','토끼','토끼'],['Bear','곰','곰돌이'],['Lion','사자','사자'],['Elephant','코끼리','코끼리'],['Frog','개구리','🐸'],['Monkey','원숭이','🐵'],['Duck','오리','🦆'],['Pig','돼지','돼지'],['Cow','소','🐄'],['Horse','말','🐴']]],
- ['음식',[['Apple','사과','사과'],['Banana','바나나','바나나'],['Strawberry','딸기','딸기'],['Grapes','포도','포도'],['Cake','케이크','케이크'],['Pizza','피자','피자'],['Milk','우유','🥛'],['Egg','달걀','🥚'],['Bread','빵','🍞'],['Cookie','쿠키','🍪'],['Carrot','당근','당근'],['Cheese','치즈','🧀']]],
- ['탈것',[['Car','자동차','자동차'],['Bus','버스','버스'],['Train','기차','기차'],['Airplane','비행기','비행기'],['Boat','배','배'],['Bicycle','자전거','자전거'],['Rocket','로켓','로켓']]],
+ ['동물',[['Cat','고양이','고양이'],['Dog','개','🐕'],['Bird','새','새'],['Fish','물고기','물고기'],['Rabbit','토끼','토끼'],['Bear','곰','곰돌이'],['Lion','사자','사자'],['Elephant','코끼리','코끼리'],['Frog','개구리','🐸'],['Monkey','원숭이','🐵'],['Duck','오리','🦆'],['Pig','돼지','돼지'],['Cow','소','🐄'],['Horse','말','🐴'],['Tiger','호랑이','호랑이'],['Penguin','펭귄','펭귄'],['Whale','고래','고래'],['Turtle','거북이','거북이'],['Butterfly','나비','나비'],['Bee','꿀벌','꿀벌'],['Snail','달팽이','달팽이'],['Giraffe','기린','🦒']]],
+ ['음식',[['Apple','사과','사과'],['Banana','바나나','바나나'],['Strawberry','딸기','딸기'],['Grapes','포도','포도'],['Cake','케이크','케이크'],['Pizza','피자','피자'],['Milk','우유','🥛'],['Egg','달걀','🥚'],['Bread','빵','🍞'],['Cookie','쿠키','🍪'],['Carrot','당근','당근'],['Cheese','치즈','🧀'],['Watermelon','수박','수박'],['Pineapple','파인애플','파인애플'],['Corn','옥수수','옥수수'],['Tomato','토마토','토마토'],['Mushroom','버섯','버섯'],['Ice cream','아이스크림','아이스크림']]],
+ ['탈것',[['Car','자동차','자동차'],['Bus','버스','버스'],['Train','기차','기차'],['Airplane','비행기','비행기'],['Boat','배','배'],['Bicycle','자전거','자전거'],['Rocket','로켓','로켓'],['Truck','트럭','트럭'],['Fire truck','소방차','소방차']]],
  ['물건',[['Ball','공','⚽'],['Book','책','📚'],['Hat','모자','🎩'],['Umbrella','우산','우산'],['Chair','의자','🪑'],['Bed','침대','🛏️'],['Key','열쇠','🔑'],['Pencil','연필','✏️'],['House','집','우리 집'],['Shoes','신발','👞']]],
- ['자연',[['Sun','해','해님'],['Moon','달','달님'],['Star','별','별님'],['Flower','꽃','꽃'],['Tree','나무','나무'],['Cloud','구름','구름'],['Rainbow','무지개','무지개'],['Snow','눈','눈송이']]]];
+ ['자연',[['Sun','해','해님'],['Moon','달','달님'],['Star','별','별님'],['Flower','꽃','꽃'],['Tree','나무','나무'],['Cloud','구름','구름'],['Rainbow','무지개','무지개'],['Snow','눈','눈송이']]],
+ ['옷',[['Shirt','티셔츠','👕'],['Pants','바지','👖'],['Dress','원피스','👗'],['Socks','양말','🧦'],['Gloves','장갑','🧤'],['Boots','장화','👢'],['Cap','모자','🧢']]]];
 const EWN=[['apples','사과','사과','개'],['cats','고양이','고양이','마리'],['stars','별','별님','개'],['flowers','꽃','꽃','송이'],['cars','자동차','자동차','대'],['cookies','쿠키','🍪','개']];
 const ewP=v=>typeof v==='number'?`<rect x="44" y="12" width="112" height="126" rx="22" fill="#fff3c4" stroke="#2a1f3d" stroke-width="5"/><text x="100" y="105" text-anchor="middle" font-size="${v>9?74:88}" font-family="Jua" fill="#2370e8">${v}</text>`
  :v[0]==='#'?`<path d="M58 34q22-26 50-12 34-10 44 20 18 24-4 46-8 34-42 28-28 16-46-8-32-6-22-38-2-26 20-36z" fill="${v}" stroke="#2a1f3d" stroke-width="5" stroke-linejoin="round"/><path d="M72 44q8-10 20-8" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>`:pIm(v,100,75,128);
