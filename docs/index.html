@@ -755,6 +755,14 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 /* 접은 화면(좁고 긴 화면): 질문과 글자 단추를 크게 */
 .dib[data-x="new"]{padding-inline:22px}
 @media (max-width:480px) and (min-height:720px){.plx .syt,#pl .syt{font-size:22px;line-height:1.35;word-break:keep-all}#pl .chc.num button{min-height:98px;font-size:44px}#pl .chc.won button{font-size:27px}#pl .chc.say button{min-height:98px;font-size:25px}#pl .chc.unc button{font-size:clamp(16px,5.4vw,25px);line-height:1.2}#pl .chc.pics .kb b,#pl .chc.tqc .kb b{font-size:20px}}
+/* 펼친 화면(넓고 긴 화면): 도구 단추, 학습지 표, 꼬미 방 선물을 크게 */
+@media (min-width:700px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:1/1){.rail{justify-content:safe center;gap:8px;padding-top:12px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}.ic{width:min(88px,calc((100vw - 96px)/10));min-height:84px;font-size:16px;border-radius:22px}.ic svg,.ic .dotc{width:38px;height:38px}.sheet{bottom:122px}
+.wsgrid{gap:clamp(10px,1.5vh,18px) 12px;width:min(840px,100%)}.wsgrid .wsc{min-height:clamp(84px,11vh,136px);font-size:clamp(24px,3.2vw,30px)}.wsday{font-size:28px}.wsh{font-size:30px!important}
+.rmg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:max-content;gap:12px}.rmg svg{width:96px;height:96px}.rmg i{width:112px;height:88px}.rmg small{font-size:20px}}
+/* 접은 화면: 낱말 만들기 갈래 세 개가 잘리지 않게 */
+@media (max-width:480px){.wdtabs{gap:6px}.wdtabs button{flex:1 1 0;min-width:0;padding:6px 4px;font-size:18px;white-space:nowrap}.wdtabs button small{font-size:13px}}
+/* 눕힌 폰: 둘이 하기 여덟 가지를 한눈에 */
+@media (orientation:landscape) and (max-height:520px){.dux .nmg.plg.dug{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:8px}.dux .dug .nmt{padding:10px 4px}.dux .dug .dxl{margin-top:-6px;min-height:40px;padding:2px 6px;font-size:16px}.dux .dug .nmt b{font-size:17px;line-height:1.15;white-space:normal;word-break:keep-all;overflow-wrap:normal}}
 /* 도감 갈래 다섯 */
 .ovb .dgt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(900px,100%)}.dgt button{word-break:keep-all}@media (max-width:600px){.ovb .dgt{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 냠냠 악어 */
@@ -935,11 +943,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?1e61eb1316db');add('photo.js?24050adf4df4')},0)))})()</script><script>window.KKVIX="8b513f53e034";window.KKVX="727ea37ed45a";window.KKVO="ae"</script><script src="voice.js?cd6f1a5a15e0"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?1e61eb1316db');add('photo.js?24050adf4df4')},0)))})()</script><script>window.KKVIX="e119dc5b434c";window.KKVX="727ea37ed45a";window.KKVO="ae"</script><script src="voice.js?cd6f1a5a15e0"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='8b513f53e034')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='e119dc5b434c')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
