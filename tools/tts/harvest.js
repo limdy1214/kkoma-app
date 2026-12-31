@@ -48,7 +48,7 @@ MZG.forEach(x=>add('꼬미를 '+x[1]));for(const k in SOK)SOK[k].forEach(n=>{add
 ODS.forEach(s=>s.slice(2).forEach(x=>add(x[1])));SFQ.forEach(x=>{add(x.q);add(x.y);add(x.n);add(x.a[0]+'.');add(x.b[0]+'.');add('아니면, '+x.a[0]+'.');add('아니면, '+x.b[0]+'.')});
 WTD.forEach(d=>{add('어제는 '+jo(d,'이었어요','였어요')+'.');add('오늘은 '+d+'이에요.')});WTW.concat(WTT).forEach(x=>add(x[1]+'!'));[1,2,3].forEach(n=>add('필요한 것을 '+nmK(n)+' 골라 주세요!'));Object.keys(WTI).forEach(x=>add(x+'!'));
 MKS.forEach(x=>add(x[0]));[...MKH,...MKF,...MKT].forEach(n=>add(MKN(n)+'!'));MKP.forEach(x=>add(x[1]+'!'));MKE.forEach(x=>add(x[0]+'!'));MKH.forEach(x=>add(MKN(x)+'의 이야기!'));
-for(let i=0;i<48;i++)mkPages({h:MKH[i%8],p:i%6,f:MKF[i%8],e:i%5,t:MKT[i%6]}).forEach(x=>add(x[2]));
+for(let i=0;i<MKH.length*MKE.length;i++)mkPages({h:MKH[i%MKH.length],p:i%MKP.length,f:MKF[i%MKF.length],e:i%MKE.length,t:MKT[i%MKT.length]}).forEach(x=>add(x[2]));
 try{S.kname='';S.fam='';nameL().forEach(add)}catch(e){}
 g='du';['둘이 하기! 무엇을 할까요?','번갈아 놓아서 세 개를 나란히 이어요!','두 번 먼저 이기면 돼요!','세 개 나란히!','같은 그림을 먼저 찾는 사람이 이겨요!','한 번씩 번갈아 가며 짝을 찾아요!','단추를 빨리 톡톡 누르면 줄이 끌려와요!','한 번 더!','와, 똑같아요!','둘 다 정말 잘했어요. 하이파이브!'].forEach(add);DUT.forEach(t=>{add(t+' 차례!');add(t+'이 이겼어요!')});DUP.forEach(n=>{add(jo(n,'을','를')+' 찾아요!');add(jo(n,'을','를')+' 찾았어요!')});
 g='bed';BDS.forEach(s=>{add(s[0]);s[2].forEach(add)});add('이제 잘 시간이에요. 조용한 이야기를 들려줄게요.');add('잘 자요.');
