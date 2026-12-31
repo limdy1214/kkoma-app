@@ -1062,11 +1062,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?61308150a18a');add('photo.js?f03cc0268946')},0)))})()</script><script>window.KKVIX="914861bc072a";window.KKVX="7ef929397de9";window.KKVO="ae"</script><script src="voice.js?e9c335d591ce"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?080bb1c1622b');add('photo.js?f03cc0268946')},0)))})()</script><script>window.KKVIX="ad348ddeb106";window.KKVX="8515651788f4";window.KKVO="ae"</script><script src="voice.js?e9c335d591ce"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='914861bc072a')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='ad348ddeb106')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -1116,7 +1116,7 @@ const show=()=>{if(window.KKOK||document.getElementById('kkbt'))return;const d=d
 const fail=()=>{if(window.KKOK||bad)return;bad=1;let t=1;try{t=+sessionStorage.getItem(K)||0;if(!t){sessionStorage.setItem(K,'1');t=+sessionStorage.getItem(K)===1?0:1}}catch(e){}if(!t){st();return location.reload()}document.body?show():addEventListener('DOMContentLoaded',show)};
 addEventListener('error',e=>{if(e.message&&!/ResizeObserver/.test(e.message))fail()});addEventListener('load',()=>setTimeout(()=>{if(!window.KKOK)fail()},1500));
 window.kkUp=()=>{window.KKOK=1;try{sessionStorage.removeItem(K)}catch(e){}}})()</script>
-<script src="pics.js?d506919a7bfd"></script>
+<script src="pics.js?34641d630212"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -5971,13 +5971,14 @@ PLN.cg=first=>{const L=plLv('cg');if(L===2){const x=fresh1(CGD,x=>x[0]),o=shuf([
  chSet({c:'pics tqc',k:3,top:cgT(a[0],b[0]),t:'같은 점이 있는 것을 하나 더 찾아요!',say:`${a[0]}! ${b[0]}! 둘은 무엇이 같을까요? 같은 점이 있는 것을 하나 더 찾아요!`,no:'앞의 둘이 무엇이 같은지 생각해 봐요!',win:`딩동댕! 모두 ${CGP[k]}!`,word:`모두 ${CGP[k]}`,ms:3400,o:o.map(([x,ok])=>({h:cgA(x[0]),b:x[0],ok}))},F)};PLA.cg=chPick;
 PLG.push(['cg','같은 점 찾기','둘은 무엇이 닮았을까',()=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="50" r="29" fill="#ff9fb0"/><circle cx="65" cy="50" r="29" fill="#8fd3ff"/><path d="M50 25Q64 36 64 50T50 75Q36 64 36 50T50 25Z" fill="#ffe36b"/><g fill="none" stroke="#2a1f3d" stroke-width="5"><circle cx="35" cy="50" r="29"/><circle cx="65" cy="50" r="29"/></g></svg>`,['무엇이 같을까','하나 더 찾기','무엇이 다를까'],4]);
 /* ---- 공룡 놀이 [이름, 특징, 먹이] ---- */
-const DNL=[['티라노사우루스','이빨이 날카롭고 앞발이 아주 작은 공룡이에요.','고기를'],['브라키오사우루스','목이 아주아주 긴 공룡이에요.','풀을'],['트리케라톱스','얼굴에 뿔이 세 개 난 공룡이에요.','풀을'],['스테고사우루스','등에 커다란 판이 뾰족뾰족 난 공룡이에요.','풀을'],['안킬로사우루스','꼬리 끝에 단단한 방망이가 달린 공룡이에요.','풀을'],['파라사우롤로푸스','머리에 기다란 볏이 있는 공룡이에요.','풀을'],['프테라노돈','하늘을 훨훨 날아다닌 익룡이에요.','물고기를']];
-PLN.dn=first=>{const L=plLv('dn'),x=fresh1(DNL,x=>x[0]),b=pickN(DNL.filter(y=>y!==x),2),pre=first?'공룡 놀이! ':'',win=`딩동댕! ${x[0]}! ${x[2]} 먹고 살았어요.`,P=shuf([x,...b].map((y,i)=>({h:artSvg(y[0]),ok:!i,no:`${y[0]}! ${y[1]}`})));
+const DNL=[['티라노사우루스','이빨이 날카롭고 앞발이 아주 작은 공룡이에요.','고기를'],['브라키오사우루스','목이 아주아주 긴 공룡이에요.','풀을'],['트리케라톱스','얼굴에 뿔이 세 개 난 공룡이에요.','풀을'],['스테고사우루스','등에 커다란 판이 뾰족뾰족 난 공룡이에요.','풀을'],['안킬로사우루스','꼬리 끝에 단단한 방망이가 달린 공룡이에요.','풀을'],['파라사우롤로푸스','머리에 기다란 볏이 있는 공룡이에요.','풀을'],['프테라노돈','하늘을 훨훨 날아다닌 익룡이에요.','물고기를'],['스피노사우루스','등에 커다란 돛을 단 것 같은 공룡이에요.','물고기를'],['파키케팔로사우루스','머리가 둥글고 돌처럼 단단한 공룡이에요.','풀을'],['벨로키랍토르','몸에 깃털이 있고 발이 아주 빠른 공룡이에요.','고기를'],['엘라스모사우루스','지느러미로 바다를 헤엄친 목이 긴 바다 동물이에요.','물고기를']],DNF=[['풀','🌿','풀을'],['고기','🍖','고기를'],['물고기','🐟','물고기를']];
+PLN.dn=first=>{const L=plLv('dn'),x=fresh1(DNL,x=>x[0]);if(L===3){const t=`${jo(x[0],'은','는')} 무엇을 먹고 살았을까요?`;return chSet({top:`<div class="dnv">${artSvg(x[0])}</div>`,t,say:t+' '+DNF.map(y=>y[0]+'.').join(' '),c:'pics tqc',k:3,win:`딩동댕! ${x[0]}! ${x[2]} 먹고 살았어요.`,word:x[0]+' 먹이',ms:4200,no:'다시 생각해 봐요!',o:DNF.map(y=>({h:artSvg(y[1]),b:y[0],ok:y[2]===x[2]?1:0}))},first?'공룡 놀이! ':'')}
+ const b=pickN(DNL.filter(y=>y!==x),2),pre=first?'공룡 놀이! ':'',win=`딩동댕! ${x[0]}! ${x[2]} 먹고 살았어요.`,P=shuf([x,...b].map((y,i)=>({h:artSvg(y[0]),ok:!i,no:`${y[0]}! ${y[1]}`})));
  if(!L){const t=x[1].replace('이에요.','은 누구일까요?');return chSet({t,say:t,c:'pics tqc',k:3,win,word:x[0]+' 찾기',ms:4200,o:P},pre)}
  if(L===1)return chSet({top:`<div class="dnv">${artSvg(x[0])}</div>`,t:'이 공룡의 이름은 무엇일까요?',say:'이 공룡의 이름은 무엇일까요? '+x[1],c:'say dnl',k:3,no:x[1]+' 다시 골라 봐요!',win,word:x[0]+' 이름',ms:4200,o:shuf([x,...b].map((y,i)=>({h:`<span>${y[0]}</span>`,ok:!i})))},pre);
  chSet({top:`<div class="dnv sh">${artSvg(x[0])}</div>`,t:'누구의 그림자일까요?',say:'누구의 그림자일까요? 똑같은 모양을 찾아봐요!',c:'pics tqc',k:3,win,word:x[0]+' 그림자',ms:4200,o:P},pre)};
 PLA.dn=chPick;
-PLG.push(['dn','공룡 놀이','쿵쿵! 누구일까',()=>artSvg('트리케라톱스'),['설명 듣고 찾기','이름 맞히기','그림자 찾기'],4]);
+PLG.push(['dn','공룡 놀이','쿵쿵! 누구일까',()=>artSvg('트리케라톱스'),['설명 듣고 찾기','이름 맞히기','그림자 찾기','무엇을 먹었을까'],4]);
 /* ---- 행성 놀이: 해에서 가까운 차례대로 [이름, 특징, 크기(그림용), 그림] ---- */
 const psG=(id,a,b,c)=>`<radialGradient id="ps${id}" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient><clipPath id="pc${id}"><circle cx="50" cy="50" r="38"/></clipPath>`,psO=(id,a,b,c,x='',f='',g='')=>`<defs>${psG(id,a,b,c)}</defs>${g}<circle cx="50" cy="50" r="38" fill="url(#ps${id})"/><g clip-path="url(#pc${id})">${x}</g>${f}`;
 const PSL=[['수성','해에서 가장 가깝고 가장 작은 행성이에요.',15,()=>psO('a','#e8e2dc','#aaa39d','#6e6863','<g fill="#8a837d"><circle cx="36" cy="38" r="8"/><circle cx="62" cy="58" r="10"/><circle cx="40" cy="68" r="6"/><circle cx="66" cy="32" r="5"/><circle cx="24" cy="54" r="4"/></g>')],
