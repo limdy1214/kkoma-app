@@ -781,6 +781,8 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 .psk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(100%,860px)}.psk button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;border:4px solid var(--line);border-radius:22px;background:#232a5c;color:#fff;font:clamp(18px,3.6vmin,32px)/1.2 'Jua',sans-serif;cursor:pointer;box-shadow:0 5px 0 #0002}.psk svg{width:min(100%,130px);aspect-ratio:1}.psk button:disabled{opacity:.28}.psk .hint{box-shadow:0 0 0 6px #ffd84d}
 @media (orientation:portrait) and (max-width:480px){.psk{grid-template-columns:repeat(2,minmax(0,1fr))}.psk svg{width:84px}}
 @media (orientation:landscape) and (max-height:520px){.psv{width:42vh}.psw{width:min(100%,104vh)}.psk svg{width:62px}.psk button{padding:3px 4px 5px;font-size:18px}.ovb.psm{gap:8px}}
+/* 읽는 곳 표시 */
+.stn{font-style:normal;cursor:pointer;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s}.stn.on{background:light-dark(#ffe27a,#6b5512);box-shadow:0 0 0 3px light-dark(#ffe27a,#6b5512)}.stn.pk{animation:stpk .35s}@keyframes stpk{40%{opacity:.45}}
 /* 요리 여덟 가지 */
 @media (max-width:560px) and (orientation:portrait){.ckl{--k:2!important}.ckl svg{width:min(62%,13vh)}}
 @media (orientation:landscape) and (max-height:520px){.ckl svg{width:min(56%,17vh)}}
@@ -2501,7 +2503,7 @@ const S={mode:'draw',ti:0,step:0,tool:'pen',size:1,color:'#1e7be6',rainbow:false
  voice:true,msub:'xylo',song:-1,plv:4,sto:0,spg:0,sph:[],zt:0,q2:false,pat:'solid',stk:0,help:0,hsub:'trace',hq:null,hset:'con',hv:0,pcat:null,hi:0,nsub:'trace',num:1,nr:0,q:null,aq:null,cop:'add',clv:'pic',dti:0,aset:'up',ai:0,limit:0,tsub:'shape',si:0,mlv:6,asub:'trace',music:false,kname:'',fam:'',gq:null,busy:false,open:''};
 const RANGES=[[1,10],[11,20],[21,50],[51,100]];
 /* 소리로 알려 주기 (글을 못 읽어도 따라 할 수 있게) */
-function shush(){if(window.KKVOICE)KKVOICE.stop();else try{speechSynthesis.cancel()}catch(e){}}
+function shush(){stPin=-1;if(window.KKVOICE)KKVOICE.stop();else try{speechSynthesis.cancel()}catch(e){}}
 /* 가만히 있으면: 한 번은 문제를 다시 말해 주고, 그래도 가만히 있으면 틀린 보기를 하나 빼 줘요. 한 문제에 한 번씩만 */
 let idA=Date.now(),idQ=null,idN=0;const idTouch=()=>{idA=Date.now()};['pointerdown','pointermove','keydown'].forEach(n=>addEventListener(n,idTouch,{capture:true,passive:true}));
 const idNow=()=>{if(S.open||document.hidden||S.busy||gOnAsk())return null;const w=[...document.querySelectorAll('.ws:not([hidden]),#rest:not([hidden])')].pop();
@@ -2519,7 +2521,12 @@ function erLog(m,s){m=String(m||'').slice(0,160)+(s?' @'+String(s).slice(0,80):'
 addEventListener('error',e=>{if(e.message)erLog(e.message,e.lineno?e.lineno+':'+e.colno:'')});addEventListener('unhandledrejection',e=>{const r=e.reason;if(r&&r.name!=='AbortError'&&r.name!=='NotAllowedError')erLog('약속 '+(r.message||r))});
 const erHtml=()=>`<h3>앱 상태 <small>(어른용)</small></h3><p class="muted">${window.KKVIX?'버전 '+KKVIX+' · ':''}${ERR.length?`지금까지 문제가 ${ERR.length}번 있었어요. 아래 글을 보내 주면 고칠 수 있어요.`:'지금까지 문제가 없었어요.'}</p>${ERR.length?`<pre class="erp">${ERR.map(x=>{const d=new Date(x.t);return `${d.getMonth()+1}/${d.getDate()} ${x.w} ${x.v}\n${x.m}`}).join('\n').replace(/[&<]/g,c=>c==='&'?'&amp;':'&lt;')}</pre><button class="wide alt" data-erx>기록 지우기</button>`:''}`;
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-erx]')){e.stopPropagation();ERR=[];try{localStorage.removeItem(ERK)}catch(x){}sheet()}},true);
-let spQ=false;function speak(t,queue){if(spQ&&t){queue=true;spQ=false}if(!S.voice)return;if(window.KKVOICE)return KKVOICE.say(t,queue);const ss=window.speechSynthesis;if(!ss||!t)return;
+/* 이야기 글: 지금 읽는 문장에 색이 들어오고, 문장을 누르면 그 문장만 다시 읽어 줘요 */
+function stSen(t){return (String(t).match(/[^.!?]+[.!?]*\s*/g)||[t]).map(x=>`<i class="stn">${x}</i>`).join('')}
+let stAt=-1,stPin=-1;function stHi(k){const L=[...$('say').querySelectorAll('.stn')];if(!L.length||!window.KKVOICE)return;let f=-1;if(k){const M=L.map(e=>KKVOICE.key(KKVOICE.sents(e.textContent)[0]||'')),hit=i=>M[i]&&(M[i]===k||M[i].split(',').some(x=>KKVOICE.key(x)===k)),O=[...L.keys()];f=stPin>=0&&hit(stPin)?stPin:stAt>=0&&M[stAt]!==k&&hit(stAt)?stAt:O.find(i=>i>stAt&&hit(i))??O.find(hit)??-1}stAt=f;L.forEach((e,i)=>e.classList.toggle('on',i===f))}
+window.kkOn=stHi;
+$('say').addEventListener('click',e=>{const x=e.target.closest('.stn');if(!x||!S.voice)return;x.classList.remove('pk');void x.offsetWidth;x.classList.add('pk');speak(x.textContent.trim());stPin=[...$('say').querySelectorAll('.stn')].indexOf(x)});
+let spQ=false;function speak(t,queue){if(spQ&&t){queue=true;spQ=false}stPin=-1;if(!S.voice)return;if(window.KKVOICE)return KKVOICE.say(t,queue);const ss=window.speechSynthesis;if(!ss||!t)return;
  try{if(!queue)ss.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/·/g,','));u.lang='ko-KR';u.rate=.95;u.pitch=1.2;
   const v=ss.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}catch(e){}}
 /* 효과음 (소리 버튼과 함께 켜고 꺼짐) */
@@ -2715,7 +2722,7 @@ function render(){
  else if(it.kind==='pic')say=`<span><b>색칠</b>${it.name} · 안쪽을 예쁘게 칠해요</span>`;
  else if(it.kind==='free')say=`<span><b>${it.name}</b>${FRS[S.fi][1]}</span>`;
  else if(it.kind==='letter'){say=`<span>${it.head}</span>`;dots=it.steps.map((_,i)=>`<i class="${i<S.step?'on':i===S.step?'now':''}"></i>`).join('')}
- else say=gqOn()?`<span><b>${S.gq.tag}</b>${S.gq.bar}</span>`:S.mode==='hangul'?'<span><b>글자 채우기</b>빈 칸에 들어갈 글자는?</span>':S.nsub==='calc'?`<span><b>${S.aq.op==='+'?'더하기':'빼기'}</b>${S.clv==='learn'?'같이 세어 봐요 · ▶ 다음 문제':S.clv==='num'?'답을 골라요 · 틀리면 그림 힌트':'그림을 보고 답을 골라요'}</span>`:'<span><b>맞춰 봐요</b>모두 몇 개일까요?</span>';
+ else say=gqOn()?`<span><b>${S.gq.tag}</b>${S.mode==='story'?stSen(S.gq.bar):S.gq.bar}</span>`:S.mode==='hangul'?'<span><b>글자 채우기</b>빈 칸에 들어갈 글자는?</span>':S.nsub==='calc'?`<span><b>${S.aq.op==='+'?'더하기':'빼기'}</b>${S.clv==='learn'?'같이 세어 봐요 · ▶ 다음 문제':S.clv==='num'?'답을 골라요 · 틀리면 그림 힌트':'그림을 보고 답을 골라요'}</span>`:'<span><b>맞춰 봐요</b>모두 몇 개일까요?</span>';
  if(rvIs(rvCur()))say=say.replace(/<b>.*?<\/b>/,`<b>다시 만난 문제 ${RV.i+1}/${RV.list.length}</b>`);
  $('say').innerHTML=say;$('dots').innerHTML=dots;
  {let sp='';const key=S.mode+'|'+(it.kind==='pic'?S.ti:it.kind==='free'?'f'+S.fi:it.kind==='letter'?it.key:gqOn()?'g'+S.gq.id:S.mode==='hangul'?'hq'+S.hq.ti:S.nsub==='calc'?'c'+S.clv+S.aq.a+S.aq.op+S.aq.b:'q'+S.q.n)+'|'+(it.kind==='pic'?S.step:0);

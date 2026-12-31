@@ -29,12 +29,14 @@ async function clip(v,k){const id=v+k;if(bufs.has(id))return bufs.get(id);const 
 /* 영어 문장은 영어 목소리로 나눠 읽어요 */
 const phone=async t=>{const me=run;for(const x of String(t).split(/([A-Za-z][A-Za-z' ,-]*[.!?]+)/)){if(me!==run)return;if(x&&/[가-힣A-Za-z0-9ㄱ-ㅣ]/.test(x))await phone1(x)}},phone1=t=>new Promise(r=>{const ss=window.speechSynthesis;if(!ss)return r();const u=new SpeechSynthesisUtterance(t);const en=!/[가-힣ㄱ-ㅣ]/.test(t)&&/[a-z]{2}/.test(t);u.lang=en?'en-US':'ko-KR';u.rate=.95;const v=ss.getVoices().find(v=>(en?/^en/i:/^ko/i).test(v.lang));if(v)u.voice=v;const T=setTimeout(r,1500+t.length*350);stopNow=()=>{clearTimeout(T);r()};u.onend=u.onerror=()=>{clearTimeout(T);r()};ss.speak(u)});
 const play=(b,gap)=>new Promise(r=>{const s=AC.createBufferSource();s.buffer=b;if(!gn){gn=AC.createGain();gn.connect(AC.destination)}gn.gain.value=lv;s.connect(gn);src=s;const T=setTimeout(r,(b.duration+gap)*1000+400);stopNow=()=>{clearTimeout(T);r()};s.onended=()=>{clearTimeout(T);setTimeout(r,gap*1000)};s.start()});
-function stop(){run++;try{src&&src.stop()}catch(e){}src=null;try{speechSynthesis.cancel()}catch(e){}stopNow()}
+/* 지금 읽는 문장을 화면에 알려요 */
+const say1=k=>{try{window.kkOn&&window.kkOn(k)}catch(e){}};
+function stop(){run++;say1('');try{src&&src.stop()}catch(e){}src=null;try{speechSynthesis.cancel()}catch(e){}stopNow()}
 async function go(t,me){const v=cur;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')await wait(AC.resume(),300)}catch(e){}
  if(me!==run)return;if(!AC||AC.state!=='running')return;const j=v==='phone'?null:await wait(idx(v).p,2500);if(me!==run)return;
  const has=k=>!!(j&&Object.prototype.hasOwnProperty.call(j.clips,k)),P=j?plan(t,has):[{t:norm(t),gap:.1}];
  P.forEach(x=>x.b=x.k?clip(v,x.k):null);
- for(const x of P){const b=x.b?await x.b:null;if(me!==run)return;if(b)await play(b,x.gap);else{A.miss&&A.miss(x.t||x.k);await phone(x.t||x.k)}if(me!==run)return}}
+ for(const x of P){const b=x.b?await x.b:null;if(me!==run)return;say1(x.k||key(x.t));if(b)await play(b,x.gap);else{A.miss&&A.miss(x.t||x.k);await phone(x.t||x.k)}if(me!==run)return}say1('')}
 /* 와이파이 등에서는 나머지 소리 묶음도 미리 받아 둬서 인터넷 없이도 나와요. 데이터를 쓰는 중이면 어른이 단추를 눌렀을 때만 받아요 */
 let WN=[0,0],wOn=false,wMe=0;const wCell=()=>{const n=navigator.connection;return !!(n&&(n.saveData||n.type==='cellular'))};
 const wTxt=()=>cur==='phone'||!WN[1]?'':WN[0]>=WN[1]?'✅ 목소리를 모두 받아 둬서 인터넷이 없어도 나와요.':wOn?`목소리를 받는 중이에요 · ${Math.floor(WN[0]/WN[1]*100)}%`:`목소리 ${Math.floor(WN[0]/WN[1]*100)}%를 받아 뒀어요. 다 받으면 인터넷이 없어도 나와요.`;
