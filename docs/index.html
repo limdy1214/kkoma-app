@@ -719,7 +719,7 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 @media (max-width:360px){.wsbar .shv i{display:none}}
 .choices .idc{opacity:.22;pointer-events:none}.erp{font:13px/1.4 monospace;white-space:pre-wrap;word-break:break-all;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px;user-select:text;-webkit-user-select:text}
 .l-snow{animation:lsnow 6s linear infinite}@keyframes lsnow{0%{transform:translate(0,-20px);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translate(26px,330px);opacity:0}}.choices button.sm{word-break:keep-all;line-height:1.15}
-@media (max-aspect-ratio:13/20){.main:has(.stage.quiz) .bar .say{font-size:clamp(20px,5.7vw,34px);line-height:1.3;word-break:keep-all}.main:has(.stage.quiz) .bar{align-items:flex-start}}
+@media (max-aspect-ratio:13/20){.main:has(.stage.quiz) .bar .say{font-size:clamp(20px,5.7vw,34px);line-height:1.3;word-break:keep-all}.main:has(.stage.quiz) .bar{align-items:flex-start}.main:has(.stage.stq) .bar{flex-wrap:wrap;justify-content:space-between;position:relative}.main:has(.stage.stq) .bar .say{order:3;flex:1 0 100%;font-size:clamp(22px,6.5vw,36px);line-height:1.34;padding:8px 14px}.main:has(.stage.stq) .bar #say>span>b{position:absolute;top:27px;left:50%;transform:translate(-50%,-50%);max-width:calc(100% - 132px);margin:0;padding:3px 14px;font-size:clamp(17px,5vw,28px);width:max-content;line-height:1.12;text-align:center;text-wrap:balance;border-radius:18px}}
 /* 심부름 놀이 · 없어진 것 찾기 */
 .ert{display:flex;align-items:center;gap:14px;background:#fff;border:4px solid var(--line);border-radius:26px;padding:8px 20px;flex:none}.ert>svg{width:clamp(60px,13vmin,120px)}.ert>div{display:flex;gap:10px}.ert i{position:relative;width:clamp(56px,11vmin,100px);aspect-ratio:1;border:4px dashed #ff7a1a;border-radius:20px;background:#fff8e2;display:grid;place-items:center;font:normal clamp(32px,7vmin,64px) 'Jua',sans-serif;color:#d9730a}.ert i svg{width:86%}.ert i b{position:absolute;right:-8px;bottom:-8px;width:1.5em;height:1.5em;border-radius:50%;background:#1a56b0;color:#fff;font:clamp(18px,3.4vmin,30px)/1.5em 'Jua',sans-serif;text-align:center}
 .ers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,16px);width:min(820px,100%);background:#d9a066;border:4px solid #8b5a2b;border-radius:24px;padding:clamp(8px,1.6vw,16px);box-sizing:border-box}.ers button{border:0;border-radius:18px;background:#fff6e6;padding:6px;cursor:pointer;box-shadow:0 5px 0 #8b5a2b66;touch-action:manipulation}.ers svg{width:min(88%,15vh);display:block;margin:0 auto}
@@ -1013,11 +1013,11 @@ button.tp:not(:disabled){scale:.92;filter:brightness(.9)}
 <script>/* 로그인 부분은 첫 화면 뒤에 받아요. 그때까지 자리를 지켜요 */
 (()=>{let y;const L=new Promise(r=>y=r);window.KKAR=y;window.KKACCT={email:'',redraw(){},html:()=>'',pics:async()=>(await L).pics()};window.claude={use:async n=>(await L).use(n)};
 const add=u=>new Promise(r=>{const s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.append(s)});
-addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?b05b6e69fa6f');add('photo.js?f03cc0268946')},0)))})()</script><script>window.KKVIX="755f7df8f37c";window.KKVX="c77731bac117";window.KKVO="ae"</script><script src="voice.js?cd6f1a5a15e0"></script>
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(async()=>{add('firebase-config.js?e1f824438a97').then(()=>add('account.js?26e4c8e416ab'));await add('art.js?b05b6e69fa6f');add('photo.js?f03cc0268946')},0)))})()</script><script>window.KKVIX="121710fed5f6";window.KKVX="c77731bac117";window.KKVO="ae"</script><script src="voice.js?cd6f1a5a15e0"></script>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffd34d"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 /* 앱을 켜 둔 채 10분 넘게 쉬었다 돌아오면 새 버전인지 보고 바꿔요 */
-let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='755f7df8f37c')location.reload()}catch(e){}})}</script>
+let hid=0;document.addEventListener('visibilitychange',async()=>{if(document.hidden){hid=Date.now();return}if(!hid||Date.now()-hid<6e5)return;try{const v=(await(await fetch('version.txt',{cache:'no-store'})).text()).trim();if(/^[0-9a-f]{12}$/.test(v)&&v!=='121710fed5f6')location.reload()}catch(e){}})}</script>
 </head>
 <body>
 <nav class="rail" id="rail" aria-label="도구"></nav>
@@ -2689,7 +2689,7 @@ function render(){
  S.busy=false;if(gqOn()&&(!S.gq||S.gq.m!==gqKey()))newGQ();if(S.mode!=='color')LN=null;
  {const x=$('ln').getContext('2d');x.clearRect(0,0,W,W);if(LN)x.drawImage(LN,0,0)}
  const it=item(),n=it.steps.length,st=$('stage');
- st.classList.toggle('quiz',it.kind==='quiz');
+ st.classList.toggle('stq',S.mode==='story'&&!stDraw());$('stage').classList.toggle('quiz',it.kind==='quiz');
  const G='<g fill="none" stroke-linecap="round" stroke-linejoin="round">';
  let done=[],cur=null,h=G,u=''; // u: 아이 그림 밑에 비쳐 보이는 안내(곱하기 섞기)
  if(it.kind==='pic'){
