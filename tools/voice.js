@@ -24,8 +24,14 @@ const idx=v=>IX[v]||(IX[v]={p:get(url(v,'index.json'+VX)).catch(()=>oldIx(v)).th
 const pack=(v,f)=>{const u=url(v,f),p=PK[u]||get(u).then(r=>r.arrayBuffer()).catch(()=>{delete PK[u];return null});delete PK[u];PK[u]=p;const K=Object.keys(PK);if(K.length>12)delete PK[K[0]];return p};
 const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
 const bufs=new Map();
-async function clip(v,k){const id=v+k;if(bufs.has(id))return bufs.get(id);const j=IX[v]&&IX[v].j,c=j&&j.clips[k];if(!c)return null;const d=await wait(pack(v,j.packs[c[0]]),3000);if(!d)return null;
- try{const b=await AC.decodeAudioData(d.slice(c[1],c[1]+c[2]));bufs.set(id,b);if(bufs.size>120)bufs.delete(bufs.keys().next().value);return b}catch(e){return null}}
+/* 아직 안 받은 묶음이면 그 말 한 조각(4KB쯤)만 먼저 받아서 바로 들려주고, 묶음은 뒤에서 천천히 받아요 */
+async function bit(v,f,c){const u=url(v,f);let in_=!!PK[u];if(!in_)try{in_=!!await(await caches.open('kkoma-voice')).match(u)}catch(e){}
+ const whole=async()=>{const d=await pack(v,f);return d&&d.slice(c[1],c[1]+c[2])};if(in_)return whole();
+ try{const r=await fetch(u,{headers:{Range:`bytes=${c[1]}-${c[1]+c[2]-1}`}});if(r.status===206){const d=await r.arrayBuffer();if(d.byteLength===c[2]){if(!wCell())setTimeout(()=>{if(!PK[u])pack(v,f)},1500);return d}}else if(r.body)r.body.cancel().catch(()=>{})}catch(e){}return whole()}
+const ING=new Map();
+function clip(v,k){const id=v+k;if(bufs.has(id))return Promise.resolve(bufs.get(id));if(!ING.has(id)){const p=clip0(v,k,id);ING.set(id,p);p.finally(()=>ING.delete(id))}return ING.get(id)}
+async function clip0(v,k,id){const j=IX[v]&&IX[v].j,c=j&&j.clips[k];if(!c)return null;const d=await wait(bit(v,j.packs[c[0]],c),3000);if(!d)return null;
+ try{const b=await AC.decodeAudioData(d);bufs.set(id,b);if(bufs.size>120)bufs.delete(bufs.keys().next().value);return b}catch(e){return null}}
 /* 영어 문장은 영어 목소리로 나눠 읽어요 */
 const phone=async t=>{const me=run;for(const x of String(t).split(/([A-Za-z][A-Za-z' ,-]*[.!?]+)/)){if(me!==run)return;if(x&&/[가-힣A-Za-z0-9ㄱ-ㅣ]/.test(x))await phone1(x)}},phone1=t=>new Promise(r=>{const ss=window.speechSynthesis;if(!ss)return r();const u=new SpeechSynthesisUtterance(t);const en=!/[가-힣ㄱ-ㅣ]/.test(t)&&/[a-z]{2}/.test(t);u.lang=en?'en-US':'ko-KR';u.rate=.95;const v=ss.getVoices().find(v=>(en?/^en/i:/^ko/i).test(v.lang));if(v)u.voice=v;const T=setTimeout(r,1500+t.length*350);stopNow=()=>{clearTimeout(T);r()};u.onend=u.onerror=()=>{clearTimeout(T);r()};ss.speak(u)});
 const play=(b,gap)=>new Promise(r=>{const s=AC.createBufferSource();s.buffer=b;if(!gn){gn=AC.createGain();gn.connect(AC.destination)}gn.gain.value=lv;s.connect(gn);src=s;const T=setTimeout(r,(b.duration+gap)*1000+400);stopNow=()=>{clearTimeout(T);r()};s.onended=()=>{clearTimeout(T);setTimeout(r,gap*1000)};s.start()});
@@ -48,6 +54,8 @@ async function warm(all){const v=cur,me=++wMe;wOn=false;WN=[0,0];if(v==='phone')
  for(const f of L){if(me!==wMe)return;try{await get(url(v,f));if(me===wMe){WN[0]++;delete WB[f]}}catch(e){if(!navigator.onLine)break}if(me===wMe)wShow()}if(me===wMe){wOn=false;wShow()}}
 const A=window.KKVOICE={plan,key,sents,stop,cur:()=>cur,list:V,
  say(t,q){if(!t)return;if(!q){stop();const me=run;tail=go(t,me)}else{const me=run;tail=tail.then(()=>me===run?go(t,me):0)}const w=tail;on=w;w.catch(()=>{}).finally(()=>{if(on===w)on=null})},
+ /* 곧 쓸 말을 미리 풀어 둬요 */
+ pre(L){if(cur==='phone'||!AC)return;const v=cur,j=IX[v]&&IX[v].j;if(!j)return;const has=k=>Object.prototype.hasOwnProperty.call(j.clips,k);for(const t of new Set(L))if(t)for(const x of plan(t,has))if(x.k)clip(v,x.k)},
  busy:()=>!!on,vol:v=>{lv=v;if(gn)gn.gain.value=v},
  set(v){if(!V.some(x=>x[0]===v))return;cur=v;try{localStorage.setItem(KEY,v)}catch(e){}warm()},
  html:()=>`<h3>꼬미 목소리 <small>(AI로 만든 목소리예요)</small></h3><div class="seg vsel">${V.map(x=>`<button data-vo="${x[0]}" aria-pressed="${x[0]===cur}">${x[1]}</button>`).join('')}</div><div id="kkvw"><p class="muted">${wTxt()}</p><button class="wide" data-vall${wOn||!WN[1]||WN[0]>=WN[1]||cur==='phone'?' hidden':''}>${wLb()}</button></div>`};
